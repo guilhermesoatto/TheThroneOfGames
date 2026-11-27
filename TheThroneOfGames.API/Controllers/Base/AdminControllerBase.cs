@@ -1,26 +1,15 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using TheThroneOfGames.API.Http;
+using TheThroneOfGames.Domain.Identidade;
 
 namespace TheThroneOfGames.API.Controllers.Base;
 
 [ApiController]
 [Route("api/admin/[controller]")]
-[Authorize(Roles = "Admin")]
+[Authorize(Roles = PerfisDeAcesso.PapelAdministrador)]
 public abstract class AdminControllerBase : ControllerBase
 {
-    protected IActionResult HandleError(Exception ex)
-    {
-        // Log error details here if needed
-        if (ex is ArgumentException)
-        {
-            return BadRequest(new { error = ex.Message });
-        }
-
-        return StatusCode(500, new { error = "An unexpected error occurred." });
-    }
-
-    protected IActionResult NotFoundById<T>(Guid id)
-    {
-        return NotFound(new { error = $"{typeof(T).Name} with ID {id} not found." });
-    }
+    /// <summary>ID do administrador que fez a requisição.</summary>
+    protected Guid SolicitanteId => User.UsuarioId() ?? Guid.Empty;
 }

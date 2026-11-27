@@ -12,6 +12,11 @@ public sealed class Jogo : AggregateRoot
     public const int TamanhoMaximoDoFornecedor = 100;
     public const int TamanhoMaximoDaDescricao = 2000;
 
+    public static readonly NotFoundError NaoEncontrado = new("jogo.nao_encontrado", "Jogo não encontrado.");
+
+    public static readonly ConflictError NomeEmUso =
+        new("jogo.nome_em_uso", "Já existe um jogo com este nome.");
+
     private Jogo() { }
 
     public string Nome { get; private set; } = null!;

@@ -16,6 +16,9 @@ public sealed class SqlServerFixture : IAsyncLifetime
     private const string DefaultServer =
         "Server=localhost,1433;User Id=sa;Password=Your_strong_Pass123;TrustServerCertificate=true;Encrypt=false";
 
+    /// <summary>Falso cria o banco vazio, para comparar com o esquema gerado direto do modelo.</summary>
+    public bool ApplyMigrations { get; init; } = true;
+
     public string ConnectionString { get; private set; } = string.Empty;
     private string _databaseName = string.Empty;
     private string _masterConnectionString = string.Empty;
@@ -35,6 +38,8 @@ public sealed class SqlServerFixture : IAsyncLifetime
         ConnectionString = db.ConnectionString;
 
         await ExecuteOnMasterAsync($"CREATE DATABASE [{_databaseName}];");
+
+        if (!ApplyMigrations) return;
 
         await using var ctx = NewContext();
         await ctx.Database.MigrateAsync();

@@ -1,26 +1,18 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using TheThroneOfGames.Application.Interface;
+using TheThroneOfGames.API.Models.DTO;
+using TheThroneOfGames.Application.Catalogo;
 
 namespace TheThroneOfGames.API.Controllers;
 
 [ApiController]
 [Route("api/game")]
-public class GameController : ControllerBase
+public class GameController(JogoService jogos) : ControllerBase
 {
-    private readonly IGameService _gameService;
-
-    public GameController(IGameService gameService)
-    {
-        _gameService = gameService;
-    }
-
-    // GET /api/game - accessible to authenticated users (User or Admin)
+    /// <summary>Catálogo: jogos disponíveis, para qualquer usuário autenticado.</summary>
     [HttpGet]
     [Authorize]
-    public async Task<IActionResult> Get()
-    {
-        var games = await _gameService.GetAllGames();
-        return Ok(games);
-    }
+    [ProducesResponseType(typeof(List<GameResponse>), 200)]
+    public async Task<IActionResult> Get(CancellationToken ct) =>
+        Ok((await jogos.ListarCatalogoAsync(ct)).Select(GameResponse.De));
 }

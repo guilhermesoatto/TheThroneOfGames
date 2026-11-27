@@ -6,10 +6,9 @@ using Prometheus;
 using Serilog;
 using Serilog.Filters;
 using Serilog.Formatting.Compact;
+using TheThroneOfGames.API.Composition;
 using TheThroneOfGames.API.Telemetry;
-using TheThroneOfGames.Application;
-using TheThroneOfGames.Domain.Events;
-using TheThroneOfGames.Infrastructure.Events;
+using TheThroneOfGames.Application.Identidade;
 using TheThroneOfGames.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -29,16 +28,8 @@ builder.Host.UseSerilog((context, configuration) =>
 // Get connection string
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("DefaultConnection is not configured.");
 
-// Register application services - sempre usar SQL Server (inclusive em testes)
-builder.Services.AddDbContext<MainDbContext>(options =>
-    options.UseSqlServer(connectionString));
-
-// Application services (Fase 2 - Monolito)
-builder.Services.AddApplicationServices();
-builder.Services.AddScoped<TheThroneOfGames.API.Services.AuthenticationService>();
-
-// Event Bus - Barramento de eventos de domínio (in-memory, monolito)
-builder.Services.AddSingleton<IEventBus, SimpleEventBus>();
+// Banco, repositórios, casos de uso e adaptadores (raiz de composição)
+builder.Services.AddFcgServices(connectionString);
 
 // APM leve: tracing distribuído via OpenTelemetry (exportado para o console/stdout).
 // Métricas seguem via prometheus-net (UseHttpMetrics/MapMetrics abaixo).

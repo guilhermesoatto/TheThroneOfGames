@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <!-- A Application depende só do Domain; os adaptadores ficam na Infrastructure. -->
   <ItemGroup>
     <ProjectReference Include="..\TheThroneOfGames.Domain\TheThroneOfGames.Domain.csproj" />
-    <ProjectReference Include="..\TheThroneOfGames.Infrastructure\TheThroneOfGames.Infrastructure.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

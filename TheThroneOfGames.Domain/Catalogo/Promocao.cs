@@ -17,6 +17,9 @@ public sealed class Promocao : AggregateRoot
     public const int TamanhoMaximoDoTitulo = 100;
     public const int TamanhoMaximoDaDescricao = 500;
 
+    public static readonly NotFoundError NaoEncontrada =
+        new("promocao.nao_encontrada", "Promoção não encontrada.");
+
     private Promocao() { }
 
     public string Titulo { get; private set; } = null!;

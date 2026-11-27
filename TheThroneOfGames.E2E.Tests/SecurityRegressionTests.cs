@@ -4,8 +4,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
-using TheThroneOfGames.Application.Interface;
-using TheThroneOfGames.Domain.Entities;
+using TheThroneOfGames.Domain.Catalogo;
 using Xunit;
 
 namespace TheThroneOfGames.E2E.Tests;
@@ -167,7 +166,7 @@ public sealed class SecurityRegressionTests : IClassFixture<CustomWebApplication
     public async Task F5_erro_inesperado_nao_expoe_detalhes_internos()
     {
         using var failingHost = _factory.WithWebHostBuilder(builder =>
-            builder.ConfigureTestServices(services => services.AddScoped<IGameService, FailingGameService>()));
+            builder.ConfigureTestServices(services => services.AddScoped<IJogoRepository, RepositorioQueFalha>()));
         var client = failingHost.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
         await client.AuthenticateAsync(TestAccounts.AdminEmail, TestAccounts.AdminPassword);
 
@@ -175,25 +174,25 @@ public sealed class SecurityRegressionTests : IClassFixture<CustomWebApplication
         var body = await response.Content.ReadAsStringAsync();
 
         Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
-        Assert.DoesNotContain(FailingGameService.InternalDetail, body);
+        Assert.DoesNotContain(RepositorioQueFalha.DetalheInterno, body);
         Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
         var correlationId = response.Headers.GetValues("x-correlation-id").Single();
         Assert.Contains(correlationId, body);
     }
 
-    private sealed class FailingGameService : IGameService
+    private sealed class RepositorioQueFalha : IJogoRepository
     {
-        public const string InternalDetail = "falha-interna-no-servidor-de-banco-xyz";
+        public const string DetalheInterno = "falha-interna-no-servidor-de-banco-xyz";
 
-        public Task<List<GameEntity>> GetAllGames() => throw new InvalidOperationException(InternalDetail);
-        public Task AddAsync(GameEntity entity) => throw new NotSupportedException();
-        public Task<GameEntity?> GetByIdAsync(Guid id) => throw new NotSupportedException();
-        public Task<IEnumerable<GameEntity>> GetAllAsync() => throw new NotSupportedException();
-        public Task UpdateAsync(GameEntity entity) => throw new NotSupportedException();
-        public Task DeleteAsync(Guid id) => throw new NotSupportedException();
-        public Task BuyGame(Guid gameId, Guid userId) => throw new NotSupportedException();
-        public Task<List<GameEntity>> GetOwnedGames(Guid userId) => throw new NotSupportedException();
-        public Task<List<GameEntity>> GetAvailableGames(Guid userId) => throw new NotSupportedException();
+        public Task<IReadOnlyList<Jogo>> ListarDisponiveisAsync(CancellationToken ct = default) =>
+            throw new InvalidOperationException(DetalheInterno);
+
+        public Task<Jogo?> ObterPorIdAsync(Guid id, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<IReadOnlyList<Jogo>> ObterPorIdsAsync(IReadOnlyCollection<Guid> ids, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<bool> ExisteOutroComNomeAsync(string nome, Guid ignorarId, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<IReadOnlyList<Jogo>> ListarAsync(CancellationToken ct = default) => throw new NotSupportedException();
+        public Task AdicionarAsync(Jogo jogo, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task AtualizarAsync(Jogo jogo, CancellationToken ct = default) => throw new NotSupportedException();
     }
 
     // ---- F7: troca do próprio e-mail ---------------------------------------

@@ -1,133 +1,51 @@
 using Microsoft.AspNetCore.Mvc;
 using TheThroneOfGames.API.Controllers.Base;
+using TheThroneOfGames.API.Http;
 using TheThroneOfGames.API.Models.DTO;
-using TheThroneOfGames.Application.Interface;
-using TheThroneOfGames.Domain.Entities;
+using TheThroneOfGames.Application.Catalogo;
 
 namespace TheThroneOfGames.API.Controllers.Admin;
 
-public class PromotionController : AdminControllerBase
+public class PromotionController(PromocaoService promocoes, TimeProvider relogio) : AdminControllerBase
 {
-    private readonly IPromotionService _promotionService;
-
-    public PromotionController(IPromotionService promotionService)
-    {
-        _promotionService = promotionService;
-    }
-
     [HttpGet]
-    [ProducesResponseType(typeof(List<PromotionListDTO>), 200)]
-    public async Task<IActionResult> GetAll()
+    [ProducesResponseType(typeof(List<PromotionResponse>), 200)]
+    public async Task<IActionResult> GetAll(CancellationToken ct)
     {
-        try
-        {
-            var promotions = await _promotionService.GetAllAsync();
-            var dtos = promotions.Select(p => new PromotionListDTO
-            {
-                Id = p.Id,
-                Discount = p.Discount,
-                ValidUntil = p.ValidUntil
-            }).ToList();
-
-            return Ok(dtos);
-        }
-        catch (Exception ex)
-        {
-            return HandleError(ex);
-        }
+        var agora = relogio.GetUtcNow();
+        return Ok((await promocoes.ListarAsync(ct)).Select(p => PromotionResponse.De(p, agora)));
     }
 
     [HttpGet("{id:guid}")]
-    [ProducesResponseType(typeof(PromotionDTO), 200)]
+    [ProducesResponseType(typeof(PromotionResponse), 200)]
     [ProducesResponseType(404)]
-    public async Task<IActionResult> GetById(Guid id)
-    {
-        try
-        {
-            var p = await _promotionService.GetByIdAsync(id);
-            if (p == null) return NotFoundById<PromotionEntity>(id);
-
-            var dto = new PromotionDTO
-            {
-                Id = p.Id,
-                Discount = p.Discount,
-                ValidUntil = p.ValidUntil
-            };
-
-            return Ok(dto);
-        }
-        catch (Exception ex)
-        {
-            return HandleError(ex);
-        }
-    }
+    public async Task<IActionResult> GetById(Guid id, CancellationToken ct) =>
+        (await promocoes.ObterAsync(id, ct)).Match<IActionResult>(
+            promocao => Ok(PromotionResponse.De(promocao, relogio.GetUtcNow())), this.Erro);
 
     [HttpPost]
-    [ProducesResponseType(typeof(PromotionDTO), 201)]
-    public async Task<IActionResult> Create([FromBody] PromotionDTO dto)
-    {
-        try
-        {
-            var p = new PromotionEntity
-            {
-                Title = "Promotion", // Default value for backward compatibility
-                Description = "Discount promotion", // Default value
-                GameIds = new List<Guid>(), // Default empty list
-                Discount = dto.Discount,
-                ValidUntil = dto.ValidUntil
-            };
-
-            await _promotionService.AddAsync(p);
-
-            dto.Id = p.Id;
-            return CreatedAtAction(nameof(GetById), new { id = p.Id }, dto);
-        }
-        catch (Exception ex)
-        {
-            return HandleError(ex);
-        }
-    }
+    [ProducesResponseType(typeof(PromotionResponse), 201)]
+    [ProducesResponseType(400)]
+    public async Task<IActionResult> Create([FromBody] PromotionRequest request, CancellationToken ct) =>
+        (await promocoes.CriarAsync(request.ParaDados(), ct)).Match<IActionResult>(
+            promocao => CreatedAtAction(nameof(GetById), new { id = promocao.Id },
+                PromotionResponse.De(promocao, relogio.GetUtcNow())),
+            this.Erro);
 
     [HttpPut("{id:guid}")]
-    [ProducesResponseType(typeof(PromotionDTO), 200)]
+    [ProducesResponseType(typeof(PromotionResponse), 200)]
+    [ProducesResponseType(400)]
     [ProducesResponseType(404)]
-    public async Task<IActionResult> Update(Guid id, [FromBody] PromotionDTO dto)
-    {
-        try
-        {
-            var existing = await _promotionService.GetByIdAsync(id);
-            if (existing == null) return NotFoundById<PromotionEntity>(id);
+    [ProducesResponseType(409)]
+    public async Task<IActionResult> Update(Guid id, [FromBody] PromotionRequest request, CancellationToken ct) =>
+        (await promocoes.AlterarAsync(id, request.ParaDados(), ct)).Match<IActionResult>(
+            promocao => Ok(PromotionResponse.De(promocao, relogio.GetUtcNow())), this.Erro);
 
-            existing.Discount = dto.Discount;
-            existing.ValidUntil = dto.ValidUntil;
-
-            await _promotionService.UpdateAsync(existing);
-
-            dto.Id = id;
-            return Ok(dto);
-        }
-        catch (Exception ex)
-        {
-            return HandleError(ex);
-        }
-    }
-
+    /// <summary>Encerra a promoção. O registro é mantido e os preços já pagos não mudam.</summary>
     [HttpDelete("{id:guid}")]
     [ProducesResponseType(204)]
     [ProducesResponseType(404)]
-    public async Task<IActionResult> Delete(Guid id)
-    {
-        try
-        {
-            var existing = await _promotionService.GetByIdAsync(id);
-            if (existing == null) return NotFoundById<PromotionEntity>(id);
-
-            await _promotionService.DeleteAsync(id);
-            return NoContent();
-        }
-        catch (Exception ex)
-        {
-            return HandleError(ex);
-        }
-    }
+    [ProducesResponseType(409)]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken ct) =>
+        (await promocoes.EncerrarAsync(id, ct)).Match<IActionResult>(_ => NoContent(), this.Erro);
 }

@@ -1,177 +1,53 @@
 using Microsoft.AspNetCore.Mvc;
 using TheThroneOfGames.API.Controllers.Base;
-using TheThroneOfGames.Application.Interface;
-using TheThroneOfGames.Domain.Entities;
-using ApiDTO = TheThroneOfGames.API.Models.DTO;
+using TheThroneOfGames.API.Http;
+using TheThroneOfGames.API.Models.DTO;
+using TheThroneOfGames.Application.Catalogo;
 
 namespace TheThroneOfGames.API.Controllers.Admin;
 
-public class GameController : AdminControllerBase
+public class GameController(JogoService jogos) : AdminControllerBase
 {
-    private readonly IGameService _gameService;
-
-    public GameController(IGameService gameService)
-    {
-        _gameService = gameService;
-    }
-
     [HttpGet]
-    [ProducesResponseType(typeof(List<ApiDTO.GameListDTO>), 200)]
-    public async Task<IActionResult> GetAll()
-    {
-        try
-        {
-            var games = await _gameService.GetAllAsync();
-
-            var gameDtos = games.Select(g => new ApiDTO.GameListDTO
-            {
-                Id = g.Id,
-                Name = g.Name,
-                Genre = g.Genre,
-                Price = g.Price
-            }).ToList();
-
-            return Ok(gameDtos);
-        }
-        catch (Exception ex)
-        {
-            return HandleError(ex);
-        }
-    }
+    [ProducesResponseType(typeof(List<GameResponse>), 200)]
+    public async Task<IActionResult> GetAll(CancellationToken ct) =>
+        Ok((await jogos.ListarAsync(ct)).Select(GameResponse.De));
 
     [HttpGet("{id:guid}")]
-    [ProducesResponseType(typeof(ApiDTO.GameDTO), 200)]
+    [ProducesResponseType(typeof(GameResponse), 200)]
     [ProducesResponseType(404)]
-    public async Task<IActionResult> GetById(Guid id)
-    {
-        try
-        {
-            var game = await _gameService.GetByIdAsync(id);
-
-            if (game == null)
-            {
-                return NotFound(new { Message = $"Jogo com ID {id} não encontrado" });
-            }
-
-            var gameDto = new ApiDTO.GameDTO
-            {
-                Id = game.Id,
-                Name = game.Name,
-                Genre = game.Genre,
-                Price = game.Price,
-                Description = game.Description,
-                CreatedAt = game.CreatedAt,
-                UpdatedAt = game.UpdatedAt,
-                IsAvailable = game.IsAvailable
-            };
-
-            return Ok(gameDto);
-        }
-        catch (Exception ex)
-        {
-            return HandleError(ex);
-        }
-    }
+    public async Task<IActionResult> GetById(Guid id, CancellationToken ct) =>
+        (await jogos.ObterAsync(id, ct)).Match<IActionResult>(jogo => Ok(GameResponse.De(jogo)), this.Erro);
 
     [HttpPost]
-    [ProducesResponseType(typeof(ApiDTO.GameDTO), 201)]
-    public async Task<IActionResult> Create([FromBody] ApiDTO.GameDTO gameDto)
-    {
-        try
-        {
-            var game = new GameEntity
-            {
-                Id = Guid.NewGuid(),
-                Name = gameDto.Name,
-                Genre = gameDto.Genre,
-                Price = gameDto.Price,
-                Description = gameDto.Description,
-                IsAvailable = gameDto.IsAvailable
-            };
-
-            await _gameService.AddAsync(game);
-
-            var createdDto = new ApiDTO.GameDTO
-            {
-                Id = game.Id,
-                Name = game.Name,
-                Genre = game.Genre,
-                Price = game.Price,
-                Description = game.Description,
-                CreatedAt = game.CreatedAt,
-                IsAvailable = game.IsAvailable
-            };
-
-            return CreatedAtAction(nameof(GetById), new { id = game.Id }, createdDto);
-        }
-        catch (Exception ex)
-        {
-            return HandleError(ex);
-        }
-    }
+    [ProducesResponseType(typeof(GameResponse), 201)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(409)]
+    public async Task<IActionResult> Create([FromBody] GameRequest request, CancellationToken ct) =>
+        (await jogos.CadastrarAsync(request.ParaDados(), ct)).Match<IActionResult>(
+            jogo => CreatedAtAction(nameof(GetById), new { id = jogo.Id }, GameResponse.De(jogo)),
+            this.Erro);
 
     [HttpPut("{id:guid}")]
-    [ProducesResponseType(typeof(ApiDTO.GameDTO), 200)]
+    [ProducesResponseType(typeof(GameResponse), 200)]
+    [ProducesResponseType(400)]
     [ProducesResponseType(404)]
-    public async Task<IActionResult> Update(Guid id, [FromBody] ApiDTO.GameDTO gameDto)
-    {
-        try
-        {
-            var game = await _gameService.GetByIdAsync(id);
-            if (game == null)
-            {
-                return NotFound(new { Message = $"Jogo com ID {id} não encontrado" });
-            }
+    [ProducesResponseType(409)]
+    public async Task<IActionResult> Update(Guid id, [FromBody] GameRequest request, CancellationToken ct) =>
+        (await jogos.AtualizarAsync(id, request.ParaDados(), ct)).Match<IActionResult>(
+            jogo => Ok(GameResponse.De(jogo)), this.Erro);
 
-            game.Name = gameDto.Name;
-            game.Genre = gameDto.Genre;
-            game.Price = gameDto.Price;
-            game.Description = gameDto.Description;
-            game.IsAvailable = gameDto.IsAvailable;
-            game.UpdatedAt = DateTime.UtcNow;
-
-            await _gameService.UpdateAsync(game);
-
-            var updatedDto = new ApiDTO.GameDTO
-            {
-                Id = game.Id,
-                Name = game.Name,
-                Genre = game.Genre,
-                Price = game.Price,
-                Description = game.Description,
-                CreatedAt = game.CreatedAt,
-                UpdatedAt = game.UpdatedAt,
-                IsAvailable = game.IsAvailable
-            };
-
-            return Ok(updatedDto);
-        }
-        catch (Exception ex)
-        {
-            return HandleError(ex);
-        }
-    }
-
+    /// <summary>Exclui o jogo do catálogo. Nada é apagado, e quem o adquiriu continua com ele.</summary>
     [HttpDelete("{id:guid}")]
     [ProducesResponseType(204)]
     [ProducesResponseType(404)]
-    public async Task<IActionResult> Delete(Guid id)
-    {
-        try
-        {
-            var game = await _gameService.GetByIdAsync(id);
-            if (game == null)
-            {
-                return NotFound(new { Message = $"Jogo com ID {id} não encontrado" });
-            }
+    public async Task<IActionResult> Delete(Guid id, CancellationToken ct) =>
+        (await jogos.IndisponibilizarAsync(id, ct)).Match<IActionResult>(_ => NoContent(), this.Erro);
 
-            await _gameService.DeleteAsync(id);
-
-            return NoContent();
-        }
-        catch (Exception ex)
-        {
-            return HandleError(ex);
-        }
-    }
+    /// <summary>Devolve ao catálogo um jogo excluído.</summary>
+    [HttpPost("{id:guid}/enable")]
+    [ProducesResponseType(204)]
+    [ProducesResponseType(404)]
+    public async Task<IActionResult> Enable(Guid id, CancellationToken ct) =>
+        (await jogos.DisponibilizarAsync(id, ct)).Match<IActionResult>(_ => NoContent(), this.Erro);
 }

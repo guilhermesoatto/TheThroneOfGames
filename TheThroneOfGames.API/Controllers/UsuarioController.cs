@@ -1,122 +1,75 @@
-using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using TheThroneOfGames.API.Http;
 using TheThroneOfGames.API.Models.DTO;
-using TheThroneOfGames.Application.Interface;
-using TheThroneOfGames.Domain.Exceptions;
+using TheThroneOfGames.API.Services;
+using TheThroneOfGames.Application.Identidade;
+using TheThroneOfGames.Domain.Identidade;
+using TheThroneOfGames.Domain.Shared;
 
-namespace TheThroneOfGames.API.Controllers
+namespace TheThroneOfGames.API.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class UsuarioController(UsuarioService usuarios, EmissorDeToken emissor) : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class UsuarioController : ControllerBase
+    private static readonly ValidationError CredenciaisObrigatorias =
+        new("usuario.credenciais_obrigatorias", "E-mail e senha são obrigatórios.");
+
+    [HttpPost("pre-register")]
+    [AllowAnonymous]
+    [ProducesResponseType(200)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(409)]
+    public async Task<IActionResult> PreRegisterUser([FromBody] PreRegisterRequest request, CancellationToken ct) =>
+        (await usuarios.PreCadastrarAsync(request.Name, request.Email, request.Password, ct)).Match<IActionResult>(
+            // Sem serviço de e-mail nesta fase, o token volta na resposta (R10).
+            activationToken => Ok(new { message = "E-mail de ativação enviado.", activationToken }),
+            this.Erro);
+
+    [HttpPost("activate")]
+    [HttpGet("activate")]
+    [AllowAnonymous]
+    [ProducesResponseType(200)]
+    [ProducesResponseType(400)]
+    public async Task<IActionResult> ActivateUser([FromQuery] string? activationToken, CancellationToken ct) =>
+        (await usuarios.AtivarAsync(activationToken, ct)).Match<IActionResult>(
+            _ => Ok(new { message = "Usuário ativado com sucesso." }), this.Erro);
+
+    [HttpPost("login")]
+    [AllowAnonymous]
+    [ProducesResponseType(200)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(401)]
+    public async Task<IActionResult> Login([FromBody] LoginRequest request, CancellationToken ct)
     {
-        private readonly IUsuarioService _userService;
-        private readonly TheThroneOfGames.API.Services.AuthenticationService _authService;
+        if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.Password))
+            return this.Erro(CredenciaisObrigatorias);
 
-        public UsuarioController(IUsuarioService userService, TheThroneOfGames.API.Services.AuthenticationService authService)
-        {
-            _userService = userService;
-            _authService = authService;
-        }
+        return (await usuarios.AutenticarAsync(request.Email, request.Password, ct)).Match<IActionResult>(
+            usuario => Ok(new { token = emissor.Emitir(usuario), role = usuario.Perfil.NomeDoPapel() }),
+            this.Erro);
+    }
 
-        [HttpPost("pre-register")]
-        [AllowAnonymous]
-        public async Task<IActionResult> PreRegisterUser([FromBody] UserDTO userDto)
-        {
-            // Validação do formato do e-mail
-            if (!Regex.IsMatch(userDto.Email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
-                return BadRequest("E-mail inválido.");
-            // Validação de senha
-            try
-            {
-                var activationToken = await _userService.PreRegisterUserAsync(userDto.Email, userDto.Name, userDto.Password);
+    [HttpGet("public-info")]
+    [AllowAnonymous]
+    public IActionResult PublicInfo() =>
+        // Usado pelos healthchecks do Docker.
+        Ok(new { message = "Public info" });
 
-                // TODO: Send email via EmailService — até lá, não há nenhum outro canal por onde o
-                // usuário recebe o token, então a resposta precisa incluí-lo (mesmo padrão já usado
-                // em GameStore.Usuarios.API.Controllers.UsuarioController na Fase 3/4). Sem isso,
-                // nenhuma conta registrada por este endpoint jamais poderia ser ativada.
-                return Ok(new { message = "E-mail de ativação enviado.", activationToken });
-            }
-            catch (ArgumentException ex)
-            {
-                return BadRequest(ex.Message);
-            }
-            catch (ConflictException ex)
-            {
-                return Conflict(new { error = ex.Message });
-            }
-        }
+    /// <summary>Atualiza o perfil de quem está autenticado.</summary>
+    [HttpPut("profile")]
+    [Authorize]
+    [ProducesResponseType(200)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(409)]
+    public async Task<IActionResult> UpdateProfile([FromBody] ProfileUpdateRequest request, CancellationToken ct)
+    {
+        // O dono é identificado pelo ID: o e-mail do JWT fica desatualizado depois de uma troca.
+        if (User.UsuarioId() is not { } usuarioId)
+            return Unauthorized();
 
-        [HttpPost("activate")]
-        [HttpGet("activate")]
-        [AllowAnonymous]
-        public async Task<IActionResult> ActivateUser([FromQuery] string activationToken)
-        {
-            try
-            {
-                // Lógica para validar o token e ativar o usuário
-                await _userService.ActivateUserAsync(activationToken);
-
-                return Ok(new { message = "Usuário ativado com sucesso." });
-            }
-            catch (ArgumentException ex)
-            {
-                return BadRequest(new { error = ex.Message });
-            }
-        }
-
-        [HttpPost("login")]
-        [AllowAnonymous]
-        public async Task<IActionResult> Login([FromBody] LoginDTO loginDto)
-        {
-            if (string.IsNullOrWhiteSpace(loginDto.Email) || string.IsNullOrWhiteSpace(loginDto.Password))
-                return BadRequest("E-mail e senha são obrigatórios.");
-
-            var token = await _authService.AuthenticateAsync(loginDto.Email, loginDto.Password);
-            if (token == null)
-                return Unauthorized("Credenciais inválidas ou conta não ativada.");
-
-            // Get user to extract role
-            var user = await _authService.GetUserByEmailAsync(loginDto.Email);
-            var role = user?.Role ?? "User";
-
-            return Ok(new { token, role });
-        }
-
-        [HttpGet("public-info")]
-        [AllowAnonymous]
-        public IActionResult PublicInfo()
-        {
-            // Minimal public info endpoint used by integration tests. Return OK when unauthenticated.
-            return Ok(new { message = "Public info" });
-        }
-
-        [HttpPut("profile")]
-        [Authorize]
-        public async Task<IActionResult> UpdateProfile([FromBody] Models.DTO.UserUpdateDTO updateDto)
-        {
-            // O alvo é sempre o dono do token, identificado pelo ID: o e-mail que está no JWT
-            // fica desatualizado depois de uma troca.
-            var subject = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
-                ?? User.FindFirst("sub")?.Value;
-            if (!Guid.TryParse(subject, out var userId))
-                return Unauthorized();
-
-            try
-            {
-                await _userService.UpdateUserProfileAsync(userId, updateDto.Name, updateDto.Email);
-            }
-            catch (ArgumentException ex)
-            {
-                return BadRequest(ex.Message);
-            }
-            catch (ConflictException ex)
-            {
-                return Conflict(new { error = ex.Message });
-            }
-
-            return Ok("Profile updated");
-        }
+        return (await usuarios.AtualizarPerfilAsync(usuarioId, request.Name, request.Email, ct))
+            .Match<IActionResult>(_ => Ok("Profile updated"), this.Erro);
     }
 }
