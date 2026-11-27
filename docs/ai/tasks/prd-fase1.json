@@ -1,0 +1,140 @@
+{
+  "$schema": "prd-v1",
+  "aggregate": "FCGMonolithFase1",
+  "boundedContext": "platform",
+  "createdAt": "2026-11-27T12:00:00Z",
+  "currentPhase": "0-prerequisites",
+  "description": "Tech Challenge FIAP Cloud Games, Fase 1: monólito .NET 10 (ADR-0006) para usuários e biblioteca de jogos adquiridos. Plano aprovado em docs/fase-1/PLANO-FASE-1.md. Cada fase do plano (A a D) exige aprovação do Domain Expert antes da seguinte.",
+  "businessRules": [
+    { "id": "R1", "rule": "Cadastro público sempre cria perfil User. O primeiro Admin vem de seed configurado por variável de ambiente. Só Admin promove outro." },
+    { "id": "R2", "rule": "E-mail único, sem diferenciar maiúsculas de minúsculas." },
+    { "id": "R3", "rule": "Aquisição imediata, sem gateway de pagamento. O preço pago fica registrado." },
+    { "id": "R4", "rule": "O mesmo usuário não adquire o mesmo jogo duas vezes." },
+    { "id": "R5", "rule": "Jogo indisponível não pode ser adquirido, mas continua na biblioteca de quem já tem. Excluir um jogo o torna indisponível." },
+    { "id": "R6", "rule": "Promoção tem título, desconto de 1% a 90%, início antes do fim e pelo menos um jogo." },
+    { "id": "R7", "rule": "Com várias promoções ativas vale o maior desconto, sem acumular." },
+    { "id": "R8", "rule": "Preço maior ou igual a zero. Nome de jogo único." },
+    { "id": "R9", "rule": "Token de ativação de uso único. Conta desativada só é reativada por Admin." },
+    { "id": "R10", "rule": "Sem serviço de e-mail, o token de ativação volta na resposta apenas no ambiente de demonstração, por configuração." }
+  ],
+  "tasks": [
+    {
+      "id": "E0",
+      "planPhase": "A",
+      "phase": "0-prerequisites",
+      "description": "Branch, ADR-0006, PRD e CONTEXT.md.",
+      "status": "in-progress",
+      "passes": false,
+      "testCommand": "node tools/validate-prd.js docs/ai/tasks/prd-fase1.json",
+      "artifacts": [
+        "docs/ai/knowledge/decisions/ADR-0006-Fase1-monolito-net10.md",
+        "docs/ai/tasks/prd-fase1.json",
+        "docs/ai/knowledge/CONTEXT.md"
+      ],
+      "blockReason": ""
+    },
+    {
+      "id": "E1",
+      "planPhase": "A",
+      "phase": "0-prerequisites",
+      "description": "Base .NET 10: CI sem publicação de imagem, compose sem segredos versionados, remoção de código sem uso (F10) e correção do pacote vulnerável (F9).",
+      "status": "not-started",
+      "passes": false,
+      "testCommand": "dotnet test TheThroneOfGames.sln",
+      "artifacts": [ ".github/workflows/ci-cd.yml", "docker-compose.yml" ]
+    },
+    {
+      "id": "E2",
+      "planPhase": "A",
+      "phase": "0-prerequisites",
+      "description": "Correção das falhas F1 a F7, cada uma com teste escrito antes da correção.",
+      "status": "not-started",
+      "passes": false,
+      "testCommand": "dotnet test TheThroneOfGames.sln",
+      "artifacts": [ "TheThroneOfGames.E2E.Tests", "TheThroneOfGames.Integration.Tests" ]
+    },
+    {
+      "id": "E3",
+      "planPhase": "B",
+      "phase": "1-domain",
+      "description": "Event Storming (criação de usuários e de jogos, aquisição e promoção) e linguagem ubíqua. Revisão do Domain Expert antes da refatoração.",
+      "status": "not-started",
+      "passes": false,
+      "testCommand": "revisão manual do Domain Expert",
+      "artifacts": [ "docs/fase-1/ddd" ]
+    },
+    {
+      "id": "E4",
+      "planPhase": "B",
+      "phase": "1-domain",
+      "description": "Refatoração DDD: Value Objects, agregados Usuario, Jogo, Promocao e Biblioteca, Result<T>, eventos de domínio, Domain sem NuGet e testes de arquitetura.",
+      "status": "not-started",
+      "passes": false,
+      "testCommand": "dotnet test TheThroneOfGames.sln",
+      "artifacts": [ "TheThroneOfGames.Domain", "TheThroneOfGames.Domain.Tests" ]
+    },
+    {
+      "id": "E5",
+      "planPhase": "B",
+      "phase": "2-application",
+      "description": "Biblioteca e promoções com BDD (Reqnroll) e TDD; administração completa de usuários; catálogo paginado com filtros.",
+      "status": "not-started",
+      "passes": false,
+      "testCommand": "dotnet test TheThroneOfGames.sln",
+      "artifacts": [ "TheThroneOfGames.Application", "TheThroneOfGames.Application.Tests" ]
+    },
+    {
+      "id": "E6",
+      "planPhase": "B",
+      "phase": "2-application",
+      "description": "ProblemDetails em middleware único, logs estruturados, Swagger documentado e métricas de negócio.",
+      "status": "not-started",
+      "passes": false,
+      "testCommand": "dotnet test TheThroneOfGames.sln",
+      "artifacts": [ "TheThroneOfGames.API" ]
+    },
+    {
+      "id": "E7",
+      "planPhase": "C",
+      "phase": "3-infrastructure",
+      "description": "Roteiro de uso pelo Swagger (Playwright) e teste de carga com k6, com linha de base.",
+      "status": "not-started",
+      "passes": false,
+      "testCommand": "a definir na etapa",
+      "artifacts": [ "tools", "docs/fase-1/carga" ]
+    },
+    {
+      "id": "E8",
+      "planPhase": "C",
+      "phase": "3-infrastructure",
+      "description": "Opcionais: Dapper, GraphQL, MongoDB como registro de eventos e Domain Storytelling; carga comparativa.",
+      "status": "not-started",
+      "passes": false,
+      "testCommand": "dotnet test TheThroneOfGames.sln",
+      "artifacts": [ "TheThroneOfGames.Infrastructure", "docs/fase-1/ddd" ]
+    },
+    {
+      "id": "E9",
+      "planPhase": "D",
+      "phase": "7-observability",
+      "description": "Documentação DDD final e README novo, validado em clone limpo.",
+      "status": "not-started",
+      "passes": false,
+      "testCommand": "validação manual em clone limpo",
+      "artifacts": [ "README.md", "docs/fase-1" ]
+    },
+    {
+      "id": "E10",
+      "planPhase": "D",
+      "phase": "7-observability",
+      "description": "Roteiro, vídeo com voz simulada abaixo de 15:00, legendas e relatório de entrega em PDF.",
+      "status": "not-started",
+      "passes": false,
+      "testCommand": "ffprobe do vídeo final",
+      "artifacts": [ "docs/fase-1/video" ]
+    }
+  ],
+  "acceptanceCriteria": {
+    "fase1": "Critérios de pronto da seção 13 de docs/fase-1/PLANO-FASE-1.md."
+  }
+}

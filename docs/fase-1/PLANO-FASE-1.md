@@ -1,0 +1,310 @@
+# Plano: Tech Challenge FIAP Cloud Games, Fase 1
+
+**Status:** aprovado em 27/11/2026, com uma alteração: **manter .NET 10** (D1). Em execução: Fase A.
+**Data:** 27/11/2026
+**Base de código:** `release/fase-2-monolito` (commit `70d22b1`). Branch de trabalho: `release/fase-1-monolito`.
+
+---
+
+## 1. Conclusão da avaliação
+
+O código atual é uma boa base. Já tem JWT, EF Core com migrations, Swagger, Serilog, correlation id, middleware de erro e 57 testes unitários/E2E passando. **Ainda não atende a Fase 1:**
+
+1. A **biblioteca de jogos adquiridos**, núcleo da fase, não está exposta na API. A lógica existe em `GameService`, mas nenhum endpoint a chama.
+2. **Qualquer pessoa pode se cadastrar como Admin.**
+3. Não há **Event Storming** nem **BDD/TDD** demonstrável.
+4. O projeto está em **.NET 10**, e o PDF pede **.NET 8**. Decisão: **manter .NET 10** (ADR-006).
+
+### O que o PDF pede
+
+| Bloco | Obrigatório | Opcional |
+|---|---|---|
+| Funcional | Cadastro (nome, e-mail, senha forte), JWT, perfis Usuário e Admin, biblioteca, jogos, administração de usuários, promoções | |
+| Arquitetura e dados | Monólito .NET 8, EF Core, migrations | MongoDB, Dapper |
+| API | Controllers ou Minimal API, middleware de erros, logs estruturados, Swagger | GraphQL |
+| Qualidade e DDD | Testes unitários, TDD ou BDD em 1 módulo, Event Storming, princípios DDD | Domain Storytelling |
+| Entregáveis | Vídeo de até 15 min, documentação DDD (Miro ou equivalente), repositório com testes e README, relatório PDF/TXT | |
+
+A entrega vale 90% da nota das disciplinas da fase. O relatório precisa de nome do grupo, participantes com usuário do Discord e os links da documentação, do repositório e do vídeo.
+
+---
+
+## 2. Decisões para aprovar
+
+Responder **"aprovado"** aceita todas as recomendações.
+
+| # | Decisão | Recomendação | Alternativa e consequência |
+|---|---|---|---|
+| D1 | Versão do .NET | **Decidido: .NET 10** (ADR-006). O [.NET 8 saiu de suporte em 10/11/2026](https://devblogs.microsoft.com/dotnet/dotnet-8-9-end-of-support/). | Risco: o PDF cita .NET 8. Confirmar com o professor no Discord e justificar no README e no vídeo. |
+| D2 | Itens opcionais | **Fazer os 4**, em etapa separada, só depois de os obrigatórios estarem verdes. | Cortar opcionais não tira pontos. |
+| D3 | Voz do vídeo | **Voz local "Microsoft Maria"** (pt-BR, offline, já testada). O motor de voz fica trocável. | Voz neural via `edge-tts`: tende a soar mais natural, mas é um cliente não oficial que envia o texto da narração a um serviço online da Microsoft. Ou narração humana com o roteiro. |
+| D4 | Branch e commits | Criar **`release/fase-1-monolito`** a partir da Fase 2, com **commits locais** (são a evidência do TDD). A Fase 2 fica intacta. Sem push sem o seu pedido. | |
+| D5 | Documentação DDD | **draw.io + PNG versionados no repositório** (equivalente ao Miro). | Quadro no Miro, usando a sua conta. |
+| D6 | Instalações e dependências | Aprovar a lista da seção 11. | |
+| D7 | Regras de negócio e nomes | Aprovar a seção 5. | |
+
+**Sobre a voz simulada:** o PDF diz que um integrante do grupo grava ou que o grupo se divide para apresentar. Não fala em voz sintética. **Confirme no Discord se é aceita.** Se não for, o mesmo roteiro e o mesmo vídeo servem para narração humana.
+
+**Informações que só você tem** (não bloqueiam o início): prazo de entrega, nome do grupo, participantes com usuário do Discord, e o material da disciplina de DDD. O PDF exige "diagramas conforme apresentado na disciplina", e eu não sei quais foram. O prazo define se os opcionais entram.
+
+---
+
+## 3. Matriz de requisitos
+
+✅ atende · ⚠️ parcial · ❌ falta
+
+| Requisito | Situação | Evidência ou o que falta |
+|---|---|---|
+| Cadastro por nome, e-mail e senha | ⚠️ | Dois endpoints (`register` e `pre-register`); e-mail não é único |
+| Validação de e-mail e senha forte | ⚠️ | A senha é validada no serviço. O e-mail só é validado no `pre-register` |
+| JWT | ✅ | Chave de exemplo versionada em `appsettings.json` |
+| Dois níveis de acesso | ⚠️ | Os perfis existem, mas o cliente escolhe o próprio perfil |
+| Usuário acessa a plataforma e a biblioteca | ❌ | `GET /api/game` só lista o catálogo. Não há aquisição nem biblioteca |
+| Admin cadastra jogos | ⚠️ | O CRUD existe, sem regras no domínio |
+| Admin administra usuários | ⚠️ | Lista, consulta, muda perfil, ativa e desativa. Não cria, edita nem exclui |
+| Admin cria promoções | ⚠️ | Só grava desconto e validade. Título, descrição e jogos são fixos no código (`PromotionController.cs:73-75`). O preço não muda |
+| Monólito | ✅ | |
+| EF Core para usuários e jogos | ✅ | Há um segundo `DbContext` sem uso na aplicação |
+| Migrations | ✅ | 3 migrations, sem mudança de modelo pendente |
+| Controllers ou Minimal API | ✅ | Restam endpoints de exemplo (`value1`, `value2`) |
+| Middleware de erros e logs estruturados | ⚠️ | Expõe a mensagem interna do erro. Os controllers de admin engolem exceções sem registrar log |
+| Swagger | ⚠️ | Título "Minha Super Minimal API", contato "Seu Nome", sem descrição por endpoint, só em Development |
+| Testes unitários das regras de negócio | ⚠️ | Parte só verifica se um tipo existe. Promoções sem teste |
+| TDD ou BDD em um módulo | ❌ | Sem evidência |
+| Event Storming (usuários e jogos) | ❌ | Não encontrei no repositório |
+| Princípios DDD | ⚠️ | Jogo, compra e promoção são anêmicos; sem Value Objects; o Domain referencia o pacote do EF; a Application depende da Infrastructure; há modelos duplicados |
+| *Opcional:* MongoDB, Dapper, GraphQL, Domain Storytelling | ❌ | |
+| README completo | ⚠️ | Descreve a Fase 2 |
+| Vídeo, documentação DDD, relatório da Fase 1 | ❌ | O relatório existente é da Fase 4, com o grupo ainda como `[INSERIR]` |
+
+---
+
+## 4. Falhas encontradas no código
+
+Cada correção começa por um teste que reproduz a falha.
+
+| # | Gravidade | Falha | Onde |
+|---|---|---|---|
+| F1 | Crítica | O cadastro público aceita `role=Admin`. O teste E2E atual usa exatamente isso, e passa | `UsuarioController.cs:48,87`; `UsuarioService.cs:120` |
+| F2 | Crítica | Conta desativada pode se reativar: o token de ativação nunca é invalidado e `/activate` é anônimo | `UsuarioService.cs:53-59` |
+| F3 | Crítica | E-mails duplicados são aceitos: não há checagem nem índice único no contexto em uso | `UsuarioService`, `MainDbContext` |
+| F4 | Crítica | Excluir um jogo o apaga em cascata da biblioteca de todos | migration `UpdateMappings` |
+| F5 | Alta | A resposta de erro 500 devolve a mensagem interna da exceção | `ExceptionMiddleware.cs:30` |
+| F6 | Alta | Token de ativação inválido gera erro 500 em vez de 400 | `UsuarioService.cs:57` |
+| F7 | Alta | O usuário comum não consegue trocar o próprio e-mail (recebe 403) | `UsuarioController.cs:158` |
+| F8 | Alta | A consulta da biblioteca carrega as tabelas inteiras de compras e jogos em memória | `GameService.cs:88-93` |
+| F9 | Alta | `System.Security.Cryptography.Pkcs` 10.0.0 tem vulnerabilidade HIGH ([GHSA-846f-f764-76mx](https://github.com/advisories/GHSA-846f-f764-76mx)). Vem do `MimeKit` (sem uso) e do `SqlClient`. O job `security-scan` está configurado para falhar nesse caso | `Infrastructure.csproj` |
+| F10 | Média | Código e dependências sem uso: `AppDbContext`, `UserEntity`, classes `*Domain` e `Legacy`, `PurchaseService`, `ResiliencePolicies`, métricas de negócio nunca registradas, `MimeKit`, `BCrypt` | várias camadas |
+
+F1 está confirmada por teste que passa, e F9 pela auditoria de pacotes. As demais vêm de leitura do código e das migrations, e serão confirmadas pelos testes de reprodução.
+
+---
+
+## 5. Regras de negócio propostas
+
+O PDF não define estes pontos, e a governança do repositório proíbe adivinhar regras de negócio.
+
+| # | Regra proposta |
+|---|---|
+| R1 | O cadastro público sempre cria perfil Usuário. O primeiro Admin vem de um seed com credenciais em variável de ambiente. Só um Admin promove outro |
+| R2 | E-mail único, sem diferenciar maiúsculas de minúsculas |
+| R3 | Aquisição imediata, sem gateway de pagamento. O preço pago fica registrado |
+| R4 | O mesmo usuário não adquire o mesmo jogo duas vezes (índice único) |
+| R5 | Jogo indisponível não pode ser adquirido, mas continua na biblioteca de quem já tem. "Excluir" passa a indisponibilizar |
+| R6 | Promoção tem título, desconto de 1% a 90%, início antes do fim e pelo menos um jogo |
+| R7 | Com várias promoções ativas, vale o maior desconto, sem somar |
+| R8 | Preço maior ou igual a zero (jogo gratuito permitido). Nome de jogo único |
+| R9 | Token de ativação de uso único. Conta desativada só é reativada por Admin |
+| R10 | Sem serviço de e-mail, o token de ativação volta na resposta apenas no ambiente de demonstração, por configuração |
+
+**Agregados:** `Usuario`, `Jogo`, `Promocao` e `Biblioteca` (termo novo no glossário). Os nomes ficam em português: o glossário do repositório proíbe `GameEntity` e `UserEntity`. `Pedido` fica fora da Fase 1. As renomeações de tabelas usam **migrations novas**, sem editar as já existentes.
+
+---
+
+## 6. Etapas de execução
+
+Tamanho relativo: P, M, G. A governança exige sua aprovação ao fim de cada fase, por isso há **4 pontos de aprovação**.
+
+### Fase A: Fundação
+| Etapa | Entrega | Tam. | Pronto quando |
+|---|---|---|---|
+| E0 Preparação | Branch, ADR-006, `prd-fase1.json`, `CONTEXT.md` atualizado (hoje descreve pastas `GameStore.*` que não existem nesta branch) | P | O PRD passa no `validate-prd.js` |
+| E1 Base .NET 10 | CI só com build, testes e segurança (sem publicar imagem), compose sem segredos versionados, remoção de F10, correção de F9 | M | Build ok, testes verdes (inclusive integração com SQL real) e auditoria sem HIGH/CRITICAL |
+| E2 Segurança e bugs | F1 a F7, com teste antes da correção | M | Cada falha tem teste que falhava e passou |
+
+**Aprovação 1**
+
+### Fase B: Domínio e funcionalidades
+| Etapa | Entrega | Tam. | Pronto quando |
+|---|---|---|---|
+| E3 Event Storming | Fluxos de criação de usuário e de jogo (obrigatórios), mais aquisição e promoção; linguagem ubíqua | M | Você revisa o modelo **antes** da refatoração |
+| E4 Refatoração DDD | Value Objects (`Email`, `Senha`, `Preco`, `Desconto`, `PeriodoDeVigencia`), agregados com invariantes, `Result<T>`, eventos de domínio, Domain sem NuGet, Application sem referência à Infrastructure | G | Testes de arquitetura (ArchUnitNET) verdes |
+| E5 Biblioteca e promoções | Adquirir, listar a biblioteca, listar disponíveis; promoção completa aplicada ao preço; administração completa de usuários; catálogo paginado com filtros. **BDD** (Reqnroll, Gherkin em português) na Biblioteca e **TDD** em Value Objects e cálculo de preço | G | Cenários verdes e histórico de commits mostrando teste vermelho e depois verde |
+| E6 Qualidade da API | Erros em `ProblemDetails` num único middleware, logs com `traceId`, `correlationId` e usuário, sem senha ou token; Swagger com descrições, exemplos e códigos de resposta; métricas de negócio no Grafana | M | Nenhum `try/catch` repetido nos controllers e Swagger revisado |
+
+F8 fica para as etapas E7 e E8, para medir o antes e o depois.
+
+**Aprovação 2**
+
+### Fase C: Provas de uso e opcionais
+| Etapa | Entrega | Tam. | Pronto quando |
+|---|---|---|---|
+| E7 Uso via Swagger e carga | Seções 7 e 8, com medição de linha de base | M | Roteiro de uso 100% verde e relatório de carga gerado |
+| E8 Opcionais | **Dapper** na consulta da biblioteca; **GraphQL** (HotChocolate) para jogos com filtros dinâmicos; **MongoDB** como registro dos eventos de domínio, com SQL Server e EF Core como fonte principal; **Domain Storytelling** | G | Testes de cada item e carga repetida com comparação |
+
+Na biblioteca, F8 é corrigida primeiro com uma consulta EF adequada. Depois o Dapper é medido contra essa versão. Assim o ganho do Dapper não se mistura com a correção do bug, e o relatório mostra o número real, mesmo que seja pequeno.
+
+**Aprovação 3**
+
+### Fase D: Entrega
+| Etapa | Entrega | Tam. | Pronto quando |
+|---|---|---|---|
+| E9 Documentação | Event Storming final, mapa de contexto, diagramas de agregados e camadas, README novo | M | Um clone limpo roda seguindo só o README |
+| E10 Vídeo e relatório | Roteiro, MP4 narrado, legendas, relatório em PDF | M | Vídeo com menos de 15:00 |
+
+**Aprovação 4**
+
+---
+
+## 7. Teste simulando uso pelo Swagger
+
+Um script Playwright usa o **Swagger UI** como uma pessoa usaria (*Authorize*, *Try it out*, *Execute*). Ele confere o status HTTP de cada passo e interrompe se algo divergir. O mesmo script serve de ensaio e de base para a gravação.
+
+| # | Ação | Esperado |
+|---|---|---|
+| 1 | Cadastro com e-mail inválido | 400 |
+| 2 | Cadastro com senha fraca | 400 |
+| 3 | Cadastro tentando enviar perfil Admin | conta criada como Usuário |
+| 4 | Cadastro válido | 201 |
+| 5 | Mesmo e-mail de novo | 409 |
+| 6 | Login antes de ativar | 401 |
+| 7 | Ativar e depois reutilizar o token | 200 e depois 400 |
+| 8 | Login e *Authorize* | 200 com JWT |
+| 9 | Rota de admin sem token e como Usuário | 401 e 403 |
+| 10 | Admin cria jogo, depois tenta preço negativo | 201 e 400 |
+| 11 | Admin cria promoção | 201 |
+| 12 | Usuário vê o preço promocional e adquire; tenta de novo | 201 e 409 |
+| 13 | Usuário consulta a biblioteca | 200 com o jogo |
+| 14 | Admin desativa o usuário, que tenta entrar e se reativar | 401 no login e 400 na reativação |
+| 15 | Localizar no log o `x-correlation-id` de uma resposta de erro | log correspondente |
+
+---
+
+## 8. Teste de carga
+
+O Swagger UI não serve para gerar carga. Por isso o **k6** chama os mesmos endpoints publicados no contrato OpenAPI. A visualização fica no painel web do k6 (exporta HTML) e no **Grafana** que já existe no projeto (requisições, latência, erros, CPU e memória).
+
+| Perfil | Carga | Duração aproximada | Objetivo |
+|---|---|---|---|
+| Smoke | 1 usuário virtual | 30 s | Validar o script |
+| Carga | rampa de 0 a 50 | 5 min | Uso esperado |
+| Estresse | degraus de 50 a 300 | 8 min | Achar o ponto de degradação |
+| Pico | 10, 200, 10 | 2 min | Medir a recuperação |
+| Demonstração | rampa até 50 | 90 s | Gravar no vídeo |
+
+- **Mix com pausas entre ações:** 60% catálogo, 20% biblioteca, 10% aquisição, 7% login, 3% cadastro e ativação.
+- **Massa de dados:** cerca de 100 jogos, um grupo de usuários e bibliotecas já preenchidas.
+- **Metas iniciais, a calibrar na linha de base:** erros abaixo de 1% (409 esperado não conta); p95 de leitura abaixo de 300 ms; aquisição abaixo de 500 ms; login abaixo de 800 ms. O login usa CPU de propósito (PBKDF2 com 100 mil iterações) e é medido à parte.
+- **Concorrência:** várias requisições simultâneas do mesmo usuário para o mesmo jogo devem resultar em **uma** aquisição e 409 nas demais. Ao final, a base não pode ter duplicatas.
+- **Limite dos números:** gerador, API e banco rodam na mesma máquina (12 CPUs lógicas, 15,7 GB). Os resultados servem para comparar versões, não para estimar capacidade em produção. O teste roda somente contra o ambiente local.
+
+---
+
+## 9. Vídeo com voz simulada
+
+**É viável.** A voz "Microsoft Maria Desktop" (pt-BR) gerou nesta máquina um áudio de teste de 17 s, e o `ffmpeg` está instalado. A branch `release/fase-4-kubernetes` já tem uma base reaproveitável: `tools/record-delivery.js` (Playwright com narração) e `tools/win-tts.ps1`. A montagem de ponta a ponta ainda precisa ser testada nesta fase.
+
+**Fluxo:** roteiro (fonte única de cena, fala e ação) → um áudio por fala → Playwright executa cada cena no ritmo do áudio → `ffmpeg` junta tudo → `ffprobe` confere a duração → legendas `.srt` geradas do mesmo texto.
+
+**Privacidade:** o script da Fase 4 grava a tela inteira, o que pode capturar notificações e janelas pessoais. A proposta é gravar **só a área do navegador**. Resultados de testes, cobertura, código, logs e relatório de carga serão exibidos como páginas no navegador.
+
+### Estrutura do roteiro (alvo de 14:00)
+
+| Tempo | Cena | Requisito demonstrado |
+|---|---|---|
+| 00:00–00:45 | Abertura: problema, objetivo e grupo | Contexto |
+| 00:45–02:30 | Event Storming de usuários e jogos, linguagem ubíqua, diagramas | DDD e documentação |
+| 02:30–03:30 | Monólito em camadas, agregados e Value Objects no código | Arquitetura e DDD |
+| 03:30–04:15 | Modelo EF Core, migrations e tabelas | Persistência |
+| 04:15–08:15 | Roteiro de uso no Swagger (seção 7) | Cadastro, JWT, perfis, biblioteca, administração e promoções |
+| 08:15–09:00 | Respostas de erro e logs com correlation id | Middleware e logs |
+| 09:00–10:15 | Testes, cenários BDD, histórico TDD e cobertura | Qualidade |
+| 10:15–12:15 | k6 com Grafana (execução curta) e comparação antes/depois | Carga |
+| 12:15–13:30 | GraphQL, Dapper, estrutura do MongoDB e Domain Storytelling | Opcionais (a estrutura do MongoDB passa a ser obrigatória no vídeo se ele for usado) |
+| 13:30–14:00 | Encerramento e links | Entregáveis |
+
+O texto completo da narração será escrito na E10, quando endpoints e resultados forem definitivos. Se os opcionais forem cortados, a cena deles sai.
+
+---
+
+## 10. Entregáveis e responsabilidades
+
+| Eu preparo | Só você faz |
+|---|---|
+| Código, testes e migrations | Confirmar no Discord o .NET e a voz sintética |
+| Documentação DDD e README | Informar prazo, grupo e usuários do Discord |
+| Scripts e relatórios de uso e de carga | Revisar o vídeo e subir no YouTube (ou outro serviço) |
+| Roteiro, MP4 e legendas | Garantir o acesso dos avaliadores ao repositório |
+| Relatório em PDF para você completar e revisar | Postar o relatório na plataforma na data |
+
+Commit, push e merge só acontecem com o seu pedido. A evidência de TDD depende do histórico de commits, então aprovar este plano autoriza **commits locais** na branch da Fase 1. Push continua dependendo de pedido seu.
+
+---
+
+## 11. Pré-requisitos e instalações
+
+Antes de cada download eu informo arquivo, origem e tamanho e aguardo a sua confirmação. Antes de adicionar cada pacote, faço a auditoria de vulnerabilidades e confiro a licença.
+
+| Item | Para quê | Situação atual |
+|---|---|---|
+| `System.Security.Cryptography.Pkcs` 10.0.15 (nuget.org, 1,1 MB) | Corrigir F9 | Download autorizado em 27/11/2026 |
+| Docker Desktop | SQL Server, MongoDB, Prometheus e Grafana | Instalado, mas parado: precisa ser iniciado |
+| k6 (winget ou imagem `grafana/k6`) | Carga | Não instalado |
+| Playwright e Chromium (npm) | Uso via Swagger e gravação | A instalar ou conferir em `tools/` |
+| ffmpeg e voz pt-BR | Vídeo | Disponíveis |
+| Pacotes NuGet novos: Reqnroll, ArchUnitNET, Dapper, HotChocolate, MongoDB.Driver | BDD, arquitetura e opcionais | A adicionar |
+| `edge-tts` (pip) | Só se escolher a voz neural | Não encontrado |
+
+---
+
+## 12. Riscos
+
+| Risco | Mitigação |
+|---|---|
+| Avaliador não aceitar .NET 10 no lugar do .NET 8 pedido | ADR-006, justificativa no README e no vídeo, confirmação no Discord |
+| Voz sintética não ser aceita | Narração humana com o mesmo roteiro |
+| Prazo curto | Obrigatórios primeiro; opcionais são cortáveis |
+| A refatoração DDD quebrar o que funciona | Testes de comportamento antes de mexer, em passos pequenos |
+| Vídeo passar de 15 min | Alvo de 14:00 e verificação automática |
+| Falha durante a gravação | Ensaio completo com o script antes de gravar |
+| Segredos no repositório (há senhas de desenvolvimento no `docker-compose.yml`) | Mover para `.env` fora do Git e revisar o histórico antes de abrir o repositório |
+
+---
+
+## 13. Critérios de pronto
+
+- [ ] Cada requisito obrigatório da seção 3 em ✅, com teste ou evidência no vídeo
+- [ ] F1 a F10 resolvidas
+- [ ] Testes unitários, BDD, arquitetura, integração e E2E verdes
+- [ ] Auditoria de pacotes sem HIGH/CRITICAL
+- [ ] Roteiro de uso no Swagger 100% verde
+- [ ] Relatório de carga com linha de base e comparação
+- [ ] Event Storming de criação de usuários e de jogos, com os diagramas da disciplina
+- [ ] README validado em um clone limpo
+- [ ] Vídeo com menos de 15:00
+- [ ] Relatório com grupo, participantes, Discord e links
+
+---
+
+## Anexo: o que foi verificado
+
+| Verificação | Resultado |
+|---|---|
+| `dotnet test TheThroneOfGames.sln` | 57 passaram (15 de domínio, 32 de aplicação, 5 de infraestrutura, 5 E2E). 6 de integração falharam |
+| Causa das falhas de integração | Erro de conexão com o SQL Server; o padrão é `localhost,1433` e o Docker está parado. **Não foram validados contra um SQL real** |
+| `dotnet ef migrations has-pending-model-changes` | Sem mudanças pendentes |
+| Auditoria de pacotes | 1 pacote com avisos HIGH e moderado (F9) |
+| Voz pt-BR local | Áudio de 17 s gerado |
+| **Não verificado** | API em execução e Swagger no navegador; situação do GitHub Actions (`gh` não instalado); consulta ao ChromaDB prevista na governança |
+
+Nesta análise, o único arquivo criado no repositório foi este plano, ainda sem commit.
