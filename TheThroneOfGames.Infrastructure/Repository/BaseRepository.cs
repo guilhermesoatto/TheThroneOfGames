@@ -13,7 +13,7 @@ namespace TheThroneOfGames.Infrastructure.Repository
             _context = context;
         }
 
-        public async Task AddAsync(TEntity entity)
+        public virtual async Task AddAsync(TEntity entity)
         {
             await _context.Set<TEntity>().AddAsync(entity);
             await _context.SaveChangesAsync();
@@ -39,7 +39,7 @@ namespace TheThroneOfGames.Infrastructure.Repository
             return await _context.Set<TEntity>().FindAsync(id);
         }
 
-        public async Task UpdateAsync(TEntity entity)
+        public virtual async Task UpdateAsync(TEntity entity)
         {
             _context.Set<TEntity>().Update(entity);
             await _context.SaveChangesAsync();

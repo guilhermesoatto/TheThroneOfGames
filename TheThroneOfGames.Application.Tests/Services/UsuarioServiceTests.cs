@@ -1,6 +1,7 @@
 using Moq;
 using TheThroneOfGames.Domain.Entities;
 using TheThroneOfGames.Domain.Events;
+using TheThroneOfGames.Domain.Exceptions;
 using TheThroneOfGames.Domain.Interfaces;
 
 namespace TheThroneOfGames.Application.Tests.Services;
@@ -60,6 +61,19 @@ public class UsuarioServiceTests
         Assert.AreNotEqual("Str0ng!Pass", saved.PasswordHash, "a senha deve ser hasheada, nunca persistida em claro");
         Assert.AreEqual(token, saved.ActiveToken);
         _repo.Verify(r => r.AddAsync(It.IsAny<Usuario>()), Times.Once);
+    }
+
+    [TestMethod]
+    public async Task PreRegister_WithEmailAlreadyInUse_ShouldThrowConflict_AndNotPersist()
+    {
+        _repo.Setup(r => r.GetByEmailAsync("a@b.test"))
+             .ReturnsAsync(new Usuario("Outra", "a@b.test", "hash", "User", null));
+        var sut = CreateSut();
+
+        await Assert.ThrowsExactlyAsync<ConflictException>(
+            () => sut.PreRegisterUserAsync("a@b.test", "Alice", "Str0ng!Pass"));
+
+        _repo.Verify(r => r.AddAsync(It.IsAny<Usuario>()), Times.Never);
     }
 
     // ---- Activate --------------------------------------------------------

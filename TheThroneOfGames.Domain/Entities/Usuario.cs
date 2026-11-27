@@ -2,6 +2,8 @@ namespace TheThroneOfGames.Domain.Entities
 {
     public class Usuario
     {
+        public const string DuplicateEmailMessage = "E-mail já cadastrado.";
+
         // Parameterless constructor required by EF Core for materialization
         protected Usuario() { }
 
@@ -18,7 +20,7 @@ namespace TheThroneOfGames.Domain.Entities
         {
             Id = Guid.NewGuid();
             Name = name;
-            Email = email;
+            Email = EmailAddresses.Normalize(email);
             PasswordHash = passwordHash;
             Role = role;
             IsActive = false;
@@ -29,7 +31,7 @@ namespace TheThroneOfGames.Domain.Entities
         {
             Id = id;
             Name = name;
-            Email = email;
+            Email = EmailAddresses.Normalize(email);
             PasswordHash = passwordHash;
             Role = role;
             IsActive = isActive;
@@ -65,7 +67,7 @@ namespace TheThroneOfGames.Domain.Entities
                 throw new ArgumentException("Email is required", nameof(newEmail));
 
             Name = newName;
-            Email = newEmail;
+            Email = EmailAddresses.Normalize(newEmail);
         }
 
         /// <summary>Desativa a conta e invalida um token pendente: só um Admin a reativa.</summary>

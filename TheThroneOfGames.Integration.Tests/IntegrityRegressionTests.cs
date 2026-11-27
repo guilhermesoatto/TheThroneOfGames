@@ -1,4 +1,5 @@
 using TheThroneOfGames.Domain.Entities;
+using TheThroneOfGames.Domain.Exceptions;
 using TheThroneOfGames.Infrastructure.Repository;
 using Xunit;
 
@@ -25,7 +26,7 @@ public sealed class IntegrityRegressionTests(SqlServerFixture fixture)
 
         await using var second = fixture.NewContext();
 
-        await Assert.ThrowsAnyAsync<Exception>(
+        await Assert.ThrowsAsync<ConflictException>(
             () => new UsuarioRepository(second).AddAsync(NewUsuario(email)));
     }
 }

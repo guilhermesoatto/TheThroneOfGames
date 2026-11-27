@@ -45,6 +45,16 @@ public class UsuarioTests
     }
 
     [TestMethod]
+    public void Email_ShouldBeStoredTrimmedAndLowerCase()
+    {
+        var user = new Usuario("Geralt", "  Geralt@Rivia.TEST ", "hash", "User", "tok");
+        Assert.AreEqual("geralt@rivia.test", user.Email);
+
+        user.UpdateProfile("Geralt", "WHITE.Wolf@Rivia.test");
+        Assert.AreEqual("white.wolf@rivia.test", user.Email);
+    }
+
+    [TestMethod]
     public void Activate_ShouldConsumeActivationToken()
     {
         var user = NewUsuario();

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TheThroneOfGames.API.Models.DTO;
 using TheThroneOfGames.Application.Interface;
+using TheThroneOfGames.Domain.Exceptions;
 
 namespace TheThroneOfGames.API.Controllers
 {
@@ -40,6 +41,10 @@ namespace TheThroneOfGames.API.Controllers
             catch (ArgumentException ex)
             {
                 return BadRequest(ex.Message);
+            }
+            catch (ConflictException ex)
+            {
+                return Conflict(new { error = ex.Message });
             }
         }
 

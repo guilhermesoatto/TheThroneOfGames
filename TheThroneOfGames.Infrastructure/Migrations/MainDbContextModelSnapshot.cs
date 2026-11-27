@@ -164,6 +164,9 @@ namespace TheThroneOfGames.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Email")
+                        .IsUnique();
+
                     b.ToTable("Usuario", (string)null);
                 });
 

@@ -1,6 +1,7 @@
 using TheThroneOfGames.Application.Interface;
 using TheThroneOfGames.Domain.Entities;
 using TheThroneOfGames.Domain.Events;
+using TheThroneOfGames.Domain.Exceptions;
 using TheThroneOfGames.Domain.Interfaces;
 
 namespace TheThroneOfGames.Application;
@@ -110,6 +111,9 @@ public class UsuarioService : IUsuarioService
         var (isStrong, pwdError) = ValidatePassword(password);
         if (!isStrong)
             throw new ArgumentException(pwdError);
+
+        if (await _userRepository.GetByEmailAsync(email) != null)
+            throw new ConflictException(Usuario.DuplicateEmailMessage);
 
         // Gerar hash de senha
         var passwordHash = HashPassword(password);

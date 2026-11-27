@@ -1,4 +1,6 @@
+using Microsoft.Data.SqlClient;
 using TheThroneOfGames.Domain.Entities;
+using TheThroneOfGames.Domain.Exceptions;
 using TheThroneOfGames.Domain.Interfaces;
 using TheThroneOfGames.Infrastructure.Persistence;
 
@@ -25,7 +27,26 @@ namespace TheThroneOfGames.Infrastructure.Repository
 
         public async Task<Usuario?> GetByEmailAsync(string email)
         {
-            return await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
+            var normalized = EmailAddresses.Normalize(email);
+            return await _context.Users.FirstOrDefaultAsync(u => u.Email == normalized);
+        }
+
+        public override Task AddAsync(Usuario entity) => TranslateDuplicateEmailAsync(() => base.AddAsync(entity));
+
+        public override Task UpdateAsync(Usuario entity) => TranslateDuplicateEmailAsync(() => base.UpdateAsync(entity));
+
+        // Duas requisições simultâneas passam pela checagem da aplicação; o índice único
+        // decide, e a violação vira o mesmo conflito.
+        private static async Task TranslateDuplicateEmailAsync(Func<Task> save)
+        {
+            try
+            {
+                await save();
+            }
+            catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+            {
+                throw new ConflictException(Usuario.DuplicateEmailMessage, ex);
+            }
         }
     }
 }
