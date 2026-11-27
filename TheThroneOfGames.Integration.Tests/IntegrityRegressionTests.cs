@@ -36,8 +36,11 @@ public sealed class IntegrityRegressionTests(SqlServerFixture fixture)
         var game = new GameEntity { Id = Guid.NewGuid(), Name = $"Jogo {Guid.NewGuid():N}", Genre = "RPG", Price = 10m };
         var purchase = new PurchaseEntity
         {
-            Id = Guid.NewGuid(), UserId = user.Id, GameId = game.Id,
-            TotalPrice = game.Price, PurchaseDate = DateTime.UtcNow
+            Id = Guid.NewGuid(),
+            UserId = user.Id,
+            GameId = game.Id,
+            TotalPrice = game.Price,
+            PurchaseDate = DateTime.UtcNow
         };
 
         await using var write = fixture.NewContext();
