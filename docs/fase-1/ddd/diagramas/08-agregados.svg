@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="1050" viewBox="0 0 1420 1050" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="ponta" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#455A64"/></marker></defs>
+<rect width="1420" height="1050" fill="#FFFFFF"/>
+<text x="20" y="36.9" font-size="22" text-anchor="start" fill="#263238" font-weight="700">Agregados (nível de design)</text>
+<text x="20" y="63.7" font-size="13" text-anchor="start" fill="#263238">Um agregado referencia outro somente pelo ID. Eventos seguem o contrato com EventId, EventType, EventVersion, AggregateId, AggregateName, OccurredAt, CorrelationId e Payload.</text>
+<rect x="30" y="90" width="320" height="44" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<text x="190.0" y="118.1" font-size="17" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário  «raiz»</text>
+<rect x="30" y="140" width="320" height="170" rx="4" fill="#ECEFF1" stroke="#78909C" stroke-width="1.4"/>
+<text x="42" y="162.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Estado</text>
+<text x="42" y="177.9" font-size="12" text-anchor="start" fill="#1B1B1B">Nome</text>
+<text x="42" y="193.3" font-size="12" text-anchor="start" fill="#1B1B1B">Email (VO)</text>
+<text x="42" y="208.6" font-size="12" text-anchor="start" fill="#1B1B1B">Senha (VO, guardada como hash)</text>
+<text x="42" y="224.0" font-size="12" text-anchor="start" fill="#1B1B1B">Perfil de acesso</text>
+<text x="42" y="239.4" font-size="12" text-anchor="start" fill="#1B1B1B">Situação: pendente, ativa ou desativada</text>
+<text x="42" y="254.7" font-size="12" text-anchor="start" fill="#1B1B1B">Token de ativação</text>
+<rect x="30" y="316" width="320" height="184" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
+<text x="42" y="338.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Comportamentos</text>
+<text x="42" y="353.9" font-size="12" text-anchor="start" fill="#1B1B1B">CriarAdministradorInicial</text>
+<text x="42" y="369.3" font-size="12" text-anchor="start" fill="#1B1B1B">PreCadastrar</text>
+<text x="42" y="384.6" font-size="12" text-anchor="start" fill="#1B1B1B">CadastrarPorAdmin</text>
+<text x="42" y="400.0" font-size="12" text-anchor="start" fill="#1B1B1B">Ativar(token)</text>
+<text x="42" y="415.4" font-size="12" text-anchor="start" fill="#1B1B1B">Autenticar(senha)</text>
+<text x="42" y="430.7" font-size="12" text-anchor="start" fill="#1B1B1B">AtualizarPerfil</text>
+<text x="42" y="446.1" font-size="12" text-anchor="start" fill="#1B1B1B">AlterarPerfilDeAcesso</text>
+<text x="42" y="461.4" font-size="12" text-anchor="start" fill="#1B1B1B">Desativar</text>
+<text x="42" y="476.8" font-size="12" text-anchor="start" fill="#1B1B1B">Reativar</text>
+<rect x="30" y="506" width="320" height="108" rx="4" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.4"/>
+<text x="42" y="528.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Invariantes</text>
+<text x="42" y="543.9" font-size="12" text-anchor="start" fill="#1B1B1B">E-mail único (R2)</text>
+<text x="42" y="559.3" font-size="12" text-anchor="start" fill="#1B1B1B">Cadastro público é sempre Usuário (R1)</text>
+<text x="42" y="574.6" font-size="12" text-anchor="start" fill="#1B1B1B">Token de uso único (R9)</text>
+<rect x="30" y="620" width="320" height="184" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="42" y="642.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Eventos</text>
+<text x="42" y="657.9" font-size="12" text-anchor="start" fill="#1B1B1B">AdministradorInicialCriado</text>
+<text x="42" y="673.3" font-size="12" text-anchor="start" fill="#1B1B1B">UsuarioPreCadastrado</text>
+<text x="42" y="688.6" font-size="12" text-anchor="start" fill="#1B1B1B">UsuarioCadastradoPeloAdmin</text>
+<text x="42" y="704.0" font-size="12" text-anchor="start" fill="#1B1B1B">UsuarioAtivado</text>
+<text x="42" y="719.4" font-size="12" text-anchor="start" fill="#1B1B1B">AcessoConcedido</text>
+<text x="42" y="734.7" font-size="12" text-anchor="start" fill="#1B1B1B">PerfilAtualizado</text>
+<text x="42" y="750.1" font-size="12" text-anchor="start" fill="#1B1B1B">PerfilDeAcessoAlterado</text>
+<text x="42" y="765.4" font-size="12" text-anchor="start" fill="#1B1B1B">UsuarioDesativado</text>
+<text x="42" y="780.8" font-size="12" text-anchor="start" fill="#1B1B1B">UsuarioReativado</text>
+<rect x="375" y="90" width="320" height="44" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<text x="535.0" y="118.1" font-size="17" text-anchor="middle" fill="#1B1B1B" font-weight="700">Jogo  «raiz»</text>
+<rect x="375" y="140" width="320" height="170" rx="4" fill="#ECEFF1" stroke="#78909C" stroke-width="1.4"/>
+<text x="387" y="162.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Estado</text>
+<text x="387" y="177.9" font-size="12" text-anchor="start" fill="#1B1B1B">Nome</text>
+<text x="387" y="193.3" font-size="12" text-anchor="start" fill="#1B1B1B">Gênero</text>
+<text x="387" y="208.6" font-size="12" text-anchor="start" fill="#1B1B1B">Descrição</text>
+<text x="387" y="224.0" font-size="12" text-anchor="start" fill="#1B1B1B">Preco (VO)</text>
+<text x="387" y="239.4" font-size="12" text-anchor="start" fill="#1B1B1B">Disponível</text>
+<rect x="375" y="316" width="320" height="184" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
+<text x="387" y="338.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Comportamentos</text>
+<text x="387" y="353.9" font-size="12" text-anchor="start" fill="#1B1B1B">Cadastrar</text>
+<text x="387" y="369.3" font-size="12" text-anchor="start" fill="#1B1B1B">Atualizar</text>
+<text x="387" y="384.6" font-size="12" text-anchor="start" fill="#1B1B1B">Indisponibilizar</text>
+<text x="387" y="400.0" font-size="12" text-anchor="start" fill="#1B1B1B">Disponibilizar</text>
+<rect x="375" y="506" width="320" height="108" rx="4" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.4"/>
+<text x="387" y="528.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Invariantes</text>
+<text x="387" y="543.9" font-size="12" text-anchor="start" fill="#1B1B1B">Nome único (R8)</text>
+<text x="387" y="559.3" font-size="12" text-anchor="start" fill="#1B1B1B">Preço maior ou igual a zero (R8)</text>
+<text x="387" y="574.6" font-size="12" text-anchor="start" fill="#1B1B1B">Nunca é apagado (R5)</text>
+<rect x="375" y="620" width="320" height="184" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="387" y="642.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Eventos</text>
+<text x="387" y="657.9" font-size="12" text-anchor="start" fill="#1B1B1B">JogoCadastrado</text>
+<text x="387" y="673.3" font-size="12" text-anchor="start" fill="#1B1B1B">JogoAtualizado</text>
+<text x="387" y="688.6" font-size="12" text-anchor="start" fill="#1B1B1B">JogoIndisponibilizado</text>
+<text x="387" y="704.0" font-size="12" text-anchor="start" fill="#1B1B1B">JogoDisponibilizado</text>
+<rect x="720" y="90" width="320" height="44" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<text x="880.0" y="118.1" font-size="17" text-anchor="middle" fill="#1B1B1B" font-weight="700">Promoção  «raiz»</text>
+<rect x="720" y="140" width="320" height="170" rx="4" fill="#ECEFF1" stroke="#78909C" stroke-width="1.4"/>
+<text x="732" y="162.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Estado</text>
+<text x="732" y="177.9" font-size="12" text-anchor="start" fill="#1B1B1B">Título</text>
+<text x="732" y="193.3" font-size="12" text-anchor="start" fill="#1B1B1B">Descrição</text>
+<text x="732" y="208.6" font-size="12" text-anchor="start" fill="#1B1B1B">Desconto (VO)</text>
+<text x="732" y="224.0" font-size="12" text-anchor="start" fill="#1B1B1B">PeriodoDeVigencia (VO)</text>
+<text x="732" y="239.4" font-size="12" text-anchor="start" fill="#1B1B1B">Jogos participantes (IDs)</text>
+<rect x="720" y="316" width="320" height="184" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
+<text x="732" y="338.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Comportamentos</text>
+<text x="732" y="353.9" font-size="12" text-anchor="start" fill="#1B1B1B">Criar</text>
+<text x="732" y="369.3" font-size="12" text-anchor="start" fill="#1B1B1B">Alterar</text>
+<text x="732" y="384.6" font-size="12" text-anchor="start" fill="#1B1B1B">Encerrar</text>
+<text x="732" y="400.0" font-size="12" text-anchor="start" fill="#1B1B1B">EstaVigente(instante)</text>
+<text x="732" y="415.4" font-size="12" text-anchor="start" fill="#1B1B1B">Abrange(jogoId)</text>
+<rect x="720" y="506" width="320" height="108" rx="4" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.4"/>
+<text x="732" y="528.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Invariantes</text>
+<text x="732" y="543.9" font-size="12" text-anchor="start" fill="#1B1B1B">Desconto de 1% a 90% (R6)</text>
+<text x="732" y="559.3" font-size="12" text-anchor="start" fill="#1B1B1B">Início antes do fim (R6)</text>
+<text x="732" y="574.6" font-size="12" text-anchor="start" fill="#1B1B1B">Pelo menos um jogo (R6)</text>
+<rect x="720" y="620" width="320" height="184" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="732" y="642.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Eventos</text>
+<text x="732" y="657.9" font-size="12" text-anchor="start" fill="#1B1B1B">PromocaoCriada</text>
+<text x="732" y="673.3" font-size="12" text-anchor="start" fill="#1B1B1B">PromocaoAlterada</text>
+<text x="732" y="688.6" font-size="12" text-anchor="start" fill="#1B1B1B">PromocaoEncerrada</text>
+<rect x="1065" y="90" width="320" height="44" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<text x="1225.0" y="118.1" font-size="17" text-anchor="middle" fill="#1B1B1B" font-weight="700">Biblioteca  «raiz»</text>
+<rect x="1065" y="140" width="320" height="170" rx="4" fill="#ECEFF1" stroke="#78909C" stroke-width="1.4"/>
+<text x="1077" y="162.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Estado</text>
+<text x="1077" y="177.9" font-size="12" text-anchor="start" fill="#1B1B1B">UsuarioId (identidade)</text>
+<text x="1077" y="193.3" font-size="12" text-anchor="start" fill="#1B1B1B">Itens: ItemDaBiblioteca</text>
+<text x="1077" y="208.6" font-size="12" text-anchor="start" fill="#1B1B1B">    JogoId</text>
+<text x="1077" y="224.0" font-size="12" text-anchor="start" fill="#1B1B1B">    Preço pago (Preco)</text>
+<text x="1077" y="239.4" font-size="12" text-anchor="start" fill="#1B1B1B">    PromocaoId (opcional)</text>
+<text x="1077" y="254.7" font-size="12" text-anchor="start" fill="#1B1B1B">    Data de aquisição</text>
+<rect x="1065" y="316" width="320" height="184" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
+<text x="1077" y="338.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Comportamentos</text>
+<text x="1077" y="353.9" font-size="12" text-anchor="start" fill="#1B1B1B">Adquirir(jogo, preço vigente, instante)</text>
+<text x="1077" y="369.3" font-size="12" text-anchor="start" fill="#1B1B1B">Possui(jogoId)</text>
+<rect x="1065" y="506" width="320" height="108" rx="4" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.4"/>
+<text x="1077" y="528.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Invariantes</text>
+<text x="1077" y="543.9" font-size="12" text-anchor="start" fill="#1B1B1B">Sem jogo repetido (R4)</text>
+<text x="1077" y="559.3" font-size="12" text-anchor="start" fill="#1B1B1B">Só jogo disponível (R5)</text>
+<text x="1077" y="574.6" font-size="12" text-anchor="start" fill="#1B1B1B">Preço pago é imutável (R3)</text>
+<rect x="1065" y="620" width="320" height="184" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="1077" y="642.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Eventos</text>
+<text x="1077" y="657.9" font-size="12" text-anchor="start" fill="#1B1B1B">JogoAdquirido</text>
+<rect x="375" y="838" width="665" height="92" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<text x="707.5" y="881.1" font-size="15" text-anchor="middle" fill="#1B1B1B" font-weight="700">Serviço de domínio: PoliticaDePreco</text>
+<text x="707.5" y="898.3" font-size="13" text-anchor="middle" fill="#1B1B1B">PrecoVigente(jogo, promoções, instante): aplica o maior desconto vigente, sem somar (R7)</text>
+<rect x="1065" y="838" width="330" height="150" rx="4" fill="#ECEFF1" stroke="#78909C" stroke-width="1.4"/>
+<text x="1077" y="860.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Portas (interfaces)</text>
+<text x="1077" y="875.9" font-size="12" text-anchor="start" fill="#1B1B1B">IUsuarioRepository, IJogoRepository</text>
+<text x="1077" y="891.3" font-size="12" text-anchor="start" fill="#1B1B1B">IPromocaoRepository, IBibliotecaRepository</text>
+<text x="1077" y="906.6" font-size="12" text-anchor="start" fill="#1B1B1B">ISenhaHasher, IPublicadorDeEventos</text>
+<text x="1077" y="922.0" font-size="12" text-anchor="start" fill="#1B1B1B">IRelogio (instante testável)</text>
+<rect x="30" y="1010" width="20" height="18" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<text x="56" y="1023.3" font-size="12" text-anchor="start" fill="#263238">Raiz do agregado</text>
+<rect x="250" y="1010" width="20" height="18" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
+<text x="276" y="1023.3" font-size="12" text-anchor="start" fill="#263238">Comportamentos</text>
+<rect x="470" y="1010" width="20" height="18" rx="4" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.4"/>
+<text x="496" y="1023.3" font-size="12" text-anchor="start" fill="#263238">Invariantes</text>
+<rect x="690" y="1010" width="20" height="18" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="716" y="1023.3" font-size="12" text-anchor="start" fill="#263238">Eventos de domínio</text>
+<rect x="910" y="1010" width="20" height="18" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<text x="936" y="1023.3" font-size="12" text-anchor="start" fill="#263238">Serviço de domínio</text>
+<rect x="1130" y="1010" width="20" height="18" rx="4" fill="#ECEFF1" stroke="#78909C" stroke-width="1.4"/>
+<text x="1156" y="1023.3" font-size="12" text-anchor="start" fill="#263238">Estado e portas</text>
+</svg>

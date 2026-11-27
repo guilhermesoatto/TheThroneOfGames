@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1150" viewBox="0 0 1160 1150" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="ponta" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#455A64"/></marker></defs>
+<rect width="1160" height="1150" fill="#FFFFFF"/>
+<text x="20" y="36.9" font-size="22" text-anchor="start" fill="#263238" font-weight="700">Event Storming: promoções</text>
+<text x="20" y="63.7" font-size="13" text-anchor="start" fill="#263238">Criação e ciclo de vida de uma promoção.</text>
+<text x="20" y="92.3" font-size="12" text-anchor="start" fill="#263238">Linha do tempo: da esquerda para a direita →   |   Onde há hotspot, o quadro desenha a resposta recomendada, ainda não aprovada.</text>
+<text x="14" y="158.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Ator e leitura</text>
+<text x="14" y="247.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Comando</text>
+<text x="14" y="370.4" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Agregado e</text>
+<text x="14" y="387.0" font-size="13" text-anchor="start" fill="#263238" font-weight="700">regras</text>
+<text x="14" y="501.4" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Evento de</text>
+<text x="14" y="518.0" font-size="13" text-anchor="start" fill="#263238" font-weight="700">domínio</text>
+<text x="14" y="608.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Política</text>
+<text x="14" y="708.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Sistema externo</text>
+<text x="14" y="837.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Recusas</text>
+<text x="14" y="992.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Hotspots</text>
+<rect x="165" y="118" width="96" height="72" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<text x="213.0" y="158.3" font-size="12" text-anchor="middle" fill="#1B1B1B" font-weight="700">Administrador</text>
+<rect x="269" y="118" width="126" height="72" rx="4" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.4"/>
+<text x="332.0" y="150.6" font-size="12" text-anchor="middle" fill="#1B1B1B" font-weight="700">Catálogo (visão</text>
+<text x="332.0" y="166.0" font-size="12" text-anchor="middle" fill="#1B1B1B" font-weight="700">do Admin)</text>
+<rect x="165" y="207" width="230" height="72" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
+<text x="280.0" y="248.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">1. Criar promoção</text>
+<rect x="165" y="298" width="230" height="152" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<text x="280.0" y="320.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Promoção</text>
+<text x="280.0" y="335.9" font-size="12" text-anchor="middle" fill="#1B1B1B">• Título e 1 ou mais jogos (R6)</text>
+<text x="280.0" y="351.3" font-size="12" text-anchor="middle" fill="#1B1B1B">• Desconto de 1% a 90% (R6)</text>
+<text x="280.0" y="366.6" font-size="12" text-anchor="middle" fill="#1B1B1B">• Início antes do fim (R6)</text>
+<text x="280.0" y="382.0" font-size="12" text-anchor="middle" fill="#1B1B1B">• Várias vigentes: vale o maior</text>
+<text x="280.0" y="397.4" font-size="12" text-anchor="middle" fill="#1B1B1B">desconto (R7)</text>
+<rect x="165" y="468" width="230" height="72" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="280.0" y="509.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Promoção criada</text>
+<rect x="165" y="760" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="280.0" y="786.3" font-size="12" text-anchor="middle" fill="#1B1B1B">Recusada: desconto fora da faixa</text>
+<rect x="165" y="810" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="280.0" y="836.3" font-size="12" text-anchor="middle" fill="#1B1B1B">Recusada: período inválido</text>
+<rect x="165" y="860" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="280.0" y="878.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Recusada: sem jogos ou jogo</text>
+<text x="280.0" y="894.0" font-size="12" text-anchor="middle" fill="#1B1B1B">inexistente</text>
+<rect x="165" y="924" width="230" height="58" rx="4" fill="#C62828" stroke="#7F0000" stroke-width="1.4"/>
+<text x="280.0" y="949.6" font-size="12" text-anchor="middle" fill="#FFFFFF" font-weight="700">H5: Limites da vigência e</text>
+<text x="280.0" y="965.0" font-size="12" text-anchor="middle" fill="#FFFFFF" font-weight="700">arredondamento?</text>
+<rect x="165" y="990" width="230" height="58" rx="4" fill="#C62828" stroke="#7F0000" stroke-width="1.4"/>
+<text x="280.0" y="1015.6" font-size="12" text-anchor="middle" fill="#FFFFFF" font-weight="700">H7: Quais jogos entram em uma</text>
+<text x="280.0" y="1031.0" font-size="12" text-anchor="middle" fill="#FFFFFF" font-weight="700">promoção?</text>
+<rect x="415" y="118" width="96" height="72" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<text x="463.0" y="158.3" font-size="12" text-anchor="middle" fill="#1B1B1B" font-weight="700">Administrador</text>
+<rect x="519" y="118" width="126" height="72" rx="4" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.4"/>
+<text x="582.0" y="150.6" font-size="12" text-anchor="middle" fill="#1B1B1B" font-weight="700">Lista de</text>
+<text x="582.0" y="166.0" font-size="12" text-anchor="middle" fill="#1B1B1B" font-weight="700">promoções</text>
+<rect x="415" y="207" width="230" height="72" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
+<text x="530.0" y="248.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">2. Alterar promoção</text>
+<rect x="415" y="298" width="230" height="152" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<text x="530.0" y="320.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Promoção</text>
+<text x="530.0" y="335.9" font-size="12" text-anchor="middle" fill="#1B1B1B">• Mesmas regras da criação</text>
+<text x="530.0" y="351.3" font-size="12" text-anchor="middle" fill="#1B1B1B">• Preço já pago não muda (R3)</text>
+<rect x="415" y="468" width="230" height="72" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="530.0" y="509.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Promoção alterada</text>
+<rect x="415" y="924" width="230" height="58" rx="4" fill="#C62828" stroke="#7F0000" stroke-width="1.4"/>
+<text x="530.0" y="949.6" font-size="12" text-anchor="middle" fill="#FFFFFF" font-weight="700">H6: Promoção pode ser alterada</text>
+<text x="530.0" y="965.0" font-size="12" text-anchor="middle" fill="#FFFFFF" font-weight="700">e encerrada?</text>
+<rect x="705" y="118" width="150" height="72" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<text x="780.0" y="158.7" font-size="13" text-anchor="middle" fill="#1B1B1B" font-weight="700">Administrador</text>
+<rect x="665" y="207" width="230" height="72" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
+<text x="780.0" y="248.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">3. Encerrar promoção</text>
+<rect x="665" y="298" width="230" height="152" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<text x="780.0" y="320.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Promoção</text>
+<text x="780.0" y="335.9" font-size="12" text-anchor="middle" fill="#1B1B1B">• Fim passa a ser agora</text>
+<text x="780.0" y="351.3" font-size="12" text-anchor="middle" fill="#1B1B1B">• O preço do catálogo volta ao</text>
+<text x="780.0" y="366.6" font-size="12" text-anchor="middle" fill="#1B1B1B">normal</text>
+<rect x="665" y="468" width="230" height="72" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="780.0" y="509.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Promoção encerrada</text>
+<rect x="665" y="760" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="780.0" y="778.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Encerramento recusado: já</text>
+<text x="780.0" y="794.0" font-size="12" text-anchor="middle" fill="#1B1B1B">encerrada</text>
+<rect x="20" y="1082" width="20" height="18" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<text x="46" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Ator</text>
+<rect x="235" y="1082" width="20" height="18" rx="4" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.4"/>
+<text x="261" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Modelo de leitura</text>
+<rect x="450" y="1082" width="20" height="18" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
+<text x="476" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Comando</text>
+<rect x="665" y="1082" width="20" height="18" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<text x="691" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Agregado e regras</text>
+<rect x="880" y="1082" width="20" height="18" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="906" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Evento de domínio</text>
+<rect x="20" y="1108" width="20" height="18" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="46" y="1120.0" font-size="12" text-anchor="start" fill="#263238">Evento alternativo</text>
+<text x="46" y="1135.4" font-size="12" text-anchor="start" fill="#263238">(recusa)</text>
+<rect x="235" y="1108" width="20" height="18" rx="4" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.4"/>
+<text x="261" y="1121.3" font-size="12" text-anchor="start" fill="#263238">Política</text>
+<rect x="450" y="1108" width="20" height="18" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.4"/>
+<text x="476" y="1121.3" font-size="12" text-anchor="start" fill="#263238">Sistema externo</text>
+<rect x="665" y="1108" width="20" height="18" rx="4" fill="#C62828" stroke="#7F0000" stroke-width="1.4"/>
+<text x="691" y="1121.3" font-size="12" text-anchor="start" fill="#263238">Hotspot (em aberto)</text>
+<line x1="280.0" y1="279.0" x2="280.0" y2="298.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="280.0" y1="450.0" x2="280.0" y2="468.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="530.0" y1="279.0" x2="530.0" y2="298.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="530.0" y1="450.0" x2="530.0" y2="468.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="780.0" y1="279.0" x2="780.0" y2="298.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="780.0" y1="450.0" x2="780.0" y2="468.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+</svg>

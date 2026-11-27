@@ -97,7 +97,8 @@
       "passes": false,
       "testCommand": "revisão manual do Domain Expert",
       "artifacts": [
-        "docs/fase-1/ddd"
+        "docs/fase-1/ddd",
+        "tools/ddd"
       ],
       "blockReason": "Aguardando a revisão do modelo pelo Domain Expert antes da refatoração (E4)."
     },
