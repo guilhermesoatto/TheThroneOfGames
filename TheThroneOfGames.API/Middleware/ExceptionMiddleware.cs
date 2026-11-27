@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Net;
 
 namespace TheThroneOfGames.API.Middleware;
@@ -22,14 +23,24 @@ public class ExceptionMiddleware
         catch (Exception ex)
         {
             var correlationId = httpContext.Items["CorrelationId"]?.ToString();
+            var traceId = Activity.Current?.TraceId.ToString() ?? httpContext.TraceIdentifier;
             _logger.LogError(ex,
-                "Erro em {Aggregate}.{Action} | CorrelationId={CorrelationId} | Path={Path}",
-                "TheThroneOfGames.API", "UnhandledException", correlationId, httpContext.Request.Path);
+                "Erro em {Aggregate}.{Action} | TraceId={TraceId} | CorrelationId={CorrelationId} | Path={Path}",
+                "TheThroneOfGames.API", "UnhandledException", traceId, correlationId, httpContext.Request.Path);
+
+            // Resposta já enviada em parte: não há como trocar o status.
+            if (httpContext.Response.HasStarted) throw;
+
             httpContext.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
-            httpContext.Response.ContentType = "application/problem+json";
-            var detail = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
-            var problem = new { title = "An unexpected error occurred.", detail };
-            await httpContext.Response.WriteAsJsonAsync(problem);
+            // O detalhe da exceção fica só no log; o cliente recebe os IDs para localizá-lo.
+            var problem = new
+            {
+                title = "Ocorreu um erro inesperado.",
+                status = httpContext.Response.StatusCode,
+                traceId,
+                correlationId
+            };
+            await httpContext.Response.WriteAsJsonAsync(problem, options: null, contentType: "application/problem+json");
         }
     }
 }
