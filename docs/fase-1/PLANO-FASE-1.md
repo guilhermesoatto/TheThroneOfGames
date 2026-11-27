@@ -1,6 +1,6 @@
 # Plano: Tech Challenge FIAP Cloud Games, Fase 1
 
-**Status:** aprovado em 27/11/2026, com uma alteração: **manter .NET 10** (D1). Em execução: Fase A.
+**Status:** aprovado em 27/11/2026, com uma alteração: **manter .NET 10** (D1). **Fase A concluída, aguardando a Aprovação 1** (ver o resultado no fim do documento).
 **Data:** 27/11/2026
 **Base de código:** `release/fase-2-monolito` (commit `70d22b1`). Branch de trabalho: `release/fase-1-monolito`.
 
@@ -293,6 +293,28 @@ Antes de cada download eu informo arquivo, origem e tamanho e aguardo a sua conf
 - [ ] README validado em um clone limpo
 - [ ] Vídeo com menos de 15:00
 - [ ] Relatório com grupo, participantes, Discord e links
+
+---
+
+## Resultado da Fase A (27/11/2026)
+
+As seções 1, 3 e 4 e o anexo abaixo registram o **diagnóstico inicial**, antes das correções.
+
+| Item | Resultado |
+|---|---|
+| F1 a F7 | Corrigidas. Cada uma tem teste que falhava antes, em commit separado da correção |
+| F8 | Pendente de propósito (E7 e E8, com medição antes e depois) |
+| F9 | Corrigida com `System.Security.Cryptography.Pkcs` 10.0.15. Auditoria sem pacotes vulneráveis nos 9 projetos |
+| F10 | Código e pacotes sem uso removidos, além de 5 testes que não verificavam comportamento |
+| Testes | 87 passam: 16 de domínio, 40 de aplicação, 4 de infraestrutura, 18 E2E e 9 de integração em SQL Server Express |
+| API real | 14 verificações em `127.0.0.1` com SQL Express: todas corretas. Sem chave JWT a API não sobe; senhas e tokens não apareceram no log |
+| Lint | `dotnet format --verify-no-changes` passa |
+| Não verificado | GitHub Actions (nada foi enviado ao remoto); imagem Docker e `docker compose up` (Docker parado; só `docker compose config` foi validado); Swagger no navegador |
+
+**Limitações conhecidas, a tratar na Fase B:**
+
+- O token de ativação ainda volta na resposta em qualquer ambiente (R10, previsto na E6).
+- Um JWT já emitido continua válido até expirar (2 h), mesmo que a conta seja desativada.
 
 ---
 

@@ -19,7 +19,8 @@ Logs:     Serilog (JSON) + correlation id | Métricas: prometheus-net | Tracing:
 
 - **PRD ativo:** `docs/ai/tasks/prd-fase1.json`
 - **Plano aprovado:** `docs/fase-1/PLANO-FASE-1.md`
-- **Fase do plano em execução:** A (fundação, segurança e bugs)
+- **Fase A do plano:** concluída em 2026-11-27, **aguardando a Aprovação 1**. A Fase B não começou.
+- **Migrations:** 6 (as 3 últimas: `ActivationTokenSingleUse`, `UniqueUserEmail`, `RestrictGameDeletion`)
 
 ---
 

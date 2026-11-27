@@ -1,4 +1,44 @@
-# TheThroneOfGames — Fase 2 (Monolito)
+# TheThroneOfGames — Fase 1 (em construção)
+
+> **Branch `release/fase-1-monolito`.** O README da Fase 1 será reescrito na etapa E9
+> ([plano](docs/fase-1/PLANO-FASE-1.md)). Esta primeira seção é a única já atualizada;
+> o restante do arquivo ainda descreve a Fase 2.
+
+## Configuração obrigatória
+
+Nenhum segredo fica no repositório. Sem a chave JWT (32 ou mais caracteres) a API não sobe.
+O primeiro administrador só é criado quando e-mail e senha são informados; o cadastro público
+sempre cria usuários comuns.
+
+**Com `dotnet run`** (user-secrets, fora do repositório):
+
+```powershell
+dotnet user-secrets set "Jwt:Key" "<chave aleatória com 32+ caracteres>" --project TheThroneOfGames.API
+```
+
+```powershell
+dotnet user-secrets set "Seed:Admin:Email" "<e-mail do admin>" --project TheThroneOfGames.API
+```
+
+```powershell
+dotnet user-secrets set "Seed:Admin:Password" "<senha com 8+ caracteres, letra, número e especial>" --project TheThroneOfGames.API
+```
+
+**Com `docker compose`:** copie `.env.example` para `.env` e preencha os valores.
+
+**Banco de uma versão anterior:** a migration que torna o e-mail único falha se houver e-mails
+repetidos. Resolva as duplicatas antes de aplicar.
+
+**Testes de integração:** usam o SQL Server indicado em `INTEGRATION_DB_CONNECTION`, criam um banco
+temporário `fcg_it_*` e o apagam no final. Exemplo com SQL Express local (ajuste a instância):
+
+```powershell
+$env:INTEGRATION_DB_CONNECTION = "Server=localhost\SQLEXPRESS;Integrated Security=True;TrustServerCertificate=true;Encrypt=false"
+```
+
+---
+
+# Fase 2 (Monolito) — conteúdo anterior
 
 > FIAP Cloud Games (FCG) — Tech Challenge, Fase 2: aplicação monolítica ASP.NET Core, containerizada, com pipeline de CI/CD e stack de observabilidade.
 > Branch desta entrega: `release/fase-2-monolito`.
