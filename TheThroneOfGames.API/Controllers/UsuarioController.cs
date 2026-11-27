@@ -96,30 +96,24 @@ namespace TheThroneOfGames.API.Controllers
         [Authorize]
         public async Task<IActionResult> UpdateProfile([FromBody] Models.DTO.UserUpdateDTO updateDto)
         {
-            // Get current user email from claims (support both ClaimTypes.Email and lowercase "email")
-            var emailClaim = User?.FindFirst(System.Security.Claims.ClaimTypes.Email) ?? User?.FindFirst("email");
-            var currentEmail = emailClaim?.Value;
-
-            if (string.IsNullOrWhiteSpace(currentEmail))
-                return BadRequest("Authenticated user email not found in token.");
-
-            // If trying to update someone else's profile and not an Admin, forbid
-            var targetEmail = updateDto.Email;
-            var isSameUser = string.Equals(currentEmail, targetEmail, System.StringComparison.OrdinalIgnoreCase);
-            var isAdmin = (User?.IsInRole("Admin") ?? false) || (User?.HasClaim(c => c.Type == "role" && c.Value == "Admin") ?? false);
-
-            if (!isSameUser && !isAdmin)
-            {
-                return Forbid();
-            }
+            // O alvo é sempre o dono do token, identificado pelo ID: o e-mail que está no JWT
+            // fica desatualizado depois de uma troca.
+            var subject = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
+                ?? User.FindFirst("sub")?.Value;
+            if (!Guid.TryParse(subject, out var userId))
+                return Unauthorized();
 
             try
             {
-                await _userService.UpdateUserProfileAsync(currentEmail, updateDto.Name, updateDto.Email);
+                await _userService.UpdateUserProfileAsync(userId, updateDto.Name, updateDto.Email);
             }
             catch (ArgumentException ex)
             {
                 return BadRequest(ex.Message);
+            }
+            catch (ConflictException ex)
+            {
+                return Conflict(new { error = ex.Message });
             }
 
             return Ok("Profile updated");

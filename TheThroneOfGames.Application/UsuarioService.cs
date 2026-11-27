@@ -69,14 +69,9 @@ public class UsuarioService : IUsuarioService
         await _userRepository.UpdateAsync(user);
     }
 
-    public async Task UpdateUserProfileAsync(string existingEmail, string newName, string newEmail)
+    public async Task UpdateUserProfileAsync(Guid userId, string newName, string newEmail)
     {
-        if (string.IsNullOrWhiteSpace(existingEmail))
-            throw new ArgumentException("Existing email is required.", nameof(existingEmail));
-
-        var user = await _userRepository.GetByEmailAsync(existingEmail);
-        if (user == null)
-            throw new ArgumentException("User not found.", nameof(existingEmail));
+        var user = await GetUserByIdAsync(userId);
 
         // Basic validation
         if (string.IsNullOrWhiteSpace(newName))
@@ -84,6 +79,10 @@ public class UsuarioService : IUsuarioService
 
         if (string.IsNullOrWhiteSpace(newEmail))
             throw new ArgumentException("Email is required.", nameof(newEmail));
+
+        var emailOwner = await _userRepository.GetByEmailAsync(newEmail);
+        if (emailOwner != null && emailOwner.Id != user.Id)
+            throw new ConflictException(Usuario.DuplicateEmailMessage);
 
         // Update fields via entity method
         user.UpdateProfile(newName, newEmail);

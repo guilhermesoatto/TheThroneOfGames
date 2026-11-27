@@ -104,37 +104,43 @@ public class UsuarioServiceTests
     // ---- Profile / role / enable-disable -------------------------------
 
     [TestMethod]
-    public async Task UpdateUserProfile_WithBlankExistingEmail_ShouldThrow()
-    {
-        var sut = CreateSut();
-
-        await Assert.ThrowsExactlyAsync<ArgumentException>(
-            () => sut.UpdateUserProfileAsync("", "New", "new@b.test"));
-    }
-
-    [TestMethod]
     public async Task UpdateUserProfile_WhenUserNotFound_ShouldThrow()
     {
-        _repo.Setup(r => r.GetByEmailAsync("ghost@b.test")).ReturnsAsync((Usuario?)null);
         var sut = CreateSut();
 
         await Assert.ThrowsExactlyAsync<ArgumentException>(
-            () => sut.UpdateUserProfileAsync("ghost@b.test", "New", "new@b.test"));
+            () => sut.UpdateUserProfileAsync(Guid.NewGuid(), "New", "new@b.test"));
     }
 
     [TestMethod]
     public async Task UpdateUserProfile_Valid_ShouldUpdate_PublishEvent_AndPersist()
     {
         var user = new Usuario("Alice", "a@b.test", "hash", "User", "tok");
-        _repo.Setup(r => r.GetByEmailAsync("a@b.test")).ReturnsAsync(user);
+        _repo.Setup(r => r.GetByIdAsync(user.Id)).ReturnsAsync(user);
         var sut = CreateSut();
 
-        await sut.UpdateUserProfileAsync("a@b.test", "Alice II", "alice2@b.test");
+        await sut.UpdateUserProfileAsync(user.Id, "Alice II", "alice2@b.test");
 
         Assert.AreEqual("Alice II", user.Name);
         Assert.AreEqual("alice2@b.test", user.Email);
         _bus.Verify(b => b.PublishAsync(It.IsAny<UsuarioPerfillAtualizadoEvent>()), Times.Once);
         _repo.Verify(r => r.UpdateAsync(user), Times.Once);
+    }
+
+    [TestMethod]
+    public async Task UpdateUserProfile_WithEmailOfAnotherAccount_ShouldThrowConflict_AndNotPersist()
+    {
+        var user = new Usuario("Alice", "a@b.test", "hash", "User", null);
+        _repo.Setup(r => r.GetByIdAsync(user.Id)).ReturnsAsync(user);
+        _repo.Setup(r => r.GetByEmailAsync("taken@b.test"))
+             .ReturnsAsync(new Usuario("Outra", "taken@b.test", "hash", "User", null));
+        var sut = CreateSut();
+
+        await Assert.ThrowsExactlyAsync<ConflictException>(
+            () => sut.UpdateUserProfileAsync(user.Id, "Alice", "taken@b.test"));
+
+        Assert.AreEqual("a@b.test", user.Email);
+        _repo.Verify(r => r.UpdateAsync(It.IsAny<Usuario>()), Times.Never);
     }
 
     [TestMethod]

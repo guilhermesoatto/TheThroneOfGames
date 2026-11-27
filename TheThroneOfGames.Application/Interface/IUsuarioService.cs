@@ -15,7 +15,7 @@ namespace TheThroneOfGames.Application.Interface
         Task EnableUserAsync(Guid userId);
         Task<Usuario> GetUserByIdAsync(Guid userId);
 
-        // Profile update for the authenticated user (or admin updating another user)
-        Task UpdateUserProfileAsync(string existingEmail, string newName, string newEmail);
+        // Atualização do próprio perfil pelo usuário autenticado.
+        Task UpdateUserProfileAsync(Guid userId, string newName, string newEmail);
     }
 }
