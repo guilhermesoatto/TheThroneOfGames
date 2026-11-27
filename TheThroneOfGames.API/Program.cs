@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Prometheus;
 using Serilog;
+using Serilog.Events;
 using Serilog.Filters;
 using Serilog.Formatting.Compact;
 using TheThroneOfGames.API.Composition;
@@ -18,6 +19,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseSerilog((context, configuration) =>
     configuration
         .ReadFrom.Configuration(context.Configuration)
+        // As mensagens internas do ASP.NET trazem a URL com a query string, que no /activate leva
+        // o token de ativação. O resumo de cada requisição vem do UseSerilogRequestLogging, sem ela.
+        .MinimumLevel.Override("Microsoft.AspNetCore", LogEventLevel.Warning)
         .Enrich.FromLogContext()
         .Enrich.WithProperty("Service", TelemetryExtensions.ServiceName)
         // Scrape do Prometheus em /metrics acontece a cada 5s (monitoring/prometheus.yml) e
