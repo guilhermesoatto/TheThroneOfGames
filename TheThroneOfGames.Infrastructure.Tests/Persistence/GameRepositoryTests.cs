@@ -20,13 +20,6 @@ namespace TheThroneOfGames.Infrastructure.Tests.Persistence
                     .Options);
 
         [TestMethod]
-        public void AppDbContext_TypeExists()
-        {
-            var type = Type.GetType("TheThroneOfGames.Infrastructure.Data.AppDbContext, TheThroneOfGames.Infrastructure");
-            Assert.IsNotNull(type, "AppDbContext não encontrado no assembly Infrastructure (esperado: TheThroneOfGames.Infrastructure.Data.AppDbContext).");
-        }
-
-        [TestMethod]
         public async Task CanCreate_DbContext_AndConnect()
         {
             await using var context = NewContext();

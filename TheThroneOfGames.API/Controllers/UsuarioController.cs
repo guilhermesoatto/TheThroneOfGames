@@ -4,8 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 using TheThroneOfGames.API.Models.DTO;
 using TheThroneOfGames.Application.Interface;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-
 namespace TheThroneOfGames.API.Controllers
 {
     [Route("api/[controller]")]
@@ -19,22 +17,6 @@ namespace TheThroneOfGames.API.Controllers
         {
             _userService = userService;
             _authService = authService;
-        }
-
-        // GET: api/<UsuarioController>
-        [HttpGet]
-        [Authorize]
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
-
-        // GET api/<UsuarioController>/5
-        [HttpGet("{id}")]
-        [Authorize]
-        public string Get(int id)
-        {
-            return "value";
         }
 
         // POST api/<UsuarioController>
@@ -58,20 +40,6 @@ namespace TheThroneOfGames.API.Controllers
             {
                 return BadRequest(new { error = ex.Message });
             }
-        }
-
-        // PUT api/<UsuarioController>/5
-        [HttpPut("{id}")]
-        [Authorize]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<UsuarioController>/5
-        [HttpDelete("{id}")]
-        [Authorize]
-        public void Delete(int id)
-        {
         }
 
         [HttpPost("pre-register")]
