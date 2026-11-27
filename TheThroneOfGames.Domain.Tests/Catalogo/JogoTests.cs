@@ -16,7 +16,8 @@ public class JogoTests
         Assert.AreEqual("Cavaleiros do Código", jogo.Nome);
         Assert.IsTrue(jogo.Disponivel);
         Assert.AreEqual(Agora.UtcDateTime, jogo.CriadoEm);
-        var evento = Assert.IsInstanceOfType<JogoCadastradoEvent>(jogo.EventosPendentes.Single());
+        var evento = jogo.EventosPendentes.Single();
+        Assert.IsInstanceOfType<JogoCadastradoEvent>(evento);
         Assert.AreEqual(jogo.Id, evento.AggregateId);
         Assert.AreEqual("JogoCadastrado", evento.EventType);
     }
