@@ -19,7 +19,8 @@ Logs:     Serilog (JSON) + correlation id | Métricas: prometheus-net | Tracing:
 
 - **PRD ativo:** `docs/ai/tasks/prd-fase1.json`
 - **Plano aprovado:** `docs/fase-1/PLANO-FASE-1.md`
-- **Fase A do plano:** concluída em 2026-11-27, **aguardando a Aprovação 1**. A Fase B não começou.
+- **Fase A do plano:** concluída e **aprovada** em 2026-11-27 (ADR-007)
+- **Fase B do plano:** em andamento. E3 (Event Storming) em revisão; a refatoração (E4) só começa após a revisão
 - **Migrations:** 6 (as 3 últimas: `ActivationTokenSingleUse`, `UniqueUserEmail`, `RestrictGameDeletion`)
 
 ---
@@ -58,5 +59,6 @@ R1 a R10, em `docs/ai/tasks/prd-fase1.json` (`businessRules`).
 | ADR-004 | Aplicação do suitcase ia-arquiteto-hexagon-pattern (dotnet stack) | 2026-05-26 |
 | ADR-005 | Monólito Fase 2: `net10.0`, CI/CD em jobs separados, suíte E2E e integração SQL, job de segurança | 2026-09-06 |
 | ADR-006 | Entrega da Fase 1 sobre .NET 10, apesar de o enunciado citar .NET 8 | 2026-11-27 |
+| ADR-007 | Conclusão da Fase A: segurança, integridade, segredos e CI da Fase 1 | 2026-11-27 |
 
-> Textos completos de ADR-005 e ADR-006 em [`decisions/`](decisions/).
+> Textos completos de ADR-005 a ADR-007 em [`decisions/`](decisions/).

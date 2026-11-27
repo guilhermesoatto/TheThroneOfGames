@@ -3,7 +3,7 @@
   "aggregate": "FCGMonolithFase1",
   "boundedContext": "platform",
   "createdAt": "2026-11-27T12:00:00Z",
-  "currentPhase": "0-prerequisites",
+  "currentPhase": "1-domain",
   "description": "Tech Challenge FIAP Cloud Games, Fase 1: monólito .NET 10 (ADR-0006) para usuários e biblioteca de jogos adquiridos. Plano aprovado em docs/fase-1/PLANO-FASE-1.md. Cada fase do plano (A a D) exige aprovação do Domain Expert antes da seguinte.",
   "businessRules": [
     {
@@ -93,12 +93,13 @@
       "planPhase": "B",
       "phase": "1-domain",
       "description": "Event Storming (criação de usuários e de jogos, aquisição e promoção) e linguagem ubíqua. Revisão do Domain Expert antes da refatoração.",
-      "status": "not-started",
+      "status": "in-progress",
       "passes": false,
       "testCommand": "revisão manual do Domain Expert",
       "artifacts": [
         "docs/fase-1/ddd"
-      ]
+      ],
+      "blockReason": "Aguardando a revisão do modelo pelo Domain Expert antes da refatoração (E4)."
     },
     {
       "id": "E4",

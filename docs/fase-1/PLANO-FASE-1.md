@@ -1,6 +1,6 @@
 # Plano: Tech Challenge FIAP Cloud Games, Fase 1
 
-**Status:** aprovado em 27/11/2026, com uma alteração: **manter .NET 10** (D1). **Fase A concluída, aguardando a Aprovação 1** (ver o resultado no fim do documento).
+**Status:** aprovado em 27/11/2026, com uma alteração: **manter .NET 10** (D1). **Fase A concluída e aprovada** (resultado no fim do documento). Em execução: Fase B, etapa E3.
 **Data:** 27/11/2026
 **Base de código:** `release/fase-2-monolito` (commit `70d22b1`). Branch de trabalho: `release/fase-1-monolito`.
 
