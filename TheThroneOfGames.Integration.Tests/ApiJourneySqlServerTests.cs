@@ -15,6 +15,10 @@ namespace TheThroneOfGames.Integration.Tests;
 [Collection(SqlServerCollection.Name)]
 public sealed class ApiJourneySqlServerTests : IDisposable
 {
+    // Credenciais de teste: existem só no banco descartável desta suíte.
+    private const string AdminEmail = "admin-it@fcg.test";
+    private const string AdminPassword = "Adm1n!Teste#Local";
+
     private readonly WebApplicationFactory<Program> _factory;
     private readonly HttpClient _client;
 
@@ -27,27 +31,17 @@ public sealed class ApiJourneySqlServerTests : IDisposable
             builder.UseSetting("Jwt:Key", "integration-super-secret-signing-key-32-chars-min");
             builder.UseSetting("Jwt:Issuer", "TheThroneOfGamesAPI");
             builder.UseSetting("Jwt:Audience", "TheThroneOfGamesAPIUsers");
+            builder.UseSetting("Seed:Admin:Name", "Admin IT");
+            builder.UseSetting("Seed:Admin:Email", AdminEmail);
+            builder.UseSetting("Seed:Admin:Password", AdminPassword);
         });
         _client = _factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
     }
 
     [Fact]
-    public async Task Register_activate_login_create_game_over_real_sql_server()
+    public async Task Seeded_admin_logs_in_and_creates_game_over_real_sql_server()
     {
-        var email = $"admin-{Guid.NewGuid():N}@throneofgames.test";
-        const string password = "Str0ng!Pass";
-
-        var preRegister = await _client.PostAsJsonAsync("/api/usuario/pre-register",
-            new { name = "Admin IT", email, password, role = "Admin" });
-        Assert.Equal(HttpStatusCode.OK, preRegister.StatusCode);
-        var token = (await preRegister.Content.ReadFromJsonAsync<JsonElement>())
-            .GetProperty("activationToken").GetString();
-
-        var activate = await _client.PostAsync(
-            $"/api/usuario/activate?activationToken={Uri.EscapeDataString(token!)}", content: null);
-        Assert.Equal(HttpStatusCode.OK, activate.StatusCode);
-
-        var login = await _client.PostAsJsonAsync("/api/usuario/login", new { email, password });
+        var login = await _client.PostAsJsonAsync("/api/usuario/login", new { email = AdminEmail, password = AdminPassword });
         Assert.Equal(HttpStatusCode.OK, login.StatusCode);
         var jwt = (await login.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("token").GetString();
         _client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", jwt);

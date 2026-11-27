@@ -27,6 +27,9 @@ public sealed class CustomWebApplicationFactory : WebApplicationFactory<Program>
         builder.UseSetting("Jwt:Key", "e2e-super-secret-signing-key-with-at-least-32-chars");
         builder.UseSetting("Jwt:Issuer", "TheThroneOfGamesAPI");
         builder.UseSetting("Jwt:Audience", "TheThroneOfGamesAPIUsers");
+        builder.UseSetting("Seed:Admin:Name", TestAccounts.AdminName);
+        builder.UseSetting("Seed:Admin:Email", TestAccounts.AdminEmail);
+        builder.UseSetting("Seed:Admin:Password", TestAccounts.AdminPassword);
 
         builder.ConfigureTestServices(services =>
         {

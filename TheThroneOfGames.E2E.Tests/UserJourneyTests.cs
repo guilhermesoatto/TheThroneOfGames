@@ -25,38 +25,10 @@ public sealed class UserJourneyTests : IClassFixture<CustomWebApplicationFactory
     }
 
     [Fact]
-    public async Task Admin_registers_activates_logs_in_and_manages_a_game()
+    public async Task Admin_logs_in_and_manages_a_game()
     {
-        var email = $"admin-{Guid.NewGuid():N}@throneofgames.test";
-        const string password = "Str0ng!Pass";
-
-        // 1. Pré-registro -> devolve o token de ativação (nenhum outro canal o entrega nesta fase).
-        var preRegister = await _client.PostAsJsonAsync("/api/usuario/pre-register", new
-        {
-            name = "Admin Referee",
-            email,
-            password,
-            role = "Admin"
-        });
-        Assert.Equal(HttpStatusCode.OK, preRegister.StatusCode);
-        var activationToken = (await preRegister.Content.ReadFromJsonAsync<JsonElement>())
-            .GetProperty("activationToken").GetString();
-        Assert.False(string.IsNullOrWhiteSpace(activationToken));
-
-        // 2. Ativação da conta via token (query string).
-        var activate = await _client.PostAsync(
-            $"/api/usuario/activate?activationToken={Uri.EscapeDataString(activationToken!)}", content: null);
-        Assert.Equal(HttpStatusCode.OK, activate.StatusCode);
-
-        // 3. Login -> JWT com role Admin.
-        var login = await _client.PostAsJsonAsync("/api/usuario/login", new { email, password });
-        Assert.Equal(HttpStatusCode.OK, login.StatusCode);
-        var loginBody = await login.Content.ReadFromJsonAsync<JsonElement>();
-        var jwt = loginBody.GetProperty("token").GetString();
-        Assert.False(string.IsNullOrWhiteSpace(jwt));
-        Assert.Equal("Admin", loginBody.GetProperty("role").GetString());
-
-        _client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", jwt);
+        // 1-3. O admin inicial vem da configuração; o cadastro público não cria administradores.
+        await _client.AuthenticateAsync(TestAccounts.AdminEmail, TestAccounts.AdminPassword);
 
         // 4. Criação de jogo no painel admin -> 201 Created.
         var createGame = await _client.PostAsJsonAsync("/api/admin/game", new
@@ -92,20 +64,9 @@ public sealed class UserJourneyTests : IClassFixture<CustomWebApplicationFactory
     [Fact]
     public async Task Login_with_wrong_password_is_rejected()
     {
-        var email = $"user-{Guid.NewGuid():N}@throneofgames.test";
-        const string password = "Str0ng!Pass";
+        var email = TestAccounts.NewEmail();
 
-        var preRegister = await _client.PostAsJsonAsync("/api/usuario/pre-register", new
-        {
-            name = "Casual Player",
-            email,
-            password,
-            role = "User"
-        });
-        Assert.Equal(HttpStatusCode.OK, preRegister.StatusCode);
-        var token = (await preRegister.Content.ReadFromJsonAsync<JsonElement>())
-            .GetProperty("activationToken").GetString();
-        await _client.PostAsync($"/api/usuario/activate?activationToken={Uri.EscapeDataString(token!)}", content: null);
+        await _client.CreateActiveUserAsync(email);
 
         var login = await _client.PostAsJsonAsync("/api/usuario/login", new { email, password = "wrong-password" });
         Assert.Equal(HttpStatusCode.Unauthorized, login.StatusCode);
