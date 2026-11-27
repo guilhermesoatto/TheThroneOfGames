@@ -1,21 +1,19 @@
-name: CI/CD Pipeline - The Throne of Games (Fase 2 - Monolito)
+name: CI - The Throne of Games (Fase 1 - Monolito)
 
-# Esteira acadêmica da Fase 2 (POSTECH). Cada ação da CI é um job independente:
-#   build  -> lint -> test -> integration -> e2e -> package (artefato) -> deploy (CD)
-# CD dispara automaticamente após o sucesso da CI (push em master / release/fase-2-monolito).
+# Esteira da Fase 1: build, lint, testes e segurança. O enunciado desta fase não pede
+# publicação de imagem nem deploy, por isso não há jobs de CD.
 
 on:
   push:
-    branches: [ master, develop, release/fase-2-monolito ]
+    branches: [ release/fase-1-monolito ]
   pull_request:
-    branches: [ master, develop, release/fase-2-monolito ]
+    branches: [ release/fase-1-monolito ]
   workflow_dispatch:
 
 env:
   SOLUTION: TheThroneOfGames.sln
   API_PROJECT: TheThroneOfGames.API/TheThroneOfGames.API.csproj
   E2E_PROJECT: TheThroneOfGames.E2E.Tests/TheThroneOfGames.E2E.Tests.csproj
-  REGISTRY: ghcr.io
 
 permissions:
   contents: read
@@ -188,7 +186,7 @@ jobs:
         run: >
           dotnet test ${{ env.E2E_PROJECT }}
           --configuration Release
-          --filter "FullyQualifiedName~UserJourneyTests"
+          --filter "FullyQualifiedName!~HealthAndMetricsTests"
           --logger "trx;LogFileName=e2e.trx"
           --collect:"XPlat Code Coverage"
           --results-directory ./TestResults
@@ -223,6 +221,7 @@ jobs:
         image: mcr.microsoft.com/mssql/server:2022-latest
         env:
           ACCEPT_EULA: "Y"
+          # Senha descartável: o banco existe só durante este job.
           MSSQL_SA_PASSWORD: "Your_strong_Pass123"
         ports:
           - 1433:1433
@@ -357,119 +356,3 @@ jobs:
         uses: github/codeql-action/analyze@v3
         with:
           category: "/language:csharp"
-
-  # ─────────────────────────────────────────────────────────────
-  # PACKAGE — constrói e publica a imagem Docker (Build Artifact) no GHCR
-  # Só em push; depende de TODA a CI verde.
-  # ─────────────────────────────────────────────────────────────
-  package:
-    name: Package (Docker → GHCR)
-    runs-on: ubuntu-latest
-    needs: [ build, lint, test, integration, integration-db, e2e, security-scan ]
-    if: github.event_name == 'push'
-    permissions:
-      contents: read
-      packages: write
-    outputs:
-      image: ${{ steps.img.outputs.image }}
-      sha_tag: ${{ steps.img.outputs.sha_tag }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Log in to GHCR
-        uses: docker/login-action@v3
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Compute lowercase image + tags
-        id: img
-        run: |
-          IMAGE="${REGISTRY}/${GITHUB_REPOSITORY,,}/thethroneofgames-api"
-          BRANCH="${GITHUB_REF_NAME//\//-}"
-          echo "image=${IMAGE}" >> "$GITHUB_OUTPUT"
-          echo "sha_tag=${IMAGE}:${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
-          TAGS="${IMAGE}:${GITHUB_SHA},${IMAGE}:${BRANCH}"
-          if [ "${GITHUB_REF_NAME}" = "master" ]; then TAGS="${TAGS},${IMAGE}:latest"; fi
-          echo "tags=${TAGS}" >> "$GITHUB_OUTPUT"
-
-      - name: Build & push image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: Dockerfile
-          push: true
-          tags: ${{ steps.img.outputs.tags }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-      - name: Trivy image scan (HIGH/CRITICAL — não bloqueante durante a entrega acadêmica)
-        uses: aquasecurity/trivy-action@master
-        with:
-          image-ref: ${{ steps.img.outputs.sha_tag }}
-          format: 'table'
-          severity: 'HIGH,CRITICAL'
-          ignore-unfixed: true
-          exit-code: '0'
-
-  # ─────────────────────────────────────────────────────────────
-  # DEPLOY (CD) — promove a imagem publicada como "produção".
-  # A demonstração de deploy no vídeo é `docker compose pull && up` puxando esta imagem.
-  # ─────────────────────────────────────────────────────────────
-  deploy:
-    name: Deploy (CD)
-    runs-on: ubuntu-latest
-    needs: package
-    if: >
-      github.event_name == 'push' &&
-      (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/release/fase-2-monolito')
-    permissions:
-      contents: read
-      packages: write
-    environment: production
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Log in to GHCR
-        uses: docker/login-action@v3
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Promote image → :production
-        id: promote
-        run: |
-          SHA_TAG="${{ needs.package.outputs.sha_tag }}"
-          PROD_TAG="${{ needs.package.outputs.image }}:production"
-          docker buildx imagetools create --tag "${PROD_TAG}" "${SHA_TAG}"
-          echo "prod_tag=${PROD_TAG}" >> "$GITHUB_OUTPUT"
-
-      - name: Deploy summary
-        run: |
-          {
-            echo "### Deploy (CD) — imagem promovida"
-            echo ""
-            echo "| Item | Valor |"
-            echo "|---|---|"
-            echo "| Imagem (SHA) | \`${{ needs.package.outputs.sha_tag }}\` |"
-            echo "| Tag de produção | \`${{ steps.promote.outputs.prod_tag }}\` |"
-            echo "| Commit | \`${GITHUB_SHA}\` |"
-            echo ""
-            echo "**Executar em produção:**"
-            echo '```bash'
-            echo "docker compose pull && docker compose up -d"
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Health check (opcional — quando vars.DEPLOY_HEALTH_URL estiver configurada)
-        if: vars.DEPLOY_HEALTH_URL != ''
-        run: |
-          curl --fail --retry 5 --retry-delay 10 "${{ vars.DEPLOY_HEALTH_URL }}/api/usuario/public-info"

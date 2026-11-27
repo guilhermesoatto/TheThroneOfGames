@@ -46,6 +46,14 @@ builder.Services.AddApplicationTracing();
 
 // JWT Authentication
 var jwtSettings = builder.Configuration.GetSection("Jwt");
+// A chave não é versionada: vem de user-secrets (desenvolvimento) ou da variável Jwt__Key.
+// Falha no startup, e não só no primeiro request autenticado.
+var jwtKey = jwtSettings["Key"];
+if (string.IsNullOrWhiteSpace(jwtKey) || Encoding.UTF8.GetByteCount(jwtKey) < 32)
+{
+    throw new InvalidOperationException(
+        "Jwt:Key ausente ou com menos de 32 bytes. Use 'dotnet user-secrets set \"Jwt:Key\" \"<chave>\" --project TheThroneOfGames.API' ou a variável de ambiente Jwt__Key.");
+}
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -61,7 +69,7 @@ builder.Services.AddAuthentication(options =>
         ValidateIssuerSigningKey = true,
         ValidIssuer = jwtSettings["Issuer"],
         ValidAudience = jwtSettings["Audience"],
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings["Key"] ?? throw new InvalidOperationException("JWT 'Key' is not configured.")))
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
     };
 });
 

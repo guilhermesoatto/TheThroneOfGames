@@ -5,7 +5,7 @@ services:
     container_name: thethroneofgames-db
     environment:
       ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: "YourSecurePassword123!"
+      MSSQL_SA_PASSWORD: "${SA_PASSWORD:?Defina SA_PASSWORD no arquivo .env}"
     ports:
       - "1433:1433"
     volumes:
@@ -13,16 +13,14 @@ services:
     networks:
       - thethroneofgames-network
     healthcheck:
-      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"YourSecurePassword123!\" -Q 'SELECT 1' || exit 1"]
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 10
 
-  # TheThroneOfGames API (Monolito - Fase 2)
+  # TheThroneOfGames API (Monolito - Fase 1). Imagem construída localmente.
   api:
-    # `docker compose pull` puxa a imagem publicada pela esteira de CD (job `package` -> GHCR).
-    # `docker compose up --build` reconstrói localmente a partir do Dockerfile.
-    image: ghcr.io/guilhermesoatto/thethroneofgames/thethroneofgames-api:${API_TAG:-release-fase-2-monolito}
+    image: thethroneofgames-api:fase-1
     build:
       context: .
       dockerfile: TheThroneOfGames.API/Dockerfile
@@ -30,8 +28,8 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:80
-      ConnectionStrings__DefaultConnection: "Server=mssql,1433;Initial Catalog=GameStore;User ID=sa;Password=YourSecurePassword123!;Encrypt=False;TrustServerCertificate=True"
-      Jwt__Key: "dev-secret-key-at-least-32-characters-long-change-in-prod"
+      ConnectionStrings__DefaultConnection: "Server=mssql,1433;Initial Catalog=FiapCloudGames;User ID=sa;Password=${SA_PASSWORD};Encrypt=False;TrustServerCertificate=True"
+      Jwt__Key: "${JWT_KEY:?Defina JWT_KEY (32+ caracteres) no arquivo .env}"
       Jwt__Issuer: "TheThroneOfGames"
       Jwt__Audience: "TheThroneOfGamesClient"
     ports:
@@ -75,8 +73,8 @@ services:
     image: grafana/grafana:10.2.0
     container_name: thethroneofgames-grafana
     environment:
-      GF_SECURITY_ADMIN_PASSWORD: admin
-      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: "${GF_SECURITY_ADMIN_PASSWORD:?Defina GF_SECURITY_ADMIN_PASSWORD no arquivo .env}"
+      GF_SECURITY_ADMIN_USER: "${GF_SECURITY_ADMIN_USER:-admin}"
       GF_INSTALL_PLUGINS: grafana-piechart-panel
     ports:
       - "3000:3000"
