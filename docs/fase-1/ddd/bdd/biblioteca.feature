@@ -1,8 +1,7 @@
 # language: pt
-# PROPOSTA para revisão do Domain Expert (etapa E3).
-# Depois de aprovados, na etapa E5, estes cenários viram testes executáveis com Reqnroll.
-# Regras cobertas: R3, R4, R5 e R7. Limites de vigência e arredondamento seguem a
-# resposta recomendada ao hotspot H5.
+# Aprovado pelo Domain Expert em 27/11/2026. Na etapa E5 estes cenários viram testes
+# executáveis com Reqnroll.
+# Regras cobertas: R3, R4, R5, R6, R7, R15 e R18.
 
 Funcionalidade: Biblioteca de jogos adquiridos
   Como usuário da FIAP Cloud Games
@@ -22,6 +21,36 @@ Funcionalidade: Biblioteca de jogos adquiridos
     Dado uma promoção vigente de 20% para o jogo "Cavaleiros do Código"
     Quando o usuário adquire o jogo "Cavaleiros do Código"
     Então o jogo aparece na biblioteca com o preço pago de 80,00
+
+  Cenário: Promoção por categoria vale também para jogos cadastrados depois
+    Dado uma promoção vigente de 25% para a categoria "RPG"
+    E depois disso o jogo "Masmorra" de categoria "rpg" é cadastrado por 40,00
+    Quando o usuário adquire o jogo "Masmorra"
+    Então o jogo aparece na biblioteca com o preço pago de 30,00
+
+  Cenário: Promoção por fornecedor ignora maiúsculas e espaços
+    Dado o jogo "Nave Estelar" do fornecedor "Estúdio Aurora" disponível no catálogo por 50,00
+    E uma promoção vigente de 10% para o fornecedor "  estúdio aurora "
+    Quando o usuário adquire o jogo "Nave Estelar"
+    Então o jogo aparece na biblioteca com o preço pago de 45,00
+
+  Esquema do Cenário: Uma promoção pode misturar categoria, fornecedor e jogos escolhidos
+    Dado o jogo "Corrida Veloz" de categoria "Corrida" disponível no catálogo por 20,00
+    E o jogo "Nave Estelar" do fornecedor "Estúdio Aurora" disponível no catálogo por 50,00
+    E uma promoção vigente de 50% para a categoria "Corrida", o fornecedor "Estúdio Aurora" e o jogo "Cavaleiros do Código"
+    Quando o usuário adquire o jogo "<jogo>"
+    Então o jogo aparece na biblioteca com o preço pago de <preco>
+
+    Exemplos:
+      | jogo                 | preco |
+      | Corrida Veloz        | 10,00 |
+      | Nave Estelar         | 25,00 |
+      | Cavaleiros do Código | 50,00 |
+
+  Cenário: O Administrador não pode adquirir jogos
+    Dado um administrador com a conta ativa
+    Quando o administrador tenta adquirir o jogo "Cavaleiros do Código"
+    Então a aquisição é recusada porque o perfil Administrador não adquire jogos
 
   Cenário: Com várias promoções vigentes vale o maior desconto, sem somar
     Dado uma promoção vigente de 20% para o jogo "Cavaleiros do Código"

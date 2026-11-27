@@ -100,28 +100,54 @@ def layout_texto(f):
 
 # ------------------------------------------------------------------ quadros --
 
+def altura_do_texto(titulo, linhas, largura, fs):
+    forma = dict(titulo=titulo, linhas=linhas, w=largura, fs=fs, negrito=True)
+    return sum(tamanho * 1.28 for _, tamanho, _ in layout_texto(forma))
+
+
 def quadro_fluxo(fluxo):
     col, margem = 250, 165
-    n = len(fluxo["passos"])
-    largura = max(margem + n * col + 20, 1160)
-    faixas = [("Ator e leitura", 112, 84), ("Comando", 204, 78), ("Agregado e regras", 296, 156),
-              ("Evento de domínio", 466, 78), ("Política", 558, 92),
-              ("Sistema externo", 664, 80), ("Recusas", 758, 150), ("Hotspots", 922, 132)]
-    q = Quadro(fluxo["arquivo"], largura, 1150)
+    passos = fluxo["passos"]
+    largura = max(margem + len(passos) * col + 20, 1160)
+    tem_hotspot = any(p["hotspots"] for p in passos)
+    max_falhas = max([len(p["falhas"]) for p in passos] + [1])
+    # a faixa do agregado cresce conforme o número de regras
+    alt_agregado = max([156] + [
+        int(altura_do_texto(p["agregado"], ["\u2022 " + r for r in p["regras"]], 230, 14)) + 22
+        for p in passos if p["agregado"]])
+
+    y_agregado = 298
+    y_evento = y_agregado + alt_agregado + 18
+    y_politica = y_evento + 94
+    y_externo = y_politica + 104
+    y_recusas = y_externo + 94
+    y_hotspots = y_recusas + max_falhas * 50 + 14
+    fim = y_hotspots + (134 if tem_hotspot else 0)
+
+    faixas = [("Ator e leitura", 112, 84), ("Comando", 204, 78),
+              ("Agregado e regras", y_agregado - 2, alt_agregado),
+              ("Evento de domínio", y_evento - 2, 78), ("Política", y_politica - 4, 92),
+              ("Sistema externo", y_externo - 2, 80), ("Recusas", y_recusas - 2, max_falhas * 50)]
+    if tem_hotspot:
+        faixas.append(("Hotspots", y_hotspots - 2, 130))
+
+    q = Quadro(fluxo["arquivo"], largura, fim + 74)
     q.texto(20, 14, largura - 40, 30, fluxo["titulo"], fs=22, negrito=True)
     q.texto(20, 48, largura - 40, 22, fluxo["subtitulo"], fs=13)
-    q.texto(20, 78, largura - 40, 20, "Linha do tempo: da esquerda para a direita \u2192   |   "
-            "Onde há hotspot, o quadro desenha a resposta recomendada, ainda não aprovada.", fs=12)
+    legenda_tempo = "Linha do tempo: da esquerda para a direita \u2192"
+    if tem_hotspot:
+        legenda_tempo += "   |   Onde há hotspot, o quadro desenha a recomendação, ainda não aprovada."
+    q.texto(20, 78, largura - 40, 20, legenda_tempo, fs=12)
     for nome, y, h in faixas:
         q.texto(14, y, 140, h, nome, fs=13, negrito=True)
 
     evento_anterior = None
-    for i, p in enumerate(fluxo["passos"]):
+    for i, p in enumerate(passos):
         x = margem + i * col
         if p["projecoes"]:
             q.forma("ator", x + 40, 118, 150, 72, p["ator"], fs=13)
             for j, projecao in enumerate(p["projecoes"]):
-                leitura = q.forma("leitura", x, 458 + j * 112, 230, 100, projecao["nome"],
+                leitura = q.forma("leitura", x, y_evento - 10 + j * 112, 230, 100, projecao["nome"],
                                   projecao["regras"], fs=14)
                 q.seta(evento_anterior, leitura)
             continue
@@ -131,24 +157,25 @@ def quadro_fluxo(fluxo):
         else:
             q.forma("ator", x + 40, 118, 150, 72, p["ator"], fs=13)
         cmd = q.forma("comando", x, 207, 230, 72, f"{i + 1}. {p['comando']}", fs=14)
-        agg = q.forma("agregado", x, 298, 230, 152, p["agregado"],
+        agg = q.forma("agregado", x, y_agregado, 230, alt_agregado - 4, p["agregado"],
                       ["\u2022 " + r for r in p["regras"]], fs=14, topo=True)
-        evt = q.forma("evento", x, 468, 230, 72, p["evento"], fs=14)
+        evt = q.forma("evento", x, y_evento, 230, 72, p["evento"], fs=14)
         evento_anterior = evt
         q.seta(cmd, agg)
         q.seta(agg, evt)
         if p["politica"]:
-            pol = q.forma("politica", x, 562, 230, 84, p["politica"], fs=13, negrito=False)
+            pol = q.forma("politica", x, y_politica, 230, 84, p["politica"], fs=13, negrito=False)
             q.seta(evt, pol)
         if p["externo"]:
-            q.forma("externo", x, 666, 230, 78, p["externo"], fs=12, negrito=False)
-        for j, falha in enumerate(p["falhas"][:3]):
-            q.forma("alternativo", x, 760 + j * 50, 230, 44, falha, fs=12, negrito=False,
+            q.forma("externo", x, y_externo, 230, 78, p["externo"], fs=12, negrito=False)
+        for j, falha in enumerate(p["falhas"]):
+            q.forma("alternativo", x, y_recusas + j * 50, 230, 44, falha, fs=12, negrito=False,
                     tracejado=True)
         for j, h in enumerate(p["hotspots"][:2]):
-            q.forma("hotspot", x, 924 + j * 66, 230, 58, f"{h}: {modelo.HOTSPOTS[h]}", fs=12)
+            q.forma("hotspot", x, y_hotspots + j * 66, 230, 58, f"{h}: {modelo.HOTSPOTS[h]}", fs=12)
 
-    q.legenda(20, 1082, por_linha=max(5, (largura - 40) // 215), largura=215)
+    itens = [item for item in LEGENDA if tem_hotspot or item[0] != "hotspot"]
+    q.legenda(20, fim + 12, itens=itens, por_linha=max(5, (largura - 40) // 215), largura=215)
     return q
 
 
@@ -170,8 +197,10 @@ def quadro_big_picture():
         y = topo[faixa] + 110
         q.forma("hotspot", margem + coluna * col, y, w * 2 - 2, 72, "",
                 [f"{c}: {modelo.HOTSPOTS[c]}" for c in codigos], fs=13)
-    q.legenda(margem, 668, itens=[("evento", "Evento de domínio"), ("hotspot", "Hotspot (em aberto)")],
-              por_linha=2, largura=220)
+    itens = [("evento", "Evento de domínio")]
+    if modelo.HOTSPOTS_NO_TEMPO:
+        itens.append(("hotspot", "Hotspot (em aberto)"))
+    q.legenda(margem, 668, itens=itens, por_linha=2, largura=220)
     return q
 
 
@@ -228,7 +257,7 @@ def quadro_agregados():
             fs=15)
     q.forma("nota", 1065, 838, 330, 150, "Portas (interfaces)",
             ["IUsuarioRepository, IJogoRepository", "IPromocaoRepository, IBibliotecaRepository",
-             "ISenhaHasher, IPublicadorDeEventos", "IRelogio (instante testável)"], fs=14, topo=True,
+             "ISenhaHasher, IPublicadorDeEventos", "TimeProvider (instante testável)"], fs=14, topo=True,
             alinhamento="esquerda")
     q.legenda(30, 1010, itens=[("agregado", "Raiz do agregado"), ("comando", "Comportamentos"),
                               ("politica", "Invariantes"), ("evento", "Eventos de domínio"),

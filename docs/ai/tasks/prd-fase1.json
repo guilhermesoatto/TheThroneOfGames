@@ -28,7 +28,7 @@
     },
     {
       "id": "R6",
-      "rule": "Promoção tem título, desconto de 1% a 90%, início antes do fim e pelo menos um jogo."
+      "rule": "Promoção tem título, desconto inteiro de 1% a 90%, início antes do fim e pelo menos um alvo. O alvo combina categorias (o gênero do jogo), fornecedores e jogos escolhidos; a promoção vale para o jogo que atender a qualquer um deles, inclusive jogos cadastrados depois. Jogos escolhidos precisam existir."
     },
     {
       "id": "R7",
@@ -36,7 +36,7 @@
     },
     {
       "id": "R8",
-      "rule": "Preço maior ou igual a zero. Nome de jogo único."
+      "rule": "Preço maior ou igual a zero, sem valor máximo. Nome de jogo único."
     },
     {
       "id": "R9",
@@ -45,6 +45,38 @@
     {
       "id": "R10",
       "rule": "Sem serviço de e-mail, o token de ativação volta na resposta apenas no ambiente de demonstração, por configuração."
+    },
+    {
+      "id": "R11",
+      "rule": "Excluir um usuário é desativar a conta. Não há exclusão física."
+    },
+    {
+      "id": "R12",
+      "rule": "Um acesso já concedido vale até expirar (no máximo 2 h), mesmo que a conta seja desativada ou perca o perfil de administrador. Risco aceito pelo Domain Expert."
+    },
+    {
+      "id": "R13",
+      "rule": "A conta criada pelo Admin nasce ativa, com o perfil escolhido e a senha inicial definida por ele, na mesma política de senha."
+    },
+    {
+      "id": "R14",
+      "rule": "O Admin não desativa nem rebaixa a própria conta."
+    },
+    {
+      "id": "R15",
+      "rule": "A promoção vale a partir do início e deixa de valer no instante do fim (UTC). O preço com desconto é arredondado ao centavo, meio centavo para cima."
+    },
+    {
+      "id": "R16",
+      "rule": "A promoção pode ser alterada. Excluir a encerra, sem apagar o registro. Preços já pagos não mudam."
+    },
+    {
+      "id": "R17",
+      "rule": "Um jogo indisponível só volta por uma ação explícita do Admin; atualizar o jogo não muda a disponibilidade."
+    },
+    {
+      "id": "R18",
+      "rule": "O Administrador não adquire jogos. Para adquirir, usa uma conta com perfil Usuário."
     }
   ],
   "tasks": [
@@ -93,27 +125,27 @@
       "planPhase": "B",
       "phase": "1-domain",
       "description": "Event Storming (criação de usuários e de jogos, aquisição e promoção) e linguagem ubíqua. Revisão do Domain Expert antes da refatoração.",
-      "status": "in-progress",
-      "passes": false,
+      "status": "done",
+      "passes": true,
       "testCommand": "revisão manual do Domain Expert",
       "artifacts": [
         "docs/fase-1/ddd",
         "tools/ddd"
-      ],
-      "blockReason": "Aguardando a revisão do modelo pelo Domain Expert antes da refatoração (E4)."
+      ]
     },
     {
       "id": "E4",
       "planPhase": "B",
       "phase": "1-domain",
-      "description": "Refatoração DDD: Value Objects, agregados Usuario, Jogo, Promocao e Biblioteca, Result<T>, eventos de domínio, Domain sem NuGet e testes de arquitetura.",
-      "status": "not-started",
+      "description": "Refatoração DDD: Value Objects, agregados Usuario, Jogo, Promocao e Biblioteca, Result<T>, eventos de domínio, Domain sem NuGet e testes de arquitetura. Corrige também F11 (preço e desconto fora da faixa) e F12 (atualização reativa jogo excluído).",
+      "status": "in-progress",
       "passes": false,
       "testCommand": "dotnet test TheThroneOfGames.sln",
       "artifacts": [
         "TheThroneOfGames.Domain",
         "TheThroneOfGames.Domain.Tests"
-      ]
+      ],
+      "blockReason": ""
     },
     {
       "id": "E5",
@@ -132,7 +164,7 @@
       "id": "E6",
       "planPhase": "B",
       "phase": "2-application",
-      "description": "ProblemDetails em middleware único, logs estruturados, Swagger documentado, métricas de negócio e token de ativação na resposta só por configuração (R10).",
+      "description": "ProblemDetails, logs estruturados, Swagger documentado, métricas de negócio e token de ativação na resposta só por configuração (R10).",
       "status": "not-started",
       "passes": false,
       "testCommand": "dotnet test TheThroneOfGames.sln",

@@ -20,7 +20,7 @@ Logs:     Serilog (JSON) + correlation id | Métricas: prometheus-net | Tracing:
 - **PRD ativo:** `docs/ai/tasks/prd-fase1.json`
 - **Plano aprovado:** `docs/fase-1/PLANO-FASE-1.md`
 - **Fase A do plano:** concluída e **aprovada** em 2026-11-27 (ADR-007)
-- **Fase B do plano:** em andamento. E3 (Event Storming) em revisão; a refatoração (E4) só começa após a revisão
+- **Fase B do plano:** em andamento. E3 (modelo) **aprovada** em 2026-11-27; E4 (refatoração DDD) em andamento
 - **Migrations:** 6 (as 3 últimas: `ActivationTokenSingleUse`, `UniqueUserEmail`, `RestrictGameDeletion`)
 
 ---
@@ -45,7 +45,7 @@ Logs:     Serilog (JSON) + correlation id | Métricas: prometheus-net | Tracing:
 
 ## Regras de negócio aprovadas
 
-R1 a R10, em `docs/ai/tasks/prd-fase1.json` (`businessRules`).
+R1 a R18, em `docs/ai/tasks/prd-fase1.json` (`businessRules`). Modelo em `docs/fase-1/ddd/`.
 
 ---
 

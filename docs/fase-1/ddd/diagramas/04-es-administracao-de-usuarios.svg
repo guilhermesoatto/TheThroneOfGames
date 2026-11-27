@@ -1,33 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1185" height="1150" viewBox="0 0 1185 1150" font-family="Segoe UI, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1185" height="908" viewBox="0 0 1185 908" font-family="Segoe UI, Arial, sans-serif">
 <defs><marker id="ponta" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#455A64"/></marker></defs>
-<rect width="1185" height="1150" fill="#FFFFFF"/>
+<rect width="1185" height="908" fill="#FFFFFF"/>
 <text x="20" y="36.9" font-size="22" text-anchor="start" fill="#263238" font-weight="700">Event Storming: perfil e administração de usuários</text>
 <text x="20" y="63.7" font-size="13" text-anchor="start" fill="#263238">O que acontece depois que a conta existe.</text>
-<text x="20" y="92.3" font-size="12" text-anchor="start" fill="#263238">Linha do tempo: da esquerda para a direita →   |   Onde há hotspot, o quadro desenha a resposta recomendada, ainda não aprovada.</text>
+<text x="20" y="92.3" font-size="12" text-anchor="start" fill="#263238">Linha do tempo: da esquerda para a direita →</text>
 <text x="14" y="158.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Ator e leitura</text>
 <text x="14" y="247.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Comando</text>
-<text x="14" y="370.4" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Agregado e</text>
-<text x="14" y="387.0" font-size="13" text-anchor="start" fill="#263238" font-weight="700">regras</text>
-<text x="14" y="501.4" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Evento de</text>
-<text x="14" y="518.0" font-size="13" text-anchor="start" fill="#263238" font-weight="700">domínio</text>
-<text x="14" y="608.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Política</text>
-<text x="14" y="708.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Sistema externo</text>
-<text x="14" y="837.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Recusas</text>
-<text x="14" y="992.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Hotspots</text>
+<text x="14" y="373.4" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Agregado e</text>
+<text x="14" y="390.0" font-size="13" text-anchor="start" fill="#263238" font-weight="700">regras</text>
+<text x="14" y="511.4" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Evento de</text>
+<text x="14" y="528.0" font-size="13" text-anchor="start" fill="#263238" font-weight="700">domínio</text>
+<text x="14" y="618.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Política</text>
+<text x="14" y="718.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Sistema externo</text>
+<text x="14" y="797.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Recusas</text>
 <rect x="205" y="118" width="150" height="72" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
 <text x="280.0" y="158.7" font-size="13" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário</text>
 <rect x="165" y="207" width="230" height="72" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
 <text x="280.0" y="239.1" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">1. Atualizar o próprio</text>
 <text x="280.0" y="257.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">perfil</text>
-<rect x="165" y="298" width="230" height="152" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<rect x="165" y="298" width="230" height="158" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
 <text x="280.0" y="320.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário</text>
 <text x="280.0" y="335.9" font-size="12" text-anchor="middle" fill="#1B1B1B">• Alvo é o dono do JWT</text>
 <text x="280.0" y="351.3" font-size="12" text-anchor="middle" fill="#1B1B1B">• E-mail continua único (R2)</text>
-<rect x="165" y="468" width="230" height="72" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
-<text x="280.0" y="509.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Perfil atualizado</text>
-<rect x="165" y="760" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="280.0" y="778.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Atualização recusada: e-mail em</text>
-<text x="280.0" y="794.0" font-size="12" text-anchor="middle" fill="#1B1B1B">uso</text>
+<rect x="165" y="478" width="230" height="72" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="280.0" y="519.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Perfil atualizado</text>
+<rect x="165" y="770" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="280.0" y="788.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Atualização recusada: e-mail em</text>
+<text x="280.0" y="804.0" font-size="12" text-anchor="middle" fill="#1B1B1B">uso</text>
 <rect x="415" y="118" width="96" height="72" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
 <text x="463.0" y="158.3" font-size="12" text-anchor="middle" fill="#1B1B1B" font-weight="700">Administrador</text>
 <rect x="519" y="118" width="126" height="72" rx="4" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.4"/>
@@ -36,76 +35,69 @@
 <rect x="415" y="207" width="230" height="72" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
 <text x="530.0" y="239.1" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">2. Alterar perfil de</text>
 <text x="530.0" y="257.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">acesso</text>
-<rect x="415" y="298" width="230" height="152" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<rect x="415" y="298" width="230" height="158" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
 <text x="530.0" y="320.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário</text>
 <text x="530.0" y="335.9" font-size="12" text-anchor="middle" fill="#1B1B1B">• Só Admin promove (R1)</text>
 <text x="530.0" y="351.3" font-size="12" text-anchor="middle" fill="#1B1B1B">• Perfis: Usuário ou</text>
 <text x="530.0" y="366.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Administrador</text>
-<rect x="415" y="468" width="230" height="72" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
-<text x="530.0" y="509.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Perfil de acesso alterado</text>
-<rect x="415" y="760" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="530.0" y="778.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Alteração recusada: o próprio</text>
-<text x="530.0" y="794.0" font-size="12" text-anchor="middle" fill="#1B1B1B">perfil</text>
-<rect x="415" y="924" width="230" height="58" rx="4" fill="#C62828" stroke="#7F0000" stroke-width="1.4"/>
-<text x="530.0" y="949.6" font-size="12" text-anchor="middle" fill="#FFFFFF" font-weight="700">H3: Admin pode rebaixar ou</text>
-<text x="530.0" y="965.0" font-size="12" text-anchor="middle" fill="#FFFFFF" font-weight="700">desativar a si mesmo?</text>
+<text x="530.0" y="382.0" font-size="12" text-anchor="middle" fill="#1B1B1B">• Não vale para a própria conta</text>
+<text x="530.0" y="397.4" font-size="12" text-anchor="middle" fill="#1B1B1B">(R14)</text>
+<rect x="415" y="478" width="230" height="72" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="530.0" y="519.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Perfil de acesso alterado</text>
+<rect x="415" y="770" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="530.0" y="788.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Alteração recusada: o próprio</text>
+<text x="530.0" y="804.0" font-size="12" text-anchor="middle" fill="#1B1B1B">perfil</text>
 <rect x="705" y="118" width="150" height="72" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
 <text x="780.0" y="158.7" font-size="13" text-anchor="middle" fill="#1B1B1B" font-weight="700">Administrador</text>
 <rect x="665" y="207" width="230" height="72" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
 <text x="780.0" y="248.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">3. Desativar conta</text>
-<rect x="665" y="298" width="230" height="152" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<rect x="665" y="298" width="230" height="158" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
 <text x="780.0" y="320.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário</text>
-<text x="780.0" y="335.9" font-size="12" text-anchor="middle" fill="#1B1B1B">• Invalida token pendente (R9)</text>
-<text x="780.0" y="351.3" font-size="12" text-anchor="middle" fill="#1B1B1B">• Biblioteca é preservada</text>
-<rect x="665" y="468" width="230" height="72" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
-<text x="780.0" y="509.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário desativado</text>
-<rect x="665" y="562" width="230" height="84" rx="4" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.4"/>
-<text x="780.0" y="600.4" font-size="13" text-anchor="middle" fill="#1B1B1B">Proposta (H10): ao desativar,</text>
-<text x="780.0" y="617.0" font-size="13" text-anchor="middle" fill="#1B1B1B">negar o acesso imediatamente</text>
-<rect x="665" y="760" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="780.0" y="778.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Desativação recusada: a própria</text>
-<text x="780.0" y="794.0" font-size="12" text-anchor="middle" fill="#1B1B1B">conta</text>
-<rect x="665" y="924" width="230" height="58" rx="4" fill="#C62828" stroke="#7F0000" stroke-width="1.4"/>
-<text x="780.0" y="949.6" font-size="12" text-anchor="middle" fill="#FFFFFF" font-weight="700">H10: Desativar derruba o JWT já</text>
-<text x="780.0" y="965.0" font-size="12" text-anchor="middle" fill="#FFFFFF" font-weight="700">emitido?</text>
-<rect x="665" y="990" width="230" height="58" rx="4" fill="#C62828" stroke="#7F0000" stroke-width="1.4"/>
-<text x="780.0" y="1015.6" font-size="12" text-anchor="middle" fill="#FFFFFF" font-weight="700">H1: Excluir usuário é</text>
-<text x="780.0" y="1031.0" font-size="12" text-anchor="middle" fill="#FFFFFF" font-weight="700">desativar?</text>
+<text x="780.0" y="335.9" font-size="12" text-anchor="middle" fill="#1B1B1B">• É também o excluir usuário</text>
+<text x="780.0" y="351.3" font-size="12" text-anchor="middle" fill="#1B1B1B">(R11)</text>
+<text x="780.0" y="366.6" font-size="12" text-anchor="middle" fill="#1B1B1B">• Invalida token pendente (R9)</text>
+<text x="780.0" y="382.0" font-size="12" text-anchor="middle" fill="#1B1B1B">• Biblioteca é preservada</text>
+<text x="780.0" y="397.4" font-size="12" text-anchor="middle" fill="#1B1B1B">• Login já feito vale até</text>
+<text x="780.0" y="412.7" font-size="12" text-anchor="middle" fill="#1B1B1B">expirar, no máximo 2 h (R12)</text>
+<text x="780.0" y="428.1" font-size="12" text-anchor="middle" fill="#1B1B1B">• Não vale para a própria conta</text>
+<text x="780.0" y="443.4" font-size="12" text-anchor="middle" fill="#1B1B1B">(R14)</text>
+<rect x="665" y="478" width="230" height="72" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="780.0" y="519.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário desativado</text>
+<rect x="665" y="770" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="780.0" y="788.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Desativação recusada: a própria</text>
+<text x="780.0" y="804.0" font-size="12" text-anchor="middle" fill="#1B1B1B">conta</text>
 <rect x="955" y="118" width="150" height="72" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
 <text x="1030.0" y="158.7" font-size="13" text-anchor="middle" fill="#1B1B1B" font-weight="700">Administrador</text>
 <rect x="915" y="207" width="230" height="72" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
 <text x="1030.0" y="248.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">4. Reativar conta</text>
-<rect x="915" y="298" width="230" height="152" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<rect x="915" y="298" width="230" height="158" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
 <text x="1030.0" y="320.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário</text>
 <text x="1030.0" y="335.9" font-size="12" text-anchor="middle" fill="#1B1B1B">• Só Admin reativa (R9)</text>
-<rect x="915" y="468" width="230" height="72" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
-<text x="1030.0" y="509.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário reativado</text>
-<rect x="20" y="1082" width="20" height="18" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
-<text x="46" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Ator</text>
-<rect x="235" y="1082" width="20" height="18" rx="4" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.4"/>
-<text x="261" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Modelo de leitura</text>
-<rect x="450" y="1082" width="20" height="18" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
-<text x="476" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Comando</text>
-<rect x="665" y="1082" width="20" height="18" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
-<text x="691" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Agregado e regras</text>
-<rect x="880" y="1082" width="20" height="18" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
-<text x="906" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Evento de domínio</text>
-<rect x="20" y="1108" width="20" height="18" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="46" y="1120.0" font-size="12" text-anchor="start" fill="#263238">Evento alternativo</text>
-<text x="46" y="1135.4" font-size="12" text-anchor="start" fill="#263238">(recusa)</text>
-<rect x="235" y="1108" width="20" height="18" rx="4" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.4"/>
-<text x="261" y="1121.3" font-size="12" text-anchor="start" fill="#263238">Política</text>
-<rect x="450" y="1108" width="20" height="18" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.4"/>
-<text x="476" y="1121.3" font-size="12" text-anchor="start" fill="#263238">Sistema externo</text>
-<rect x="665" y="1108" width="20" height="18" rx="4" fill="#C62828" stroke="#7F0000" stroke-width="1.4"/>
-<text x="691" y="1121.3" font-size="12" text-anchor="start" fill="#263238">Hotspot (em aberto)</text>
+<rect x="915" y="478" width="230" height="72" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="1030.0" y="519.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário reativado</text>
+<rect x="20" y="846" width="20" height="18" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<text x="46" y="859.3" font-size="12" text-anchor="start" fill="#263238">Ator</text>
+<rect x="235" y="846" width="20" height="18" rx="4" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.4"/>
+<text x="261" y="859.3" font-size="12" text-anchor="start" fill="#263238">Modelo de leitura</text>
+<rect x="450" y="846" width="20" height="18" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
+<text x="476" y="859.3" font-size="12" text-anchor="start" fill="#263238">Comando</text>
+<rect x="665" y="846" width="20" height="18" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<text x="691" y="859.3" font-size="12" text-anchor="start" fill="#263238">Agregado e regras</text>
+<rect x="880" y="846" width="20" height="18" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="906" y="859.3" font-size="12" text-anchor="start" fill="#263238">Evento de domínio</text>
+<rect x="20" y="872" width="20" height="18" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="46" y="884.0" font-size="12" text-anchor="start" fill="#263238">Evento alternativo</text>
+<text x="46" y="899.4" font-size="12" text-anchor="start" fill="#263238">(recusa)</text>
+<rect x="235" y="872" width="20" height="18" rx="4" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.4"/>
+<text x="261" y="885.3" font-size="12" text-anchor="start" fill="#263238">Política</text>
+<rect x="450" y="872" width="20" height="18" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.4"/>
+<text x="476" y="885.3" font-size="12" text-anchor="start" fill="#263238">Sistema externo</text>
 <line x1="280.0" y1="279.0" x2="280.0" y2="298.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
-<line x1="280.0" y1="450.0" x2="280.0" y2="468.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="280.0" y1="456.0" x2="280.0" y2="478.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
 <line x1="530.0" y1="279.0" x2="530.0" y2="298.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
-<line x1="530.0" y1="450.0" x2="530.0" y2="468.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="530.0" y1="456.0" x2="530.0" y2="478.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
 <line x1="780.0" y1="279.0" x2="780.0" y2="298.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
-<line x1="780.0" y1="450.0" x2="780.0" y2="468.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
-<line x1="780.0" y1="540.0" x2="780.0" y2="562.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="780.0" y1="456.0" x2="780.0" y2="478.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
 <line x1="1030.0" y1="279.0" x2="1030.0" y2="298.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
-<line x1="1030.0" y1="450.0" x2="1030.0" y2="468.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="1030.0" y1="456.0" x2="1030.0" y2="478.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
 </svg>

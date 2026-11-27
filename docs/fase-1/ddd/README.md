@@ -1,62 +1,34 @@
 # Modelo de domínio: FIAP Cloud Games, Fase 1
 
-> **Situação: proposta aguardando revisão (etapa E3).** A refatoração do código (E4) só começa
-> depois dela.
+> **Situação: modelo aprovado em 27/11/2026 (etapa E3).** Refatoração do código (E4) em andamento.
 
-## Como revisar
+## Decisões do Domain Expert (27/11/2026)
 
-1. Responda as [duas decisões](#duas-decisões-que-são-suas).
-2. Passe os olhos nos [outros oito itens](#oito-itens-que-vou-adotar-salvo-objeção). Só precisa
-   responder se discordar de algum.
-3. Veja os dois fluxos obrigatórios: [criação de usuários](#2-criação-de-usuários-obrigatório) e
-   [criação de jogos](#3-criação-de-jogos-obrigatório).
-4. Confira os [cenários da biblioteca](bdd/biblioteca.feature), que serão os critérios de aceite.
+**Modelo aprovado** com as decisões abaixo. As regras R1 a R18 completas estão no
+[PRD](../../ai/tasks/prd-fase1.json).
 
-"Hoje" descreve o que o sistema fez em testes de 27/11/2026. Os quadros ainda mostram em vermelho
-os dez pontos (H1 a H10); depois da sua resposta eles viram regras e saem dos quadros.
-
-## Duas decisões que são suas
-
-### Decisão 1: o que significa excluir um usuário (H1)
-
-**Exemplo:** Maria tem três jogos, e o administrador manda excluir a conta dela.
-
-**Hoje:** não existe a opção de excluir usuário. Se a conta for apagada no banco, os registros dos
-jogos adquiridos são apagados junto.
-
-| Opção | O que acontece | Efeito |
+| Assunto | Decisão | Regra |
 |---|---|---|
-| **A (recomendada)** | A conta é apenas bloqueada | Maria não entra mais; o histórico fica e a conta pode ser reativada |
-| B | A conta e os jogos adquiridos são apagados | Não há como desfazer. Faz sentido se houver obrigação de apagar os dados, como um pedido com base na LGPD |
+| Excluir usuário | A conta é apenas desativada; nada é apagado | R11 |
+| Login já feito | Continua valendo até expirar, no máximo 2 h, mesmo com a conta desativada ou o perfil de admin retirado. **Risco aceito** (não era a recomendação) | R12 |
+| Cadastro pelo Admin | A conta nasce ativa, com perfil e senha definidos pelo Admin | R13 |
+| Admin sobre a própria conta | Não se desativa nem se rebaixa | R14 |
+| Preço do jogo | De zero para cima, **sem valor máximo** | R8 |
+| Alvo da promoção | Categorias (o gênero), fornecedores e jogos escolhidos, **podendo misturar** | R6 |
+| Fornecedor | Nome digitado no cadastro do jogo | R6 |
+| Vigência e centavos | Vale do início até antes do fim; meio centavo sobe | R15 |
+| Excluir promoção | Encerra sem apagar | R16 |
+| Jogo excluído | Só volta por ação explícita | R17 |
+| Admin e aquisição | **O Admin não adquire jogos**; usa uma conta de perfil Usuário | R18 |
 
-### Decisão 2: bloquear na hora quem já está logado (H10)
+**Premissas assumidas na implementação**, a corrigir se estiverem erradas:
 
-**Exemplo:** João está usando o sistema, e o administrador bloqueia a conta dele ou retira o perfil
-de administrador.
-
-**Hoje:** a conta bloqueada continua acessando, e o administrador rebaixado continua abrindo a área
-de administração. O acesso só termina quando o login expira, em até duas horas.
-
-| Opção | O que acontece | Efeito |
-|---|---|---|
-| **A (recomendada)** | O acesso é cortado no próximo clique | O sistema consulta o banco a cada requisição de quem está logado; o teste de carga vai medir o custo |
-| B | Continua como hoje | Sem consulta extra; o acesso indevido pode durar até duas horas |
-
-## Oito itens que vou adotar, salvo objeção
-
-| Assunto | Hoje | Como vai ficar | Quadro |
-|---|---|---|---|
-| Admin cadastra uma pessoa | Não existe | A conta nasce ativa, com o perfil e a senha que o admin definir, na mesma regra de senha | H2 |
-| Admin age sobre a própria conta | Consegue se bloquear e se rebaixar | Não consegue, para não se trancar para fora | H3 |
-| Preço do jogo | Grava preço negativo (-R$ 0,40) e aceita até R$ 1.000,50 (falha) | De R$ 0,00 a R$ 1.000,00 | H4 |
-| Período e centavos da promoção | Não há data de início, e o desconto aceita -40% e 140% (falha) | Vale a partir do início e deixa de valer no instante do fim. Desconto inteiro de 1% a 90%. Meio centavo sobe: R$ 10,50 com 15% = R$ 8,93 | H5 |
-| Alterar ou excluir promoção | Altera; excluir apaga o registro | Altera; "excluir" passa a encerrar, sem apagar. Quem já adquiriu mantém o preço pago | H6 |
-| Jogos de uma promoção | A lista de jogos é ignorada | Só jogos que existem. Um indisponível pode entrar, e o desconto só aparece se ele voltar | H7 |
-| Jogo excluído pode voltar | Volta, inclusive sem querer (falha) | Volta somente por uma ação explícita do admin | H8 |
-| Admin adquire jogos | Ninguém consegue adquirir ainda | O admin também pode | H9 |
-
-As três linhas marcadas como **falha** entram na etapa E4, cada uma com um teste antes da correção
-(F11 e F12 no [plano](../PLANO-FASE-1.md)).
+- O fornecedor é **opcional**: os jogos já cadastrados não têm um. Jogo sem fornecedor não entra em
+  promoção por fornecedor.
+- Categoria e fornecedor são comparados sem diferenciar maiúsculas e sem espaços nas pontas. A
+  promoção pode citar um que ainda não tenha jogos.
+- "Conta de perfil Usuário" para o Admin comprar é uma **segunda conta, com outro e-mail**, porque
+  cada conta tem um perfil e o e-mail é único.
 
 ## Quadros
 
@@ -96,13 +68,13 @@ hotspot. Laranja tracejado indica uma recusa.
 
 ![Agregados](diagramas/08-agregados.svg)
 
-## Proposta de implementação (E4 e E5)
+## Implementação (E4 e E5)
 
-| Item | Proposta |
+| Item | Definição |
 |---|---|
 | Módulos | Identidade e Acesso, Catálogo e Biblioteca, no mesmo monólito |
 | Agregados | `Usuario`, `Jogo`, `Promocao` e `Biblioteca` (uma por usuário) |
-| Value Objects | `Email`, `Senha`, `Preco`, `Desconto`, `PeriodoDeVigencia` |
+| Value Objects | `Email`, `Senha`, `Preco`, `Desconto`, `PeriodoDeVigencia`, `AlvoDaPromocao` |
 | Serviço de domínio | `PoliticaDePreco`, que calcula o preço vigente |
 | Erros | `Result<T>` com `DomainError`, no lugar de exceções para fluxo de negócio |
 | Eventos | Contrato completo (`EventId`, `EventType`, `EventVersion`, `AggregateId`, `AggregateName`, `OccurredAt`, `CorrelationId`, `Payload`) |
@@ -110,7 +82,7 @@ hotspot. Laranja tracejado indica uma recusa.
 | Persistência | EF Core com migrations novas. Os itens da biblioteca usam a tabela de compras, com índice único por usuário e jogo; as colunas de pedido e pagamento, sem uso, saem |
 | Senha | O hash vai para a porta `ISenhaHasher`. A comparação passa a ser em tempo constante: hoje o código usa `SequenceEqual`, apesar de o comentário dizer o contrário |
 | TDD | Value Objects e `PoliticaDePreco` |
-| BDD | Módulo Biblioteca, com os [cenários propostos](bdd/biblioteca.feature) |
+| BDD | Módulo Biblioteca, com os [cenários aprovados](bdd/biblioteca.feature) |
 
 O vocabulário está na [linguagem ubíqua](linguagem-ubiqua.md).
 

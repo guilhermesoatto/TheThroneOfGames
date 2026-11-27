@@ -29,6 +29,8 @@
 <text x="42" y="543.9" font-size="12" text-anchor="start" fill="#1B1B1B">E-mail único (R2)</text>
 <text x="42" y="559.3" font-size="12" text-anchor="start" fill="#1B1B1B">Cadastro público é sempre Usuário (R1)</text>
 <text x="42" y="574.6" font-size="12" text-anchor="start" fill="#1B1B1B">Token de uso único (R9)</text>
+<text x="42" y="590.0" font-size="12" text-anchor="start" fill="#1B1B1B">Excluir é desativar (R11)</text>
+<text x="42" y="605.4" font-size="12" text-anchor="start" fill="#1B1B1B">Admin não age sobre si (R14)</text>
 <rect x="30" y="620" width="320" height="184" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
 <text x="42" y="642.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Eventos</text>
 <text x="42" y="657.9" font-size="12" text-anchor="start" fill="#1B1B1B">AdministradorInicialCriado</text>
@@ -45,10 +47,11 @@
 <rect x="375" y="140" width="320" height="170" rx="4" fill="#ECEFF1" stroke="#78909C" stroke-width="1.4"/>
 <text x="387" y="162.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Estado</text>
 <text x="387" y="177.9" font-size="12" text-anchor="start" fill="#1B1B1B">Nome</text>
-<text x="387" y="193.3" font-size="12" text-anchor="start" fill="#1B1B1B">Gênero</text>
-<text x="387" y="208.6" font-size="12" text-anchor="start" fill="#1B1B1B">Descrição</text>
-<text x="387" y="224.0" font-size="12" text-anchor="start" fill="#1B1B1B">Preco (VO)</text>
-<text x="387" y="239.4" font-size="12" text-anchor="start" fill="#1B1B1B">Disponível</text>
+<text x="387" y="193.3" font-size="12" text-anchor="start" fill="#1B1B1B">Gênero (a categoria)</text>
+<text x="387" y="208.6" font-size="12" text-anchor="start" fill="#1B1B1B">Fornecedor (opcional)</text>
+<text x="387" y="224.0" font-size="12" text-anchor="start" fill="#1B1B1B">Descrição</text>
+<text x="387" y="239.4" font-size="12" text-anchor="start" fill="#1B1B1B">Preco (VO)</text>
+<text x="387" y="254.7" font-size="12" text-anchor="start" fill="#1B1B1B">Disponível</text>
 <rect x="375" y="316" width="320" height="184" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
 <text x="387" y="338.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Comportamentos</text>
 <text x="387" y="353.9" font-size="12" text-anchor="start" fill="#1B1B1B">Cadastrar</text>
@@ -58,8 +61,9 @@
 <rect x="375" y="506" width="320" height="108" rx="4" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.4"/>
 <text x="387" y="528.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Invariantes</text>
 <text x="387" y="543.9" font-size="12" text-anchor="start" fill="#1B1B1B">Nome único (R8)</text>
-<text x="387" y="559.3" font-size="12" text-anchor="start" fill="#1B1B1B">Preço maior ou igual a zero (R8)</text>
+<text x="387" y="559.3" font-size="12" text-anchor="start" fill="#1B1B1B">Preço de zero para cima (R8)</text>
 <text x="387" y="574.6" font-size="12" text-anchor="start" fill="#1B1B1B">Nunca é apagado (R5)</text>
+<text x="387" y="590.0" font-size="12" text-anchor="start" fill="#1B1B1B">Só volta por ação explícita (R17)</text>
 <rect x="375" y="620" width="320" height="184" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
 <text x="387" y="642.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Eventos</text>
 <text x="387" y="657.9" font-size="12" text-anchor="start" fill="#1B1B1B">JogoCadastrado</text>
@@ -74,19 +78,22 @@
 <text x="732" y="193.3" font-size="12" text-anchor="start" fill="#1B1B1B">Descrição</text>
 <text x="732" y="208.6" font-size="12" text-anchor="start" fill="#1B1B1B">Desconto (VO)</text>
 <text x="732" y="224.0" font-size="12" text-anchor="start" fill="#1B1B1B">PeriodoDeVigencia (VO)</text>
-<text x="732" y="239.4" font-size="12" text-anchor="start" fill="#1B1B1B">Jogos participantes (IDs)</text>
+<text x="732" y="239.4" font-size="12" text-anchor="start" fill="#1B1B1B">AlvoDaPromocao (VO):</text>
+<text x="732" y="254.7" font-size="12" text-anchor="start" fill="#1B1B1B">    categorias, fornecedores</text>
+<text x="732" y="270.1" font-size="12" text-anchor="start" fill="#1B1B1B">    e jogos escolhidos</text>
 <rect x="720" y="316" width="320" height="184" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
 <text x="732" y="338.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Comportamentos</text>
 <text x="732" y="353.9" font-size="12" text-anchor="start" fill="#1B1B1B">Criar</text>
 <text x="732" y="369.3" font-size="12" text-anchor="start" fill="#1B1B1B">Alterar</text>
 <text x="732" y="384.6" font-size="12" text-anchor="start" fill="#1B1B1B">Encerrar</text>
 <text x="732" y="400.0" font-size="12" text-anchor="start" fill="#1B1B1B">EstaVigente(instante)</text>
-<text x="732" y="415.4" font-size="12" text-anchor="start" fill="#1B1B1B">Abrange(jogoId)</text>
+<text x="732" y="415.4" font-size="12" text-anchor="start" fill="#1B1B1B">Abrange(jogo)</text>
 <rect x="720" y="506" width="320" height="108" rx="4" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.4"/>
 <text x="732" y="528.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Invariantes</text>
-<text x="732" y="543.9" font-size="12" text-anchor="start" fill="#1B1B1B">Desconto de 1% a 90% (R6)</text>
-<text x="732" y="559.3" font-size="12" text-anchor="start" fill="#1B1B1B">Início antes do fim (R6)</text>
-<text x="732" y="574.6" font-size="12" text-anchor="start" fill="#1B1B1B">Pelo menos um jogo (R6)</text>
+<text x="732" y="543.9" font-size="12" text-anchor="start" fill="#1B1B1B">Desconto inteiro de 1% a 90% (R6)</text>
+<text x="732" y="559.3" font-size="12" text-anchor="start" fill="#1B1B1B">Início antes do fim (R15)</text>
+<text x="732" y="574.6" font-size="12" text-anchor="start" fill="#1B1B1B">Pelo menos um alvo (R6)</text>
+<text x="732" y="590.0" font-size="12" text-anchor="start" fill="#1B1B1B">Excluir é encerrar (R16)</text>
 <rect x="720" y="620" width="320" height="184" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
 <text x="732" y="642.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Eventos</text>
 <text x="732" y="657.9" font-size="12" text-anchor="start" fill="#1B1B1B">PromocaoCriada</text>
@@ -111,6 +118,7 @@
 <text x="1077" y="543.9" font-size="12" text-anchor="start" fill="#1B1B1B">Sem jogo repetido (R4)</text>
 <text x="1077" y="559.3" font-size="12" text-anchor="start" fill="#1B1B1B">Só jogo disponível (R5)</text>
 <text x="1077" y="574.6" font-size="12" text-anchor="start" fill="#1B1B1B">Preço pago é imutável (R3)</text>
+<text x="1077" y="590.0" font-size="12" text-anchor="start" fill="#1B1B1B">Administrador não adquire (R18)</text>
 <rect x="1065" y="620" width="320" height="184" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
 <text x="1077" y="642.0" font-size="14" text-anchor="start" fill="#1B1B1B" font-weight="700">Eventos</text>
 <text x="1077" y="657.9" font-size="12" text-anchor="start" fill="#1B1B1B">JogoAdquirido</text>
@@ -122,7 +130,7 @@
 <text x="1077" y="875.9" font-size="12" text-anchor="start" fill="#1B1B1B">IUsuarioRepository, IJogoRepository</text>
 <text x="1077" y="891.3" font-size="12" text-anchor="start" fill="#1B1B1B">IPromocaoRepository, IBibliotecaRepository</text>
 <text x="1077" y="906.6" font-size="12" text-anchor="start" fill="#1B1B1B">ISenhaHasher, IPublicadorDeEventos</text>
-<text x="1077" y="922.0" font-size="12" text-anchor="start" fill="#1B1B1B">IRelogio (instante testável)</text>
+<text x="1077" y="922.0" font-size="12" text-anchor="start" fill="#1B1B1B">TimeProvider (instante testável)</text>
 <rect x="30" y="1010" width="20" height="18" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
 <text x="56" y="1023.3" font-size="12" text-anchor="start" fill="#263238">Raiz do agregado</text>
 <rect x="250" y="1010" width="20" height="18" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>

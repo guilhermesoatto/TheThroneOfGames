@@ -1,6 +1,6 @@
 # Plano: Tech Challenge FIAP Cloud Games, Fase 1
 
-**Status:** aprovado em 27/11/2026, com uma alteração: **manter .NET 10** (D1). **Fase A concluída e aprovada** (resultado no fim do documento). Em execução: Fase B, etapa E3.
+**Status:** aprovado em 27/11/2026, com uma alteração: **manter .NET 10** (D1). **Fase A concluída e aprovada** (resultado no fim do documento). Em execução: Fase B, etapa E4 (modelo aprovado).
 **Data:** 27/11/2026
 **Base de código:** `release/fase-2-monolito` (commit `70d22b1`). Branch de trabalho: `release/fase-1-monolito`.
 
@@ -111,11 +111,13 @@ O PDF não define estes pontos, e a governança do repositório proíbe adivinha
 | R3 | Aquisição imediata, sem gateway de pagamento. O preço pago fica registrado |
 | R4 | O mesmo usuário não adquire o mesmo jogo duas vezes (índice único) |
 | R5 | Jogo indisponível não pode ser adquirido, mas continua na biblioteca de quem já tem. "Excluir" passa a indisponibilizar |
-| R6 | Promoção tem título, desconto de 1% a 90%, início antes do fim e pelo menos um jogo |
+| R6 | Promoção tem título, desconto inteiro de 1% a 90%, início antes do fim e pelo menos um alvo. O alvo combina categorias (gênero), fornecedores e jogos escolhidos *(revisada na E3)* |
 | R7 | Com várias promoções ativas, vale o maior desconto, sem somar |
-| R8 | Preço maior ou igual a zero (jogo gratuito permitido). Nome de jogo único |
+| R8 | Preço maior ou igual a zero, sem valor máximo. Nome de jogo único *(revisada na E3)* |
 | R9 | Token de ativação de uso único. Conta desativada só é reativada por Admin |
 | R10 | Sem serviço de e-mail, o token de ativação volta na resposta apenas no ambiente de demonstração, por configuração |
+
+R11 a R18 foram decididas na revisão do modelo e estão no [documento de domínio](ddd/README.md).
 
 **Agregados:** `Usuario`, `Jogo`, `Promocao` e `Biblioteca` (termo novo no glossário). Os nomes ficam em português: o glossário do repositório proíbe `GameEntity` e `UserEntity`. `Pedido` fica fora da Fase 1. As renomeações de tabelas usam **migrations novas**, sem editar as já existentes.
 
@@ -314,7 +316,7 @@ As seções 1, 3 e 4 e o anexo abaixo registram o **diagnóstico inicial**, ante
 **Limitações conhecidas, a tratar na Fase B:**
 
 - O token de ativação ainda volta na resposta em qualquer ambiente (R10, previsto na E6).
-- Um JWT já emitido continua válido até expirar (2 h), mesmo que a conta seja desativada **ou o perfil de administrador seja retirado** (os dois casos reproduzidos em teste).
+- Um JWT já emitido continua válido até expirar (2 h), mesmo que a conta seja desativada **ou o perfil de administrador seja retirado** (os dois casos reproduzidos em teste). **Na revisão do modelo, o Domain Expert decidiu manter assim (R12): é um risco aceito.**
 
 **Falhas encontradas depois da aprovação da Fase A**, ao revisar o modelo. Serão corrigidas na E4, com teste antes:
 

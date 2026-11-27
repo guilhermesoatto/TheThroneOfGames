@@ -1,19 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1150" viewBox="0 0 1160 1150" font-family="Segoe UI, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1052" viewBox="0 0 1160 1052" font-family="Segoe UI, Arial, sans-serif">
 <defs><marker id="ponta" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#455A64"/></marker></defs>
-<rect width="1160" height="1150" fill="#FFFFFF"/>
+<rect width="1160" height="1052" fill="#FFFFFF"/>
 <text x="20" y="36.9" font-size="22" text-anchor="start" fill="#263238" font-weight="700">Event Storming: aquisição de jogos e biblioteca</text>
 <text x="20" y="63.7" font-size="13" text-anchor="start" fill="#263238">Módulo escolhido para o BDD. Aquisição imediata, sem pagamento (R3).</text>
-<text x="20" y="92.3" font-size="12" text-anchor="start" fill="#263238">Linha do tempo: da esquerda para a direita →   |   Onde há hotspot, o quadro desenha a resposta recomendada, ainda não aprovada.</text>
+<text x="20" y="92.3" font-size="12" text-anchor="start" fill="#263238">Linha do tempo: da esquerda para a direita →</text>
 <text x="14" y="158.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Ator e leitura</text>
 <text x="14" y="247.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Comando</text>
 <text x="14" y="370.4" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Agregado e</text>
 <text x="14" y="387.0" font-size="13" text-anchor="start" fill="#263238" font-weight="700">regras</text>
-<text x="14" y="501.4" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Evento de</text>
-<text x="14" y="518.0" font-size="13" text-anchor="start" fill="#263238" font-weight="700">domínio</text>
-<text x="14" y="608.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Política</text>
-<text x="14" y="708.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Sistema externo</text>
-<text x="14" y="837.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Recusas</text>
-<text x="14" y="992.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Hotspots</text>
+<text x="14" y="505.4" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Evento de</text>
+<text x="14" y="522.0" font-size="13" text-anchor="start" fill="#263238" font-weight="700">domínio</text>
+<text x="14" y="612.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Política</text>
+<text x="14" y="712.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Sistema externo</text>
+<text x="14" y="866.7" font-size="13" text-anchor="start" fill="#263238" font-weight="700">Recusas</text>
 <rect x="165" y="118" width="96" height="72" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
 <text x="213.0" y="158.3" font-size="12" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário</text>
 <rect x="269" y="118" width="126" height="72" rx="4" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.4"/>
@@ -24,58 +23,58 @@
 <text x="280.0" y="248.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">1. Adquirir jogo</text>
 <rect x="165" y="298" width="230" height="152" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
 <text x="280.0" y="320.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Biblioteca</text>
-<text x="280.0" y="335.9" font-size="12" text-anchor="middle" fill="#1B1B1B">• Jogo disponível (R5)</text>
-<text x="280.0" y="351.3" font-size="12" text-anchor="middle" fill="#1B1B1B">• Sem repetição (R4)</text>
-<text x="280.0" y="366.6" font-size="12" text-anchor="middle" fill="#1B1B1B">• Registra o preço pago (R3)</text>
-<text x="280.0" y="382.0" font-size="12" text-anchor="middle" fill="#1B1B1B">• Preço pago: o vigente, com o</text>
-<text x="280.0" y="397.4" font-size="12" text-anchor="middle" fill="#1B1B1B">maior desconto ativo (R7)</text>
-<rect x="165" y="468" width="230" height="72" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
-<text x="280.0" y="509.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Jogo adquirido</text>
-<rect x="165" y="666" width="230" height="78" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.4"/>
-<text x="280.0" y="709.3" font-size="12" text-anchor="middle" fill="#1B1B1B">Pagamento: fora da Fase 1 (R3)</text>
-<rect x="165" y="760" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="280.0" y="778.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Aquisição recusada: já está na</text>
-<text x="280.0" y="794.0" font-size="12" text-anchor="middle" fill="#1B1B1B">biblioteca</text>
-<rect x="165" y="810" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="280.0" y="828.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Aquisição recusada: jogo</text>
-<text x="280.0" y="844.0" font-size="12" text-anchor="middle" fill="#1B1B1B">indisponível</text>
-<rect x="165" y="860" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="280.0" y="878.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Aquisição recusada: jogo</text>
-<text x="280.0" y="894.0" font-size="12" text-anchor="middle" fill="#1B1B1B">inexistente</text>
-<rect x="165" y="924" width="230" height="58" rx="4" fill="#C62828" stroke="#7F0000" stroke-width="1.4"/>
-<text x="280.0" y="957.3" font-size="12" text-anchor="middle" fill="#FFFFFF" font-weight="700">H9: Admin também adquire jogos?</text>
+<text x="280.0" y="335.9" font-size="12" text-anchor="middle" fill="#1B1B1B">• Só perfil Usuário (R18)</text>
+<text x="280.0" y="351.3" font-size="12" text-anchor="middle" fill="#1B1B1B">• Jogo disponível (R5)</text>
+<text x="280.0" y="366.6" font-size="12" text-anchor="middle" fill="#1B1B1B">• Sem repetição (R4)</text>
+<text x="280.0" y="382.0" font-size="12" text-anchor="middle" fill="#1B1B1B">• Registra o preço pago (R3)</text>
+<text x="280.0" y="397.4" font-size="12" text-anchor="middle" fill="#1B1B1B">• Preço pago: o vigente, com o</text>
+<text x="280.0" y="412.7" font-size="12" text-anchor="middle" fill="#1B1B1B">maior desconto ativo (R7)</text>
+<rect x="165" y="472" width="230" height="72" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="280.0" y="513.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Jogo adquirido</text>
+<rect x="165" y="670" width="230" height="78" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.4"/>
+<text x="280.0" y="713.3" font-size="12" text-anchor="middle" fill="#1B1B1B">Pagamento: fora da Fase 1 (R3)</text>
+<rect x="165" y="764" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="280.0" y="782.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Aquisição recusada: já está na</text>
+<text x="280.0" y="798.0" font-size="12" text-anchor="middle" fill="#1B1B1B">biblioteca</text>
+<rect x="165" y="814" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="280.0" y="832.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Aquisição recusada: jogo</text>
+<text x="280.0" y="848.0" font-size="12" text-anchor="middle" fill="#1B1B1B">indisponível</text>
+<rect x="165" y="864" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="280.0" y="882.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Aquisição recusada: jogo</text>
+<text x="280.0" y="898.0" font-size="12" text-anchor="middle" fill="#1B1B1B">inexistente</text>
+<rect x="165" y="914" width="230" height="44" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="280.0" y="932.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Aquisição recusada: perfil</text>
+<text x="280.0" y="948.0" font-size="12" text-anchor="middle" fill="#1B1B1B">Administrador</text>
 <rect x="455" y="118" width="150" height="72" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
 <text x="530.0" y="158.7" font-size="13" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário</text>
-<rect x="415" y="458" width="230" height="100" rx="4" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.4"/>
-<text x="530.0" y="490.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Minha biblioteca</text>
-<text x="530.0" y="505.9" font-size="12" text-anchor="middle" fill="#1B1B1B">Inclui jogos hoje indisponíveis</text>
-<text x="530.0" y="521.3" font-size="12" text-anchor="middle" fill="#1B1B1B">(R5)</text>
-<text x="530.0" y="536.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Mostra o preço pago</text>
-<rect x="415" y="570" width="230" height="100" rx="4" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.4"/>
-<text x="530.0" y="609.7" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Disponíveis para mim</text>
-<text x="530.0" y="625.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Sem os indisponíveis e os já</text>
-<text x="530.0" y="641.0" font-size="12" text-anchor="middle" fill="#1B1B1B">adquiridos</text>
-<rect x="20" y="1082" width="20" height="18" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
-<text x="46" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Ator</text>
-<rect x="235" y="1082" width="20" height="18" rx="4" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.4"/>
-<text x="261" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Modelo de leitura</text>
-<rect x="450" y="1082" width="20" height="18" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
-<text x="476" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Comando</text>
-<rect x="665" y="1082" width="20" height="18" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
-<text x="691" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Agregado e regras</text>
-<rect x="880" y="1082" width="20" height="18" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
-<text x="906" y="1095.3" font-size="12" text-anchor="start" fill="#263238">Evento de domínio</text>
-<rect x="20" y="1108" width="20" height="18" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="46" y="1120.0" font-size="12" text-anchor="start" fill="#263238">Evento alternativo</text>
-<text x="46" y="1135.4" font-size="12" text-anchor="start" fill="#263238">(recusa)</text>
-<rect x="235" y="1108" width="20" height="18" rx="4" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.4"/>
-<text x="261" y="1121.3" font-size="12" text-anchor="start" fill="#263238">Política</text>
-<rect x="450" y="1108" width="20" height="18" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.4"/>
-<text x="476" y="1121.3" font-size="12" text-anchor="start" fill="#263238">Sistema externo</text>
-<rect x="665" y="1108" width="20" height="18" rx="4" fill="#C62828" stroke="#7F0000" stroke-width="1.4"/>
-<text x="691" y="1121.3" font-size="12" text-anchor="start" fill="#263238">Hotspot (em aberto)</text>
+<rect x="415" y="462" width="230" height="100" rx="4" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.4"/>
+<text x="530.0" y="494.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Minha biblioteca</text>
+<text x="530.0" y="509.9" font-size="12" text-anchor="middle" fill="#1B1B1B">Inclui jogos hoje indisponíveis</text>
+<text x="530.0" y="525.3" font-size="12" text-anchor="middle" fill="#1B1B1B">(R5)</text>
+<text x="530.0" y="540.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Mostra o preço pago</text>
+<rect x="415" y="574" width="230" height="100" rx="4" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.4"/>
+<text x="530.0" y="613.7" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Disponíveis para mim</text>
+<text x="530.0" y="629.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Sem os indisponíveis e os já</text>
+<text x="530.0" y="645.0" font-size="12" text-anchor="middle" fill="#1B1B1B">adquiridos</text>
+<rect x="20" y="990" width="20" height="18" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<text x="46" y="1003.3" font-size="12" text-anchor="start" fill="#263238">Ator</text>
+<rect x="235" y="990" width="20" height="18" rx="4" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.4"/>
+<text x="261" y="1003.3" font-size="12" text-anchor="start" fill="#263238">Modelo de leitura</text>
+<rect x="450" y="990" width="20" height="18" rx="4" fill="#90CAF9" stroke="#1565C0" stroke-width="1.4"/>
+<text x="476" y="1003.3" font-size="12" text-anchor="start" fill="#263238">Comando</text>
+<rect x="665" y="990" width="20" height="18" rx="4" fill="#FFF176" stroke="#F9A825" stroke-width="1.4"/>
+<text x="691" y="1003.3" font-size="12" text-anchor="start" fill="#263238">Agregado e regras</text>
+<rect x="880" y="990" width="20" height="18" rx="4" fill="#FFB74D" stroke="#E65100" stroke-width="1.4"/>
+<text x="906" y="1003.3" font-size="12" text-anchor="start" fill="#263238">Evento de domínio</text>
+<rect x="20" y="1016" width="20" height="18" rx="4" fill="#FFE0B2" stroke="#E65100" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="46" y="1028.0" font-size="12" text-anchor="start" fill="#263238">Evento alternativo</text>
+<text x="46" y="1043.4" font-size="12" text-anchor="start" fill="#263238">(recusa)</text>
+<rect x="235" y="1016" width="20" height="18" rx="4" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.4"/>
+<text x="261" y="1029.3" font-size="12" text-anchor="start" fill="#263238">Política</text>
+<rect x="450" y="1016" width="20" height="18" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.4"/>
+<text x="476" y="1029.3" font-size="12" text-anchor="start" fill="#263238">Sistema externo</text>
 <line x1="280.0" y1="279.0" x2="280.0" y2="298.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
-<line x1="280.0" y1="450.0" x2="280.0" y2="468.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
-<line x1="395.0" y1="505.8" x2="415.0" y2="506.2" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
-<line x1="357.6" y1="540.0" x2="422.2" y2="570.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="280.0" y1="450.0" x2="280.0" y2="472.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="395.0" y1="509.8" x2="415.0" y2="510.2" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="357.6" y1="544.0" x2="422.2" y2="574.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
 </svg>
