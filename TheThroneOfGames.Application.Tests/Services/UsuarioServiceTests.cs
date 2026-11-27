@@ -70,7 +70,7 @@ public class UsuarioServiceTests
         _repo.Setup(r => r.GetByActivationTokenAsync("nope")).ReturnsAsync((Usuario?)null);
         var sut = CreateSut();
 
-        await Assert.ThrowsExactlyAsync<Exception>(() => sut.ActivateUserAsync("nope"));
+        await Assert.ThrowsExactlyAsync<ArgumentException>(() => sut.ActivateUserAsync("nope"));
     }
 
     [TestMethod]

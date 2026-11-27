@@ -54,7 +54,7 @@ public class UsuarioService : IUsuarioService
     {
         var user = await _userRepository.GetByActivationTokenAsync(activationToken);
         if (user == null)
-            throw new Exception("Token inválido ou expirado.");
+            throw new ArgumentException("Token inválido ou expirado.");
 
         user.Activate();
 
