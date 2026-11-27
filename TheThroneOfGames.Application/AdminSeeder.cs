@@ -46,7 +46,7 @@ public class AdminSeeder(IUsuarioRepository userRepository)
             UsuarioService.HashPassword(password),
             Roles.Admin,
             isActive: true,
-            activeToken: string.Empty);
+            activeToken: null);
 
         await userRepository.AddAsync(admin);
         return AdminSeedResult.Created;

@@ -17,6 +17,9 @@ namespace TheThroneOfGames.Infrastructure.Repository
 
         public async Task<Usuario?> GetByActivationTokenAsync(string activationToken)
         {
+            // Um token vazio não pode casar com contas que já consumiram o delas.
+            if (string.IsNullOrWhiteSpace(activationToken)) return null;
+
             return await _context.Users.FirstOrDefaultAsync(u => u.ActiveToken == activationToken);
         }
 

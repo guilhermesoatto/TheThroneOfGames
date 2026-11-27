@@ -45,6 +45,27 @@ public class UsuarioTests
     }
 
     [TestMethod]
+    public void Activate_ShouldConsumeActivationToken()
+    {
+        var user = NewUsuario();
+
+        user.Activate();
+
+        Assert.IsNull(user.ActiveToken);
+    }
+
+    [TestMethod]
+    public void Disable_ShouldInvalidatePendingActivationToken()
+    {
+        var user = NewUsuario();
+
+        user.Disable();
+
+        Assert.IsFalse(user.IsActive);
+        Assert.IsNull(user.ActiveToken);
+    }
+
+    [TestMethod]
     public void DisableThenEnable_ShouldToggleIsActive()
     {
         var user = NewUsuario();

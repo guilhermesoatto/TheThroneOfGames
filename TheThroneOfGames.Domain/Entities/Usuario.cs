@@ -11,8 +11,10 @@ namespace TheThroneOfGames.Domain.Entities
         public string PasswordHash { get; private set; } = null!;
         public string Role { get; private set; } = null!;
         public bool IsActive { get; private set; }
-        public string ActiveToken { get; set; } = null!;
-        public Usuario(string name, string email, string passwordHash, string role, string activeToken)
+        /// <summary>Token de ativação de uso único (regra R9). Nulo depois de consumido ou invalidado.</summary>
+        public string? ActiveToken { get; private set; }
+
+        public Usuario(string name, string email, string passwordHash, string role, string? activeToken)
         {
             Id = Guid.NewGuid();
             Name = name;
@@ -23,7 +25,7 @@ namespace TheThroneOfGames.Domain.Entities
             ActiveToken = activeToken;
         }
 
-        public Usuario(Guid id, string name, string email, string passwordHash, string role, bool isActive, string activeToken)
+        public Usuario(Guid id, string name, string email, string passwordHash, string role, bool isActive, string? activeToken)
         {
             Id = id;
             Name = name;
@@ -34,7 +36,11 @@ namespace TheThroneOfGames.Domain.Entities
             ActiveToken = activeToken;
         }
 
-        public void Activate() => IsActive = true;
+        public void Activate()
+        {
+            IsActive = true;
+            ActiveToken = null;
+        }
 
         public void UpdateRole(string newRole)
         {
@@ -62,9 +68,11 @@ namespace TheThroneOfGames.Domain.Entities
             Email = newEmail;
         }
 
+        /// <summary>Desativa a conta e invalida um token pendente: só um Admin a reativa.</summary>
         public void Disable()
         {
             IsActive = false;
+            ActiveToken = null;
         }
 
         public void Enable()
