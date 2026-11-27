@@ -46,6 +46,15 @@ internal static class ApiTestClient
     }
 
     /// <summary>Requer um cliente autenticado como Admin.</summary>
+    public static async Task<Guid> CreateGameAsync(this HttpClient adminClient, string name)
+    {
+        var response = await adminClient.PostAsJsonAsync("/api/admin/game",
+            new { name, genre = "RPG", price = 99.90m, isAvailable = true });
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        return (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetGuid();
+    }
+
+    /// <summary>Requer um cliente autenticado como Admin.</summary>
     public static async Task<Guid> FindUserIdAsync(this HttpClient adminClient, string email)
     {
         var users = await adminClient.GetFromJsonAsync<JsonElement>("/api/admin/user-management");

@@ -2,6 +2,10 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using TheThroneOfGames.Application.Interface;
+using TheThroneOfGames.Domain.Entities;
 using Xunit;
 
 namespace TheThroneOfGames.E2E.Tests;
@@ -135,6 +139,99 @@ public sealed class SecurityRegressionTests : IClassFixture<CustomWebApplication
         var login = await client.LoginAsync(email.ToUpperInvariant(), TestAccounts.UserPassword);
 
         Assert.Equal(HttpStatusCode.OK, login.StatusCode);
+    }
+
+    // ---- F4: exclusão de jogo ----------------------------------------------
+
+    [Fact]
+    public async Task F4_excluir_jogo_o_torna_indisponivel_em_vez_de_apagar()
+    {
+        var admin = NewClient();
+        await admin.AuthenticateAsync(TestAccounts.AdminEmail, TestAccounts.AdminPassword);
+        var name = $"Jogo {Guid.NewGuid():N}";
+        var gameId = await admin.CreateGameAsync(name);
+
+        var delete = await admin.DeleteAsync($"/api/admin/game/{gameId}");
+        var afterDelete = await admin.GetAsync($"/api/admin/game/{gameId}");
+        var catalog = await admin.GetFromJsonAsync<JsonElement>("/api/game");
+
+        Assert.Equal(HttpStatusCode.NoContent, delete.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, afterDelete.StatusCode);
+        Assert.False((await afterDelete.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("isAvailable").GetBoolean());
+        Assert.DoesNotContain(name, catalog.EnumerateArray().Select(g => g.GetProperty("name").GetString()));
+    }
+
+    // ---- F5: detalhes internos em erro 500 ---------------------------------
+
+    [Fact]
+    public async Task F5_erro_inesperado_nao_expoe_detalhes_internos()
+    {
+        using var failingHost = _factory.WithWebHostBuilder(builder =>
+            builder.ConfigureTestServices(services => services.AddScoped<IGameService, FailingGameService>()));
+        var client = failingHost.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        await client.AuthenticateAsync(TestAccounts.AdminEmail, TestAccounts.AdminPassword);
+
+        var response = await client.GetAsync("/api/game");
+        var body = await response.Content.ReadAsStringAsync();
+
+        Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
+        Assert.DoesNotContain(FailingGameService.InternalDetail, body);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+        var correlationId = response.Headers.GetValues("x-correlation-id").Single();
+        Assert.Contains(correlationId, body);
+    }
+
+    private sealed class FailingGameService : IGameService
+    {
+        public const string InternalDetail = "falha-interna-no-servidor-de-banco-xyz";
+
+        public Task<List<GameEntity>> GetAllGames() => throw new InvalidOperationException(InternalDetail);
+        public Task AddAsync(GameEntity entity) => throw new NotSupportedException();
+        public Task<GameEntity?> GetByIdAsync(Guid id) => throw new NotSupportedException();
+        public Task<IEnumerable<GameEntity>> GetAllAsync() => throw new NotSupportedException();
+        public Task UpdateAsync(GameEntity entity) => throw new NotSupportedException();
+        public Task DeleteAsync(Guid id) => throw new NotSupportedException();
+        public Task BuyGame(Guid gameId, Guid userId) => throw new NotSupportedException();
+        public Task<List<GameEntity>> GetOwnedGames(Guid userId) => throw new NotSupportedException();
+        public Task<List<GameEntity>> GetAvailableGames(Guid userId) => throw new NotSupportedException();
+    }
+
+    // ---- F7: troca do próprio e-mail ---------------------------------------
+
+    [Fact]
+    public async Task F7_usuario_troca_o_proprio_email_e_continua_editando_o_perfil()
+    {
+        var client = NewClient();
+        var oldEmail = TestAccounts.NewEmail("antigo");
+        var newEmail = TestAccounts.NewEmail("novo");
+        await client.CreateActiveUserAsync(oldEmail);
+        await client.AuthenticateAsync(oldEmail, TestAccounts.UserPassword);
+
+        var change = await client.PutAsJsonAsync("/api/usuario/profile", new { name = "Novo Nome", email = newEmail });
+        // mesmo JWT, que ainda carrega o e-mail antigo
+        var secondEdit = await client.PutAsJsonAsync("/api/usuario/profile", new { name = "Outro Nome", email = newEmail });
+        var loginWithNew = await client.LoginAsync(newEmail, TestAccounts.UserPassword);
+        var loginWithOld = await client.LoginAsync(oldEmail, TestAccounts.UserPassword);
+
+        Assert.Equal(HttpStatusCode.OK, change.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, secondEdit.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, loginWithNew.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, loginWithOld.StatusCode);
+    }
+
+    [Fact]
+    public async Task F7_perfil_nao_pode_assumir_email_de_outra_conta()
+    {
+        var client = NewClient();
+        var email = TestAccounts.NewEmail();
+        var taken = TestAccounts.NewEmail("ocupado");
+        await client.CreateActiveUserAsync(taken);
+        await client.CreateActiveUserAsync(email);
+        await client.AuthenticateAsync(email, TestAccounts.UserPassword);
+
+        var change = await client.PutAsJsonAsync("/api/usuario/profile", new { name = "Nome", email = taken });
+
+        Assert.Equal(HttpStatusCode.Conflict, change.StatusCode);
     }
 
     // ---- F6: token inválido ------------------------------------------------
