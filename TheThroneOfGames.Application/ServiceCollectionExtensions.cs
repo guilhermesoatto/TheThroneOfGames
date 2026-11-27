@@ -14,6 +14,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IGameService, GameService>();
         services.AddScoped<IUsuarioService, UsuarioService>();
         services.AddScoped<IPromotionService, PromotionService>();
+        services.AddScoped<AdminSeeder>();
 
         // Register repositories
         services.AddScoped<IUsuarioRepository, UsuarioRepository>();

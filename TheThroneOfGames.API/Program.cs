@@ -139,6 +139,13 @@ using (var scope = app.Services.CreateScope())
     {
         dbContext.Database.Migrate();
     }
+
+    // Primeiro administrador (regra R1): vem de Seed:Admin:* (user-secrets ou variáveis de ambiente).
+    var adminSettings = app.Configuration.GetSection("Seed:Admin");
+    var seedResult = await scope.ServiceProvider.GetRequiredService<AdminSeeder>()
+        .SeedAsync(adminSettings["Name"], adminSettings["Email"], adminSettings["Password"]);
+    var seedLogLevel = seedResult == AdminSeedResult.EmailBelongsToRegularUser ? LogLevel.Warning : LogLevel.Information;
+    app.Logger.Log(seedLogLevel, "Seed do administrador: {SeedResult}", seedResult);
 }
 
 // Configure o pipeline HTTP para usar Swagger

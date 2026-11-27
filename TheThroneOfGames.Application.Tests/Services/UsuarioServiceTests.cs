@@ -51,28 +51,15 @@ public class UsuarioServiceTests
              .Returns(Task.CompletedTask);
         var sut = CreateSut();
 
-        var token = await sut.PreRegisterUserAsync("a@b.test", "Alice", "Str0ng!Pass", "Admin");
+        var token = await sut.PreRegisterUserAsync("a@b.test", "Alice", "Str0ng!Pass");
 
         Assert.IsFalse(string.IsNullOrWhiteSpace(token));
         Assert.IsNotNull(saved);
-        Assert.AreEqual("Admin", saved!.Role);
+        Assert.AreEqual("User", saved!.Role);
         Assert.IsFalse(saved.IsActive);
         Assert.AreNotEqual("Str0ng!Pass", saved.PasswordHash, "a senha deve ser hasheada, nunca persistida em claro");
         Assert.AreEqual(token, saved.ActiveToken);
         _repo.Verify(r => r.AddAsync(It.IsAny<Usuario>()), Times.Once);
-    }
-
-    [TestMethod]
-    public async Task PreRegister_WithoutRole_ShouldDefaultToUser()
-    {
-        Usuario? saved = null;
-        _repo.Setup(r => r.AddAsync(It.IsAny<Usuario>()))
-             .Callback<Usuario>(u => saved = u).Returns(Task.CompletedTask);
-        var sut = CreateSut();
-
-        await sut.PreRegisterUserAsync("a@b.test", "Alice", "Str0ng!Pass");
-
-        Assert.AreEqual("User", saved!.Role);
     }
 
     // ---- Activate --------------------------------------------------------

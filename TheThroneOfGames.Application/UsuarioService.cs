@@ -98,7 +98,7 @@ public class UsuarioService : IUsuarioService
         await _userRepository.UpdateAsync(user);
     }
 
-    public async Task<string> PreRegisterUserAsync(string email, string name, string password, string role)
+    public async Task<string> PreRegisterUserAsync(string email, string name, string password)
     {
         // Validações básicas
         if (string.IsNullOrWhiteSpace(email))
@@ -117,18 +117,11 @@ public class UsuarioService : IUsuarioService
         // Gerar token de ativação
         var activationToken = Guid.NewGuid().ToString();
 
-        var userRole = string.IsNullOrWhiteSpace(role) ? "User" : role;
-        var user = new Usuario(name, email, passwordHash, userRole, activationToken);
+        var user = new Usuario(name, email, passwordHash, Roles.User, activationToken);
 
         await _userRepository.AddAsync(user);
 
         return activationToken;
-    }
-
-    // Backward-compatible overload: default to 'User' role
-    public Task<string> PreRegisterUserAsync(string email, string name, string password)
-    {
-        return PreRegisterUserAsync(email, name, password, "User");
     }
 
     // Simple PBKDF2-based password hashing
@@ -172,22 +165,8 @@ public class UsuarioService : IUsuarioService
         }
     }
 
-    private static bool IsStrongPassword(string password)
-    {
-        if (string.IsNullOrEmpty(password) || password.Length < 8) return false;
-        bool hasLetter = false, hasDigit = false, hasSpecial = false;
-        foreach (var c in password)
-        {
-            if (char.IsLetter(c)) hasLetter = true;
-            else if (char.IsDigit(c)) hasDigit = true;
-            else if (!char.IsWhiteSpace(c)) hasSpecial = true;
-        }
-
-        return hasLetter && hasDigit && hasSpecial;
-    }
-
     // Returns (isValid, errorMessage) where errorMessage matches test expectations (English)
-    private static (bool, string) ValidatePassword(string password)
+    internal static (bool, string) ValidatePassword(string password)
     {
         if (string.IsNullOrEmpty(password) || password.Length < 8)
             return (false, "Password must be at least 8 characters");

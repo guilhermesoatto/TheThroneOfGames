@@ -4,9 +4,8 @@ namespace TheThroneOfGames.Application.Interface
 {
     public interface IUsuarioService
     {
-        // Backward-compatible overload: if role is omitted, defaults to 'User'
+        // O cadastro público sempre cria o perfil User (regra R1).
         Task<string> PreRegisterUserAsync(string email, string name, string password);
-        Task<string> PreRegisterUserAsync(string email, string name, string password, string role);
         Task ActivateUserAsync(string activationToken);
 
         // Admin management methods

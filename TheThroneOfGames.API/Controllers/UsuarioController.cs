@@ -19,29 +19,6 @@ namespace TheThroneOfGames.API.Controllers
             _authService = authService;
         }
 
-        // POST api/<UsuarioController>
-        [HttpPost("register")]
-        [AllowAnonymous]
-        public IActionResult Post([FromBody] UserDTO value)
-        {
-            try
-            {
-                // Forward to service for secure registration and send activation e-mail
-                var activationToken = _userService.PreRegisterUserAsync(value.Email, value.Name, value.Password, value.Role).GetAwaiter().GetResult();
-                var activationLink = $"{Request.Scheme}://{Request.Host}/api/Usuario/activate?activationToken={activationToken}";
-                // TODO: Send activation email via EmailService
-                return Ok(new { message = "Usuário registrado com sucesso! E-mail de ativação enviado." });
-            }
-            catch (ArgumentException ex)
-            {
-                return BadRequest(new { error = ex.Message });
-            }
-            catch (InvalidOperationException ex)
-            {
-                return BadRequest(new { error = ex.Message });
-            }
-        }
-
         [HttpPost("pre-register")]
         [AllowAnonymous]
         public async Task<IActionResult> PreRegisterUser([FromBody] UserDTO userDto)
@@ -52,7 +29,7 @@ namespace TheThroneOfGames.API.Controllers
             // Validação de senha
             try
             {
-                var activationToken = await _userService.PreRegisterUserAsync(userDto.Email, userDto.Name, userDto.Password, userDto.Role);
+                var activationToken = await _userService.PreRegisterUserAsync(userDto.Email, userDto.Name, userDto.Password);
 
                 // TODO: Send email via EmailService — até lá, não há nenhum outro canal por onde o
                 // usuário recebe o token, então a resposta precisa incluí-lo (mesmo padrão já usado
