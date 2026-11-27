@@ -31,12 +31,15 @@ public sealed class Promocao : AggregateRoot
     /// <summary>Preenchido quando o Administrador encerra a promoção, que nunca é apagada (R16).</summary>
     public DateTimeOffset? EncerradaEm { get; private set; }
 
-    public List<string> Categorias { get; private set; } = [];
-    public List<string> Fornecedores { get; private set; } = [];
-    public List<Guid> JogoIds { get; private set; } = [];
+    // Privadas: só se leem por meio do Alvo, em cópias que não alteram a promoção.
+    private List<string> Categorias { get; set; } = [];
+    private List<string> Fornecedores { get; set; } = [];
+    private List<Guid> JogoIds { get; set; } = [];
 
     public PeriodoDeVigencia Vigencia => PeriodoDeVigencia.Restaurar(InicioEm, FimEm);
-    public AlvoDaPromocao Alvo => AlvoDaPromocao.Restaurar(Categorias, Fornecedores, JogoIds);
+
+    public AlvoDaPromocao Alvo =>
+        AlvoDaPromocao.Restaurar(Categorias.AsReadOnly(), Fornecedores.AsReadOnly(), JogoIds.AsReadOnly());
 
     public static Result<Promocao> Criar(DadosDaPromocao dados, DateTimeOffset agora)
     {

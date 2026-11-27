@@ -67,10 +67,10 @@ internal sealed class PromocaoConfiguration : IEntityTypeConfiguration<Promocao>
         builder.Property(p => p.InicioEm);
         builder.Property(p => p.FimEm);
         builder.Property(p => p.EncerradaEm);
-        // Listas guardadas como JSON.
-        builder.PrimitiveCollection(p => p.Categorias).IsRequired();
-        builder.PrimitiveCollection(p => p.Fornecedores).IsRequired();
-        builder.PrimitiveCollection(p => p.JogoIds).IsRequired();
+        // Listas privadas do agregado, guardadas como JSON.
+        builder.PrimitiveCollection<List<string>>("Categorias").IsRequired();
+        builder.PrimitiveCollection<List<string>>("Fornecedores").IsRequired();
+        builder.PrimitiveCollection<List<Guid>>("JogoIds").IsRequired();
     }
 }
 

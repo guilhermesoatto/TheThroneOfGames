@@ -26,6 +26,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TheThroneOfGames.E2E.Tests"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TheThroneOfGames.Integration.Tests", "TheThroneOfGames.Integration.Tests\TheThroneOfGames.Integration.Tests.csproj", "{757025DC-ADDF-4B76-959E-F9788D71020C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TheThroneOfGames.Architecture.Tests", "TheThroneOfGames.Architecture.Tests\TheThroneOfGames.Architecture.Tests.csproj", "{B85BCACB-F065-4E85-A071-7661CE73E62D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -144,6 +146,18 @@ Global
 		{757025DC-ADDF-4B76-959E-F9788D71020C}.Release|x64.Build.0 = Release|Any CPU
 		{757025DC-ADDF-4B76-959E-F9788D71020C}.Release|x86.ActiveCfg = Release|Any CPU
 		{757025DC-ADDF-4B76-959E-F9788D71020C}.Release|x86.Build.0 = Release|Any CPU
+		{B85BCACB-F065-4E85-A071-7661CE73E62D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B85BCACB-F065-4E85-A071-7661CE73E62D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B85BCACB-F065-4E85-A071-7661CE73E62D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B85BCACB-F065-4E85-A071-7661CE73E62D}.Debug|x64.Build.0 = Debug|Any CPU
+		{B85BCACB-F065-4E85-A071-7661CE73E62D}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B85BCACB-F065-4E85-A071-7661CE73E62D}.Debug|x86.Build.0 = Debug|Any CPU
+		{B85BCACB-F065-4E85-A071-7661CE73E62D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B85BCACB-F065-4E85-A071-7661CE73E62D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B85BCACB-F065-4E85-A071-7661CE73E62D}.Release|x64.ActiveCfg = Release|Any CPU
+		{B85BCACB-F065-4E85-A071-7661CE73E62D}.Release|x64.Build.0 = Release|Any CPU
+		{B85BCACB-F065-4E85-A071-7661CE73E62D}.Release|x86.ActiveCfg = Release|Any CPU
+		{B85BCACB-F065-4E85-A071-7661CE73E62D}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -24,7 +24,7 @@ public class PromocaoService(
         var criada = Promocao.Criar(dados, Agora);
         if (criada.IsFailure) return criada.Error;
 
-        if (!await JogosExistemAsync(criada.Value.JogoIds, ct)) return JogoInexistente;
+        if (!await JogosExistemAsync(criada.Value.Alvo.JogoIds, ct)) return JogoInexistente;
 
         await promocoes.AdicionarAsync(criada.Value, ct);
         await eventos.PublicarEventosDeAsync(criada.Value, ct);
@@ -61,7 +61,7 @@ public class PromocaoService(
 
     private DateTimeOffset Agora => relogio.GetUtcNow();
 
-    private async Task<bool> JogosExistemAsync(IReadOnlyCollection<Guid> ids, CancellationToken ct) =>
+    private async Task<bool> JogosExistemAsync(IReadOnlyList<Guid> ids, CancellationToken ct) =>
         ids.Count == 0 || (await jogos.ObterPorIdsAsync(ids, ct)).Count == ids.Count;
 
     private async Task GravarAsync(Promocao promocao, CancellationToken ct)

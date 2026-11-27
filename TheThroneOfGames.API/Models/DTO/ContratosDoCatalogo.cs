@@ -62,6 +62,6 @@ public record PromotionResponse(
 {
     public static PromotionResponse De(Promocao promocao, DateTimeOffset agora) => new(
         promocao.Id, promocao.Titulo, promocao.Descricao, promocao.Desconto.Percentual, promocao.InicioEm,
-        promocao.FimEm, promocao.EncerradaEm, promocao.EstaVigente(agora), promocao.Categorias,
-        promocao.Fornecedores, promocao.JogoIds);
+        promocao.FimEm, promocao.EncerradaEm, promocao.EstaVigente(agora), promocao.Alvo.Categorias,
+        promocao.Alvo.Fornecedores, promocao.Alvo.JogoIds);
 }
