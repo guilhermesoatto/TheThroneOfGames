@@ -20,8 +20,10 @@ Logs:     Serilog (JSON) + correlation id | Métricas: prometheus-net | Tracing:
 - **PRD ativo:** `docs/ai/tasks/prd-fase1.json`
 - **Plano aprovado:** `docs/fase-1/PLANO-FASE-1.md`
 - **Fase A do plano:** concluída e **aprovada** em 2026-11-27 (ADR-007)
-- **Fase B do plano:** em andamento. E3 (modelo) **aprovada** em 2026-11-27; E4 (refatoração DDD) em andamento
-- **Migrations:** 6 (as 3 últimas: `ActivationTokenSingleUse`, `UniqueUserEmail`, `RestrictGameDeletion`)
+- **Fase B do plano:** em andamento. E3 (modelo) e E4 (refatoração DDD) concluídas; faltam E5 (biblioteca, promoções
+  no preço, administração de usuários, BDD) e E6 (Swagger, erros, logs, métricas, R10)
+- **Migrations:** 7. A última, `DomainModel`, foi **escrita à mão**; um teste compara o esquema com o do modelo
+- **Camadas:** API -> Infrastructure -> Application -> Domain (testado em `TheThroneOfGames.Architecture.Tests`)
 
 ---
 
@@ -32,14 +34,14 @@ Logs:     Serilog (JSON) + correlation id | Métricas: prometheus-net | Tracing:
   e **não existem aqui**.
 - Nesta branch o namespace `TheThroneOfGames.*` é o código em uso (ADR-005 e ADR-006).
 
-## Agregados (alvo da Fase B)
+## Agregados
 
-| Agregado | Estado atual no código | Observação |
+| Agregado | Pasta no Domain | Observação |
 |---|---|---|
-| `Usuario` | `Usuario` | Já existe, com algum comportamento |
-| `Jogo` | `GameEntity` | Anêmico; será renomeado e enriquecido |
-| `Promocao` | `PromotionEntity` | Anêmico; ainda não altera preço |
-| `Biblioteca` | `PurchaseEntity` + `GameService` | Ainda não exposta na API |
+| `Usuario` | `Identidade/` | VOs `Email` e `Senha` |
+| `Jogo` | `Catalogo/` | VO `Preco` |
+| `Promocao` | `Catalogo/` | VOs `Desconto`, `PeriodoDeVigencia`, `AlvoDaPromocao`; serviço `PoliticaDePreco` |
+| `Biblioteca` | `Bibliotecas/` | Sem endpoint até a E5 |
 
 ---
 

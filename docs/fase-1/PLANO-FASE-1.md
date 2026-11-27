@@ -1,6 +1,6 @@
 # Plano: Tech Challenge FIAP Cloud Games, Fase 1
 
-**Status:** aprovado em 27/11/2026, com uma alteração: **manter .NET 10** (D1). **Fase A concluída e aprovada** (resultado no fim do documento). Em execução: Fase B, etapa E4 (modelo aprovado).
+**Status:** aprovado em 27/11/2026, com uma alteração: **manter .NET 10** (D1). **Fase A concluída e aprovada** (resultado no fim do documento). Fase B em andamento: E3 e E4 concluídas; faltam E5 e E6.
 **Data:** 27/11/2026
 **Base de código:** `release/fase-2-monolito` (commit `70d22b1`). Branch de trabalho: `release/fase-1-monolito`.
 
@@ -324,6 +324,24 @@ As seções 1, 3 e 4 e o anexo abaixo registram o **diagnóstico inicial**, ante
 |---|---|---|---|
 | F11 | Alta | A API grava preço negativo (testado: -0,40) e aceita desconto de -40% e 140%. Fere R6 e R8 | `[Range(0, 1000)]` e `[Range(0, 1)]` em campo `decimal` arredondam o valor para inteiro antes de comparar |
 | F12 | Alta | Atualizar um jogo excluído sem enviar `isAvailable` o torna disponível de novo. É uma lacuna da correção de F4 | `GameDTO.IsAvailable` tem `true` como padrão, e a atualização copia o campo |
+
+---
+
+## Resultado da E4 (refatoração DDD)
+
+| Item | Resultado |
+|---|---|
+| TDD | 4 ciclos no domínio, cada um com um commit só de testes (que não compilava) seguido do commit da implementação |
+| Camadas | API → Infrastructure → Application → Domain, cobrado por testes de arquitetura; Domain e Application sem pacotes |
+| Migration `DomainModel` | Escrita à mão, porque o EF propunha apagar as tabelas. Testada com dados no esquema anterior; o esquema final é igual ao gerado pelo modelo |
+| F11, F12 | Corrigidas, com testes que falhavam na API anterior |
+| F13 (nova) | O token de ativação aparecia no log (mensagens internas do ASP.NET com a URL completa). Corrigida e conferida na API em execução |
+| Testes | 190 passam: 90 de domínio, 33 de aplicação, 12 de infraestrutura, 32 E2E, 14 de integração em SQL Server Express e 9 de arquitetura |
+| API real | 18 verificações em `127.0.0.1`: todas corretas |
+
+**Mudanças no contrato da API:** o jogo tem `supplier` e não aceita `isAvailable` no cadastro ou na atualização; `POST /api/admin/game/{id}/enable` o reativa. A promoção usa `title`, `discountPercent` (inteiro), `startsAt`, `endsAt`, `categories`, `suppliers` e `gameIds`; `DELETE` a encerra. Erros de regra respondem `problem+json` com `code` e `correlationId`.
+
+**Ainda sem endpoint:** aquisição e biblioteca (E5). O domínio já as implementa.
 
 ---
 

@@ -1,6 +1,7 @@
 # Modelo de domínio: FIAP Cloud Games, Fase 1
 
-> **Situação: modelo aprovado em 27/11/2026 (etapa E3).** Refatoração do código (E4) em andamento.
+> **Situação: modelo aprovado em 27/11/2026 (E3) e implementado no código (E4).** Os endpoints da
+> biblioteca e a execução dos cenários BDD são da etapa E5.
 
 ## Decisões do Domain Expert (27/11/2026)
 
@@ -79,8 +80,8 @@ hotspot. Laranja tracejado indica uma recusa.
 | Erros | `Result<T>` com `DomainError`, no lugar de exceções para fluxo de negócio |
 | Eventos | Contrato completo (`EventId`, `EventType`, `EventVersion`, `AggregateId`, `AggregateName`, `OccurredAt`, `CorrelationId`, `Payload`) |
 | Camadas | Domain sem nenhum pacote; Application depende só do Domain; Infrastructure implementa as portas; testes de arquitetura com ArchUnitNET |
-| Persistência | EF Core com migrations novas. Os itens da biblioteca usam a tabela de compras, com índice único por usuário e jogo; as colunas de pedido e pagamento, sem uso, saem |
-| Senha | O hash vai para a porta `ISenhaHasher`. A comparação passa a ser em tempo constante: hoje o código usa `SequenceEqual`, apesar de o comentário dizer o contrário |
+| Persistência | EF Core. A migration `DomainModel` renomeia as tabelas sem apagar dados; a antiga tabela de compras guarda os itens da biblioteca, com índice único por usuário e jogo |
+| Senha | Hash na porta `ISenhaHasher`, comparado em tempo constante. O formato não mudou, então as senhas já gravadas continuam valendo |
 | TDD | Value Objects e `PoliticaDePreco` |
 | BDD | Módulo Biblioteca, com os [cenários aprovados](bdd/biblioteca.feature) |
 

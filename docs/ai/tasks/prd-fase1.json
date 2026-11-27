@@ -138,14 +138,16 @@
       "planPhase": "B",
       "phase": "1-domain",
       "description": "Refatoração DDD: Value Objects, agregados Usuario, Jogo, Promocao e Biblioteca, Result<T>, eventos de domínio, Domain sem NuGet e testes de arquitetura. Corrige também F11 (preço e desconto fora da faixa) e F12 (atualização reativa jogo excluído).",
-      "status": "in-progress",
-      "passes": false,
+      "status": "done",
+      "passes": true,
       "testCommand": "dotnet test TheThroneOfGames.sln",
       "artifacts": [
         "TheThroneOfGames.Domain",
-        "TheThroneOfGames.Domain.Tests"
-      ],
-      "blockReason": ""
+        "TheThroneOfGames.Application",
+        "TheThroneOfGames.Infrastructure",
+        "TheThroneOfGames.API",
+        "TheThroneOfGames.Architecture.Tests"
+      ]
     },
     {
       "id": "E5",
@@ -164,7 +166,7 @@
       "id": "E6",
       "planPhase": "B",
       "phase": "2-application",
-      "description": "ProblemDetails, logs estruturados, Swagger documentado, métricas de negócio e token de ativação na resposta só por configuração (R10).",
+      "description": "ProblemDetails, logs estruturados, Swagger documentado, métricas de negócio e token de ativação na resposta só por configuração (R10). A supressão do token de ativação no log já foi feita na E4 (F13).",
       "status": "not-started",
       "passes": false,
       "testCommand": "dotnet test TheThroneOfGames.sln",
