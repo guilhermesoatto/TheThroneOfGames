@@ -314,7 +314,14 @@ As seções 1, 3 e 4 e o anexo abaixo registram o **diagnóstico inicial**, ante
 **Limitações conhecidas, a tratar na Fase B:**
 
 - O token de ativação ainda volta na resposta em qualquer ambiente (R10, previsto na E6).
-- Um JWT já emitido continua válido até expirar (2 h), mesmo que a conta seja desativada.
+- Um JWT já emitido continua válido até expirar (2 h), mesmo que a conta seja desativada **ou o perfil de administrador seja retirado** (os dois casos reproduzidos em teste).
+
+**Falhas encontradas depois da aprovação da Fase A**, ao revisar o modelo. Serão corrigidas na E4, com teste antes:
+
+| # | Gravidade | Falha | Causa |
+|---|---|---|---|
+| F11 | Alta | A API grava preço negativo (testado: -0,40) e aceita desconto de -40% e 140%. Fere R6 e R8 | `[Range(0, 1000)]` e `[Range(0, 1)]` em campo `decimal` arredondam o valor para inteiro antes de comparar |
+| F12 | Alta | Atualizar um jogo excluído sem enviar `isAvailable` o torna disponível de novo. É uma lacuna da correção de F4 | `GameDTO.IsAvailable` tem `true` como padrão, e a atualização copia o campo |
 
 ---
 

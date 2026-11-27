@@ -5,29 +5,58 @@
 
 ## Como revisar
 
-1. Veja os dois fluxos obrigatórios: [criação de usuários](#2-criação-de-usuários-obrigatório) e
+1. Responda as [duas decisões](#duas-decisões-que-são-suas).
+2. Passe os olhos nos [outros oito itens](#oito-itens-que-vou-adotar-salvo-objeção). Só precisa
+   responder se discordar de algum.
+3. Veja os dois fluxos obrigatórios: [criação de usuários](#2-criação-de-usuários-obrigatório) e
    [criação de jogos](#3-criação-de-jogos-obrigatório).
-2. Responda os [10 pontos em aberto](#pontos-em-aberto). Os quadros já desenham a resposta
-   recomendada. **"Aprovado" aceita todas as recomendações**, o glossário, os agregados e os
-   cenários BDD.
-3. Confira os [cenários da biblioteca](bdd/biblioteca.feature), que serão os critérios de aceite.
+4. Confira os [cenários da biblioteca](bdd/biblioteca.feature), que serão os critérios de aceite.
 
-## Pontos em aberto
+"Hoje" descreve o que o sistema fez em testes de 27/11/2026. Os quadros ainda mostram em vermelho
+os dez pontos (H1 a H10); depois da sua resposta eles viram regras e saem dos quadros.
 
-Nenhuma das regras R1 a R10 responde estas perguntas.
+## Duas decisões que são suas
 
-| # | Pergunta | Recomendação | Consequência ou alternativa |
+### Decisão 1: o que significa excluir um usuário (H1)
+
+**Exemplo:** Maria tem três jogos, e o administrador manda excluir a conta dela.
+
+**Hoje:** não existe a opção de excluir usuário. Se a conta for apagada no banco, os registros dos
+jogos adquiridos são apagados junto.
+
+| Opção | O que acontece | Efeito |
+|---|---|---|
+| **A (recomendada)** | A conta é apenas bloqueada | Maria não entra mais; o histórico fica e a conta pode ser reativada |
+| B | A conta e os jogos adquiridos são apagados | Não há como desfazer. Faz sentido se houver obrigação de apagar os dados, como um pedido com base na LGPD |
+
+### Decisão 2: bloquear na hora quem já está logado (H10)
+
+**Exemplo:** João está usando o sistema, e o administrador bloqueia a conta dele ou retira o perfil
+de administrador.
+
+**Hoje:** a conta bloqueada continua acessando, e o administrador rebaixado continua abrindo a área
+de administração. O acesso só termina quando o login expira, em até duas horas.
+
+| Opção | O que acontece | Efeito |
+|---|---|---|
+| **A (recomendada)** | O acesso é cortado no próximo clique | O sistema consulta o banco a cada requisição de quem está logado; o teste de carga vai medir o custo |
+| B | Continua como hoje | Sem consulta extra; o acesso indevido pode durar até duas horas |
+
+## Oito itens que vou adotar, salvo objeção
+
+| Assunto | Hoje | Como vai ficar | Quadro |
 |---|---|---|---|
-| H1 | Excluir um usuário é desativá-lo? | **Sim.** Sem exclusão física no MVP | Apagar o registro hoje apagaria em cascata a biblioteca dele. Excluir de verdade exige regra de retenção ou anonimização |
-| H2 | Como nasce a conta criada pelo Admin? | **Ativa**, com o perfil escolhido e senha inicial definida pelo Admin, na mesma política de senha | Alternativa: nascer pendente, com token |
-| H3 | O Admin pode rebaixar ou desativar a si mesmo? | **Não.** Quem executa a ação continua administrador | Permitir abre o risco de ficar sem nenhum administrador |
-| H4 | O preço continua limitado a 1000? | **Manter.** O limite já existe na validação da API, mas não está nas regras aprovadas | Remover o teto deixa só "preço não negativo" |
-| H5 | Como tratar os limites da vigência e o arredondamento? | O **início está incluído e o fim não**, em UTC. Desconto em percentual inteiro. Preço arredondado ao centavo, **meio para cima** (10,50 com 15% = 8,93) | Os descontos gravados hoje como fração serão convertidos para percentual |
-| H6 | A promoção pode ser alterada e encerrada? | **Sim.** Preços já pagos não mudam, e "excluir" passa a encerrar | Hoje o `DELETE` apaga o registro |
-| H7 | Quais jogos entram em uma promoção? | **Todos precisam existir.** Um indisponível pode entrar, sem efeito enquanto estiver assim | Alternativa: recusar jogos indisponíveis |
-| H8 | Um jogo "excluído" pode voltar? | **Sim**, o Admin o disponibiliza de novo | Sem isso, a exclusão vira definitiva |
-| H9 | O Admin também adquire jogos? | **Sim.** Ele também é usuário da plataforma | Alternativa: biblioteca só para o perfil Usuário |
-| H10 | Desativar a conta derruba um JWT já emitido? | **Sim:** conferir a cada requisição se a conta segue ativa e com o mesmo perfil | Custa uma consulta por requisição autenticada, que o teste de carga vai medir. Sem isso, o acesso dura até 2 h |
+| Admin cadastra uma pessoa | Não existe | A conta nasce ativa, com o perfil e a senha que o admin definir, na mesma regra de senha | H2 |
+| Admin age sobre a própria conta | Consegue se bloquear e se rebaixar | Não consegue, para não se trancar para fora | H3 |
+| Preço do jogo | Grava preço negativo (-R$ 0,40) e aceita até R$ 1.000,50 (falha) | De R$ 0,00 a R$ 1.000,00 | H4 |
+| Período e centavos da promoção | Não há data de início, e o desconto aceita -40% e 140% (falha) | Vale a partir do início e deixa de valer no instante do fim. Desconto inteiro de 1% a 90%. Meio centavo sobe: R$ 10,50 com 15% = R$ 8,93 | H5 |
+| Alterar ou excluir promoção | Altera; excluir apaga o registro | Altera; "excluir" passa a encerrar, sem apagar. Quem já adquiriu mantém o preço pago | H6 |
+| Jogos de uma promoção | A lista de jogos é ignorada | Só jogos que existem. Um indisponível pode entrar, e o desconto só aparece se ele voltar | H7 |
+| Jogo excluído pode voltar | Volta, inclusive sem querer (falha) | Volta somente por uma ação explícita do admin | H8 |
+| Admin adquire jogos | Ninguém consegue adquirir ainda | O admin também pode | H9 |
+
+As três linhas marcadas como **falha** entram na etapa E4, cada uma com um teste antes da correção
+(F11 e F12 no [plano](../PLANO-FASE-1.md)).
 
 ## Quadros
 
