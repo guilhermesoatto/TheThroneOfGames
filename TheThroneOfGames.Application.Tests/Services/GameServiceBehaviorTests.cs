@@ -25,15 +25,52 @@ public class GameServiceBehaviorTests
 
         await sut.AddAsync(game);
         await sut.UpdateAsync(game);
-        await sut.DeleteAsync(game.Id);
         await sut.GetByIdAsync(game.Id);
         await sut.GetAllAsync();
 
         _games.Verify(r => r.AddAsync(game), Times.Once);
         _games.Verify(r => r.UpdateAsync(game), Times.Once);
-        _games.Verify(r => r.DeleteAsync(game.Id), Times.Once);
         _games.Verify(r => r.GetByIdAsync(game.Id), Times.Once);
         _games.Verify(r => r.GetAllAsync(), Times.Once);
+    }
+
+    [TestMethod]
+    public async Task DeleteAsync_ShouldMarkGameUnavailable_InsteadOfRemovingIt()
+    {
+        var game = Game();
+        _games.Setup(r => r.GetByIdAsync(game.Id)).ReturnsAsync(game);
+
+        await CreateSut().DeleteAsync(game.Id);
+
+        Assert.IsFalse(game.IsAvailable);
+        Assert.IsNotNull(game.UpdatedAt);
+        _games.Verify(r => r.UpdateAsync(game), Times.Once);
+        _games.Verify(r => r.DeleteAsync(It.IsAny<Guid>()), Times.Never);
+    }
+
+    [TestMethod]
+    public async Task DeleteAsync_WhenGameDoesNotExist_ShouldDoNothing()
+    {
+        await CreateSut().DeleteAsync(Guid.NewGuid());
+
+        _games.Verify(r => r.UpdateAsync(It.IsAny<GameEntity>()), Times.Never);
+    }
+
+    [TestMethod]
+    public async Task Catalog_ShouldHideUnavailableGames()
+    {
+        var visible = Game("Visible");
+        var removed = Game("Removed");
+        removed.IsAvailable = false;
+        _games.Setup(r => r.GetAllAsync()).ReturnsAsync(new[] { visible, removed });
+        _purchases.Setup(r => r.GetAllAsync()).ReturnsAsync(Array.Empty<PurchaseEntity>());
+        var sut = CreateSut();
+
+        var catalog = await sut.GetAllGames();
+        var available = await sut.GetAvailableGames(Guid.NewGuid());
+
+        CollectionAssert.AreEqual(new[] { visible }, catalog);
+        CollectionAssert.AreEqual(new[] { visible }, available);
     }
 
     [TestMethod]

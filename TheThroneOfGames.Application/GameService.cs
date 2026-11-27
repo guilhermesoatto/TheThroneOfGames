@@ -23,9 +23,17 @@ namespace TheThroneOfGames.Application
             await _gameRepository.AddAsync(entity);
         }
 
+        /// <summary>
+        /// "Excluir" torna o jogo indisponível (regra R5): quem já o adquiriu continua com ele.
+        /// </summary>
         public async Task DeleteAsync(Guid id)
         {
-            await _gameRepository.DeleteAsync(id);
+            var game = await _gameRepository.GetByIdAsync(id);
+            if (game == null) return;
+
+            game.IsAvailable = false;
+            game.UpdatedAt = DateTime.UtcNow;
+            await _gameRepository.UpdateAsync(game);
         }
 
         public async Task<IEnumerable<GameEntity>> GetAllAsync()
@@ -69,10 +77,11 @@ namespace TheThroneOfGames.Application
             await _eventBus.PublishAsync(gameCompradoEvent);
         }
 
+        /// <summary>Catálogo visto pelo usuário: somente jogos disponíveis.</summary>
         public async Task<List<GameEntity>> GetAllGames()
         {
             var games = await _gameRepository.GetAllAsync();
-            return games.ToList();
+            return games.Where(g => g.IsAvailable).ToList();
         }
 
         public async Task<List<GameEntity>> GetAvailableGames(Guid userId)
@@ -80,7 +89,7 @@ namespace TheThroneOfGames.Application
             var allGames = await _gameRepository.GetAllAsync();
             var ownedGameIds = (await GetOwnedGames(userId)).Select(g => g.Id);
 
-            return allGames.Where(g => !ownedGameIds.Contains(g.Id)).ToList();
+            return allGames.Where(g => g.IsAvailable && !ownedGameIds.Contains(g.Id)).ToList();
         }
 
         public async Task<List<GameEntity>> GetOwnedGames(Guid userId)

@@ -175,7 +175,7 @@ namespace TheThroneOfGames.Infrastructure.Migrations
                     b.HasOne("TheThroneOfGames.Domain.Entities.GameEntity", null)
                         .WithMany()
                         .HasForeignKey("GameId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("TheThroneOfGames.Domain.Entities.Usuario", null)

@@ -61,7 +61,8 @@ public class MainDbContext : DbContext
             entity.Property(p => p.PurchaseDate).IsRequired();
 
             entity.HasOne<Usuario>().WithMany().HasForeignKey(p => p.UserId);
-            entity.HasOne<GameEntity>().WithMany().HasForeignKey(p => p.GameId);
+            // O banco recusa apagar um jogo que está em alguma biblioteca.
+            entity.HasOne<GameEntity>().WithMany().HasForeignKey(p => p.GameId).OnDelete(DeleteBehavior.Restrict);
         });
     }
 }
