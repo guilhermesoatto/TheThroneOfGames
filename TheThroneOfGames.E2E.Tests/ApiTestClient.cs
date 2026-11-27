@@ -45,6 +45,15 @@ internal static class ApiTestClient
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", jwt);
     }
 
+    /// <summary>Requer um cliente autenticado como Admin.</summary>
+    public static async Task<Guid> FindUserIdAsync(this HttpClient adminClient, string email)
+    {
+        var users = await adminClient.GetFromJsonAsync<JsonElement>("/api/admin/user-management");
+        return users.EnumerateArray()
+            .Single(u => string.Equals(u.GetProperty("email").GetString(), email, StringComparison.OrdinalIgnoreCase))
+            .GetProperty("id").GetGuid();
+    }
+
     /// <summary>Cadastra e ativa um usuário comum; devolve o token de ativação já consumido.</summary>
     public static async Task<string> CreateActiveUserAsync(this HttpClient client, string email)
     {
