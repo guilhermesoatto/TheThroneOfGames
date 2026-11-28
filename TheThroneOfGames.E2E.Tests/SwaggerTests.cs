@@ -71,6 +71,21 @@ public sealed class SwaggerTests(CustomWebApplicationFactory factory) : IClassFi
         Assert.True(wrong.Count == 0, "Segurança incorreta: " + string.Join(", ", wrong));
     }
 
+    [Fact]
+    public async Task Secoes_seguem_a_ordem_da_jornada_e_separam_o_catalogo_da_administracao()
+    {
+        var document = await DocumentAsync();
+
+        var sections = document.GetProperty("tags").EnumerateArray()
+            .Select(tag => tag.GetProperty("name").GetString()).ToList();
+        Assert.Equal(
+            ["Conta", "Catálogo", "Biblioteca", "Admin: jogos", "Admin: promoções", "Admin: usuários"],
+            sections);
+        var used = Operations(document)
+            .Select(o => o.Operation.GetProperty("tags")[0].GetString()).Distinct().Order().ToList();
+        Assert.Equal(sections.Order().ToList(), used);
+    }
+
     [Theory]
     [InlineData("PreRegisterRequest", "password")]
     [InlineData("LoginRequest", "email")]
