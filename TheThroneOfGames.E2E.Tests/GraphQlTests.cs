@@ -1,0 +1,133 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using Xunit;
+
+namespace TheThroneOfGames.E2E.Tests;
+
+/// <summary>
+/// GraphQL somente de leitura sobre o catálogo: quem consulta escolhe os campos e combina os
+/// filtros. As regras são as mesmas da rota REST.
+/// </summary>
+public sealed class GraphQlTests(CustomWebApplicationFactory factory) : IClassFixture<CustomWebApplicationFactory>
+{
+    private async Task<(HttpClient Admin, HttpClient User)> ClientsAsync()
+    {
+        var admin = factory.CreateClient();
+        await admin.AuthenticateAsync(TestAccounts.AdminEmail, TestAccounts.AdminPassword);
+        var user = factory.CreateClient();
+        var email = TestAccounts.NewEmail("graphql");
+        await user.CreateActiveUserAsync(email);
+        await user.AuthenticateAsync(email, TestAccounts.UserPassword);
+        return (admin, user);
+    }
+
+    private static async Task<Guid> CreateAsync(HttpClient admin, string name, string genre, string? supplier,
+        decimal price)
+    {
+        var response = await admin.PostAsJsonAsync("/api/admin/game", new { name, genre, supplier, price });
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        return (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetGuid();
+    }
+
+    private static async Task<JsonElement> QueryAsync(HttpClient client, string query, object? variables = null)
+    {
+        var response = await client.PostAsJsonAsync("/graphql", new { query, variables });
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        return await response.Content.ReadFromJsonAsync<JsonElement>();
+    }
+
+    private static JsonElement Games(JsonElement result)
+    {
+        Assert.False(result.TryGetProperty("errors", out var errors), errors.ToString());
+        return result.GetProperty("data").GetProperty("games");
+    }
+
+    [Fact]
+    public async Task Sem_token_a_consulta_e_recusada()
+    {
+        var response = await factory.CreateClient()
+            .PostAsJsonAsync("/graphql", new { query = "{ games { totalItems } }" });
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Devolve_so_os_campos_pedidos_com_o_preco_vigente()
+    {
+        var (admin, user) = await ClientsAsync();
+        var tag = Guid.NewGuid().ToString("N")[..12];
+        var gameId = await CreateAsync(admin, $"Reinos {tag}", "RPG", "Norte", 200m);
+        var now = DateTimeOffset.UtcNow;
+        var promotion = await admin.PostAsJsonAsync("/api/admin/promotion", new
+        {
+            title = $"GraphQL {tag}", discountPercent = 25, startsAt = now.AddDays(-1), endsAt = now.AddDays(1),
+            gameIds = new[] { gameId }
+        });
+        Assert.Equal(HttpStatusCode.Created, promotion.StatusCode);
+
+        var games = Games(await QueryAsync(user,
+            "query($search: String) { games(search: $search) { totalItems items { name currentPrice } } }",
+            new { search = tag }));
+
+        Assert.Equal(1, games.GetProperty("totalItems").GetInt32());
+        var item = Assert.Single(games.GetProperty("items").EnumerateArray());
+        Assert.Equal(["currentPrice", "name"], item.EnumerateObject().Select(p => p.Name).Order());
+        Assert.Equal(150m, item.GetProperty("currentPrice").GetDecimal());
+    }
+
+    [Fact]
+    public async Task Combina_filtros_e_paginacao_e_ignora_jogos_fora_do_catalogo()
+    {
+        var (admin, user) = await ClientsAsync();
+        var tag = Guid.NewGuid().ToString("N")[..12];
+        await CreateAsync(admin, $"A {tag}", "RPG", $"Forja {tag}", 10m);
+        await CreateAsync(admin, $"B {tag}", "RPG", $"Forja {tag}", 20m);
+        await CreateAsync(admin, $"C {tag}", "Corrida", $"Forja {tag}", 30m);
+        await CreateAsync(admin, $"D {tag}", "RPG", "Outro", 40m);
+        var removed = await CreateAsync(admin, $"E {tag}", "RPG", $"Forja {tag}", 50m);
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync($"/api/admin/game/{removed}")).StatusCode);
+
+        var games = Games(await QueryAsync(user, """
+            query($supplier: String) {
+              games(genre: "rpg", supplier: $supplier, page: 2, pageSize: 1) {
+                page pageSize totalItems totalPages
+                items { id name genre supplier description price currentPrice discountPercent promotionId }
+              }
+            }
+            """, new { supplier = $"Forja {tag}" }));
+
+        Assert.Equal(2, games.GetProperty("totalItems").GetInt32());
+        Assert.Equal(2, games.GetProperty("totalPages").GetInt32());
+        Assert.Equal(2, games.GetProperty("page").GetInt32());
+        var item = Assert.Single(games.GetProperty("items").EnumerateArray());
+        Assert.Equal($"B {tag}", item.GetProperty("name").GetString());
+        Assert.Equal(20m, item.GetProperty("price").GetDecimal());
+        Assert.Equal(JsonValueKind.Null, item.GetProperty("discountPercent").ValueKind);
+    }
+
+    [Fact]
+    public async Task Pagina_grande_demais_volta_como_erro_com_o_codigo_do_dominio()
+    {
+        var (_, user) = await ClientsAsync();
+
+        var result = await QueryAsync(user, "{ games(pageSize: 101) { totalItems } }");
+
+        var error = Assert.Single(result.GetProperty("errors").EnumerateArray());
+        Assert.Equal("paginacao.tamanho_invalido", error.GetProperty("extensions").GetProperty("code").GetString());
+        Assert.Contains("100", error.GetProperty("message").GetString());
+    }
+
+    [Fact]
+    public async Task Nao_ha_mutacoes()
+    {
+        var (admin, _) = await ClientsAsync();
+
+        var response = await admin.PostAsJsonAsync("/graphql", new { query = "mutation { __typename }" });
+        var result = await response.Content.ReadFromJsonAsync<JsonElement>();
+
+        Assert.True(result.TryGetProperty("errors", out _), result.ToString());
+        Assert.False(result.TryGetProperty("data", out var data) && data.ValueKind == JsonValueKind.Object,
+            result.ToString());
+    }
+}
