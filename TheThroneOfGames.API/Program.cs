@@ -110,10 +110,10 @@ app.UseHttpsRedirection();
 // Correlation ID por request — propagado nos logs estruturados e no header de resposta.
 app.UseMiddleware<CorrelationIdMiddleware>();
 
-// Global exception handling middleware
-app.UseMiddleware<ExceptionMiddleware>();
-
 app.UseSerilogRequestLogging(options => options.EnrichDiagnosticContext = UsuarioNoLogMiddleware.EnriquecerResumo);
+
+// Fica depois do resumo da requisição, para o log mostrar o status que o cliente recebeu.
+app.UseMiddleware<ExceptionMiddleware>();
 
 // Preenche o corpo das respostas de erro que sairiam vazias (autenticação e rotas inexistentes).
 app.UseStatusCodePages();

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using TheThroneOfGames.API.Services;
 using TheThroneOfGames.API.Telemetry;
 using TheThroneOfGames.Application.Abstractions;
@@ -20,7 +21,11 @@ public static class ServiceRegistration
     public static IServiceCollection AddFcgServices(this IServiceCollection services, string connectionString)
     {
         // Infraestrutura
-        services.AddDbContext<MainDbContext>(options => options.UseSqlServer(connectionString));
+        // O EF registraria a exceção de toda gravação recusada, e a mensagem do SQL Server repete o valor
+        // duplicado, como um e-mail. A exceção continua subindo: o ExceptionMiddleware decide o que vai ao log.
+        services.AddDbContext<MainDbContext>(options => options
+            .UseSqlServer(connectionString)
+            .ConfigureWarnings(warnings => warnings.Ignore(CoreEventId.SaveChangesFailed, RelationalEventId.CommandError)));
         services.AddScoped<IUsuarioRepository, UsuarioRepository>();
         services.AddScoped<IJogoRepository, JogoRepository>();
         services.AddScoped<IPromocaoRepository, PromocaoRepository>();
