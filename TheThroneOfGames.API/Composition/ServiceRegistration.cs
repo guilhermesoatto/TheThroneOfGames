@@ -18,7 +18,8 @@ namespace TheThroneOfGames.API.Composition;
 /// <summary>Raiz de composição: o único lugar que liga portas a implementações.</summary>
 public static class ServiceRegistration
 {
-    public static IServiceCollection AddFcgServices(this IServiceCollection services, string connectionString)
+    public static IServiceCollection AddFcgServices(this IServiceCollection services, string connectionString,
+        string? consultaDaBiblioteca = null)
     {
         // Infraestrutura
         // O EF registraria a exceção de toda gravação recusada, e a mensagem do SQL Server repete o valor
@@ -30,6 +31,7 @@ public static class ServiceRegistration
         services.AddScoped<IJogoRepository, JogoRepository>();
         services.AddScoped<IPromocaoRepository, PromocaoRepository>();
         services.AddScoped<IBibliotecaRepository, BibliotecaRepository>();
+        services.AddScoped(typeof(IConsultaDaBiblioteca), VersaoDaConsulta(consultaDaBiblioteca));
         services.AddSingleton<ISenhaHasher, SenhaHasherPbkdf2>();
         services.AddScoped<PublicadorDeEventosEmLog>();
         services.AddScoped<IPublicadorDeEventos>(provider =>
@@ -51,4 +53,12 @@ public static class ServiceRegistration
 
         return services;
     }
+
+    // A chave Biblioteca:Consulta escolhe entre as duas versões, para comparar o desempenho.
+    private static Type VersaoDaConsulta(string? valor) => valor?.ToUpperInvariant() switch
+    {
+        null or "" or "EF" => typeof(ConsultaDaBibliotecaEf),
+        "DAPPER" => typeof(ConsultaDaBibliotecaDapper),
+        _ => throw new InvalidOperationException($"Biblioteca:Consulta aceita EF ou Dapper, e veio '{valor}'.")
+    };
 }

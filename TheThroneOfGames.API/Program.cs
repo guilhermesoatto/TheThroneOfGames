@@ -38,7 +38,7 @@ builder.Host.UseSerilog((context, services, configuration) =>
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("DefaultConnection is not configured.");
 
 // Banco, repositórios, casos de uso e adaptadores (raiz de composição)
-builder.Services.AddFcgServices(connectionString);
+builder.Services.AddFcgServices(connectionString, builder.Configuration["Biblioteca:Consulta"]);
 
 // APM leve: tracing distribuído via OpenTelemetry (exportado para o console/stdout).
 // Métricas seguem via prometheus-net (UseHttpMetrics/MapMetrics abaixo).

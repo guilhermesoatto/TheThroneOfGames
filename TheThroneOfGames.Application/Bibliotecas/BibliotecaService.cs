@@ -15,6 +15,7 @@ public class BibliotecaService(
     IJogoRepository jogos,
     IPromocaoRepository promocoes,
     IUsuarioRepository usuarios,
+    IConsultaDaBiblioteca consulta,
     CatalogoService catalogo,
     IPublicadorDeEventos eventos,
     TimeProvider relogio)
@@ -42,17 +43,8 @@ public class BibliotecaService(
     }
 
     /// <summary>Os jogos do usuário, inclusive os que saíram do catálogo (R5).</summary>
-    public async Task<IReadOnlyList<ItemComJogo>> ListarAsync(Guid usuarioId, CancellationToken ct = default)
-    {
-        var biblioteca = await bibliotecas.ObterAsync(usuarioId, ct);
-        if (biblioteca.Itens.Count == 0) return [];
-
-        // Busca só os jogos da biblioteca (corrige F8: antes se carregavam as tabelas inteiras).
-        var porId = (await jogos.ObterPorIdsAsync(biblioteca.Itens.Select(i => i.JogoId).ToList(), ct))
-            .ToDictionary(j => j.Id);
-
-        return biblioteca.Itens.Select(item => new ItemComJogo(item, porId[item.JogoId])).ToList();
-    }
+    public Task<IReadOnlyList<ItemDaBibliotecaLido>> ListarAsync(Guid usuarioId, CancellationToken ct = default) =>
+        consulta.ListarAsync(usuarioId, ct);
 
     /// <summary>Catálogo sem os jogos que o usuário já tem.</summary>
     public async Task<Result<Pagina<JogoComPreco>>> ListarDisponiveisAsync(Guid usuarioId, FiltroDoCatalogo filtro,
