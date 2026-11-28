@@ -2,23 +2,29 @@ using Microsoft.AspNetCore.Mvc;
 using TheThroneOfGames.API.Controllers.Base;
 using TheThroneOfGames.API.Http;
 using TheThroneOfGames.API.Models.DTO;
+using TheThroneOfGames.API.Swagger;
 using TheThroneOfGames.Application.Catalogo;
 
 namespace TheThroneOfGames.API.Controllers.Admin;
 
+[Route("api/admin/game")]
+[Tags(Secoes.AdminJogos)]
 public class GameController(JogoService jogos) : AdminControllerBase
 {
+    /// <summary>Lista todos os jogos, inclusive os que saíram do catálogo.</summary>
     [HttpGet]
     [ProducesResponseType(typeof(List<GameResponse>), 200)]
     public async Task<IActionResult> GetAll(CancellationToken ct) =>
         Ok((await jogos.ListarAsync(ct)).Select(GameResponse.De));
 
+    /// <summary>Consulta um jogo.</summary>
     [HttpGet("{id:guid}")]
     [ProducesResponseType(typeof(GameResponse), 200)]
     [ProducesResponseType(404)]
     public async Task<IActionResult> GetById(Guid id, CancellationToken ct) =>
         (await jogos.ObterAsync(id, ct)).Match<IActionResult>(jogo => Ok(GameResponse.De(jogo)), this.Erro);
 
+    /// <summary>Cadastra um jogo. O nome é único.</summary>
     [HttpPost]
     [ProducesResponseType(typeof(GameResponse), 201)]
     [ProducesResponseType(400)]
@@ -28,6 +34,7 @@ public class GameController(JogoService jogos) : AdminControllerBase
             jogo => CreatedAtAction(nameof(GetById), new { id = jogo.Id }, GameResponse.De(jogo)),
             this.Erro);
 
+    /// <summary>Altera os dados de um jogo, sem mudar a disponibilidade.</summary>
     [HttpPut("{id:guid}")]
     [ProducesResponseType(typeof(GameResponse), 200)]
     [ProducesResponseType(400)]

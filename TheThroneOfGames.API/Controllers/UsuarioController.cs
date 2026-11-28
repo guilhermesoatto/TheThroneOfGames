@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using TheThroneOfGames.API.Http;
 using TheThroneOfGames.API.Models.DTO;
 using TheThroneOfGames.API.Services;
+using TheThroneOfGames.API.Swagger;
 using TheThroneOfGames.API.Telemetry;
 using TheThroneOfGames.Application.Identidade;
 using TheThroneOfGames.Domain.Identidade;
@@ -10,14 +11,16 @@ using TheThroneOfGames.Domain.Shared;
 
 namespace TheThroneOfGames.API.Controllers;
 
-[Route("api/[controller]")]
+[Route("api/usuario")]
 [ApiController]
+[Tags(Secoes.Conta)]
 public class UsuarioController(UsuarioService usuarios, EmissorDeToken emissor, IConfiguration configuration)
     : ControllerBase
 {
     private static readonly ValidationError CredenciaisObrigatorias =
         new("usuario.credenciais_obrigatorias", "E-mail e senha são obrigatórios.");
 
+    /// <summary>Cria a conta de um usuário comum, que fica pendente até a ativação.</summary>
     [HttpPost("pre-register")]
     [AllowAnonymous]
     [ProducesResponseType(200)]
@@ -34,6 +37,9 @@ public class UsuarioController(UsuarioService usuarios, EmissorDeToken emissor, 
             ? Ok(new { message = "Cadastro recebido. Ative a conta com o token abaixo.", activationToken })
             : Ok(new { message = "Cadastro recebido. O envio do token por e-mail não está integrado nesta fase." });
 
+    /// <summary>Ativa a conta. O token vale uma única vez.</summary>
+    /// <param name="activationToken">Token devolvido pelo cadastro.</param>
+    /// <param name="ct"></param>
     [HttpPost("activate")]
     [HttpGet("activate")]
     [AllowAnonymous]
@@ -43,6 +49,7 @@ public class UsuarioController(UsuarioService usuarios, EmissorDeToken emissor, 
         (await usuarios.AtivarAsync(activationToken, ct)).Match<IActionResult>(
             _ => Ok(new { message = "Usuário ativado com sucesso." }), this.Erro);
 
+    /// <summary>Autentica e devolve o JWT, válido por 2 horas.</summary>
     [HttpPost("login")]
     [AllowAnonymous]
     [ProducesResponseType(200)]
@@ -62,6 +69,7 @@ public class UsuarioController(UsuarioService usuarios, EmissorDeToken emissor, 
             });
     }
 
+    /// <summary>Resposta pública, usada para conferir se a API está no ar.</summary>
     [HttpGet("public-info")]
     [AllowAnonymous]
     public IActionResult PublicInfo() =>

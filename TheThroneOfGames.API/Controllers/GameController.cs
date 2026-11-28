@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TheThroneOfGames.API.Http;
 using TheThroneOfGames.API.Models.DTO;
+using TheThroneOfGames.API.Swagger;
 using TheThroneOfGames.Application.Catalogo;
 using TheThroneOfGames.Domain.Catalogo;
 using TheThroneOfGames.Domain.Shared;
@@ -10,6 +11,7 @@ namespace TheThroneOfGames.API.Controllers;
 
 [ApiController]
 [Route("api/game")]
+[Tags(Secoes.Catalogo)]
 public class GameController(CatalogoService catalogo) : ControllerBase
 {
     /// <summary>Catálogo: jogos disponíveis com o preço vigente, para qualquer usuário autenticado.</summary>

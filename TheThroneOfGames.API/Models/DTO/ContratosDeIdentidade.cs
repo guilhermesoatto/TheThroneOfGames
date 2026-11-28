@@ -21,7 +21,7 @@ public record UserRoleRequest(string? Role);
 /// <param name="Role">"Admin" ou "User".</param>
 public record AdminCreateUserRequest(string? Name, string? Email, string? Password, string? Role);
 
-/// <param name="Status">"Pending", "Active" ou "Disabled".</param>
+/// <summary>Um usuário, sem a senha. Status: "Pending", "Active" ou "Disabled".</summary>
 public record UserResponse(Guid Id, string Name, string Email, string Role, bool IsActive, string Status)
 {
     public static UserResponse De(Usuario usuario) => new(

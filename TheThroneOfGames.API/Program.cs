@@ -10,6 +10,7 @@ using Serilog.Formatting.Compact;
 using TheThroneOfGames.API.Composition;
 using TheThroneOfGames.API.Http;
 using TheThroneOfGames.API.Middleware;
+using TheThroneOfGames.API.Swagger;
 using TheThroneOfGames.API.Telemetry;
 using TheThroneOfGames.Application.Identidade;
 using TheThroneOfGames.Infrastructure.Persistence;
@@ -76,55 +77,7 @@ builder.Services.AddControllers(); // Adiciona suporte a controllers
 builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = context =>
     ProblemaPadrao.Completar(context.ProblemDetails, context.HttpContext));
 
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(options =>
-{
-    // Opcional: Personalizar a documenta��o do Swagger
-    // Voc� pode adicionar informa��es sobre sua API aqui.
-    options.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
-    {
-        Title = "Minha Super Minimal API", // T�tulo da sua API
-        Version = "v1", // Vers�o da API
-        Description = "Uma API de exemplo para gerenciar produtos e clientes.", // Descri��o
-        TermsOfService = new Uri("https://example.com/terms"), // Termos de Servi�o (opcional)
-        Contact = new Microsoft.OpenApi.Models.OpenApiContact // Contato (opcional)
-        {
-            Name = "Seu Nome",
-            Email = "seu.email@example.com"
-        },
-        License = new Microsoft.OpenApi.Models.OpenApiLicense // Licen�a (opcional)
-        {
-            Name = "Licen�a MIT",
-            Url = new Uri("https://opensource.org/licenses/MIT")
-        }
-
-    });
-    // Add JWT Bearer authentication to Swagger (Authorize button)
-    options.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
-    {
-        Description = "Insira o token JWT no campo: 'Bearer {token}'\n\nExemplo: 'Bearer eyJhbGci...'.",
-        Name = "Authorization",
-        In = Microsoft.OpenApi.Models.ParameterLocation.Header,
-        Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
-        Scheme = "bearer",
-        BearerFormat = "JWT"
-    });
-
-    options.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
-    {
-        {
-            new Microsoft.OpenApi.Models.OpenApiSecurityScheme
-            {
-                Reference = new Microsoft.OpenApi.Models.OpenApiReference
-                {
-                    Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                }
-            },
-            new string[] { }
-        }
-    });
-});
+builder.Services.AddFcgSwagger();
 
 var app = builder.Build();
 
@@ -148,12 +101,7 @@ using (var scope = app.Services.CreateScope())
     app.Logger.Log(seedLogLevel, "Seed do administrador: {SeedResult}", seedResult);
 }
 
-// Configure o pipeline HTTP para usar Swagger
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "TheThroneOfGames API v1"));
-}
+app.UseFcgSwagger();
 
 app.UseHttpsRedirection();
 

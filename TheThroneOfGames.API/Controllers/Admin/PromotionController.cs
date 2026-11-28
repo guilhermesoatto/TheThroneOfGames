@@ -2,12 +2,16 @@ using Microsoft.AspNetCore.Mvc;
 using TheThroneOfGames.API.Controllers.Base;
 using TheThroneOfGames.API.Http;
 using TheThroneOfGames.API.Models.DTO;
+using TheThroneOfGames.API.Swagger;
 using TheThroneOfGames.Application.Catalogo;
 
 namespace TheThroneOfGames.API.Controllers.Admin;
 
+[Route("api/admin/promotion")]
+[Tags(Secoes.AdminPromocoes)]
 public class PromotionController(PromocaoService promocoes, TimeProvider relogio) : AdminControllerBase
 {
+    /// <summary>Lista as promoções, vigentes ou não.</summary>
     [HttpGet]
     [ProducesResponseType(typeof(List<PromotionResponse>), 200)]
     public async Task<IActionResult> GetAll(CancellationToken ct)
@@ -16,6 +20,7 @@ public class PromotionController(PromocaoService promocoes, TimeProvider relogio
         return Ok((await promocoes.ListarAsync(ct)).Select(p => PromotionResponse.De(p, agora)));
     }
 
+    /// <summary>Consulta uma promoção.</summary>
     [HttpGet("{id:guid}")]
     [ProducesResponseType(typeof(PromotionResponse), 200)]
     [ProducesResponseType(404)]
@@ -23,6 +28,7 @@ public class PromotionController(PromocaoService promocoes, TimeProvider relogio
         (await promocoes.ObterAsync(id, ct)).Match<IActionResult>(
             promocao => Ok(PromotionResponse.De(promocao, relogio.GetUtcNow())), this.Erro);
 
+    /// <summary>Cria uma promoção para categorias, fornecedores, jogos escolhidos ou uma mistura deles.</summary>
     [HttpPost]
     [ProducesResponseType(typeof(PromotionResponse), 201)]
     [ProducesResponseType(400)]
@@ -32,6 +38,7 @@ public class PromotionController(PromocaoService promocoes, TimeProvider relogio
                 PromotionResponse.De(promocao, relogio.GetUtcNow())),
             this.Erro);
 
+    /// <summary>Altera uma promoção que ainda não foi encerrada.</summary>
     [HttpPut("{id:guid}")]
     [ProducesResponseType(typeof(PromotionResponse), 200)]
     [ProducesResponseType(400)]

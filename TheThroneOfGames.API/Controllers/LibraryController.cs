@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TheThroneOfGames.API.Http;
 using TheThroneOfGames.API.Models.DTO;
+using TheThroneOfGames.API.Swagger;
 using TheThroneOfGames.Application.Bibliotecas;
 using TheThroneOfGames.Domain.Catalogo;
 using TheThroneOfGames.Domain.Shared;
@@ -11,6 +12,7 @@ namespace TheThroneOfGames.API.Controllers;
 /// <summary>Biblioteca de jogos de quem está autenticado.</summary>
 [ApiController]
 [Route("api/library")]
+[Tags(Secoes.Biblioteca)]
 [Authorize]
 public class LibraryController(BibliotecaService biblioteca) : ControllerBase
 {
