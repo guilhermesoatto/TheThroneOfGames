@@ -35,6 +35,28 @@ public class UsuarioService(
         return token;
     }
 
+    /// <summary>Cadastro pelo painel: a conta nasce ativa, com o perfil escolhido (R13).</summary>
+    public async Task<Result<Usuario>> CadastrarPorAdminAsync(string? nome, string? email, string? senha,
+        string? papel, CancellationToken ct = default)
+    {
+        if (!PerfisDeAcesso.TentarLer(papel, out var perfil)) return PerfilInvalido;
+
+        var emailValido = Email.Criar(email);
+        if (emailValido.IsFailure) return emailValido.Error;
+
+        var senhaValida = Senha.Criar(senha);
+        if (senhaValida.IsFailure) return senhaValida.Error;
+
+        if (await usuarios.ObterPorEmailAsync(emailValido.Value, ct) is not null) return Usuario.EmailEmUso;
+
+        var criado = Usuario.CadastrarPorAdmin(nome, emailValido.Value, hasher.Gerar(senhaValida.Value), perfil, Agora);
+        if (criado.IsFailure) return criado.Error;
+
+        await usuarios.AdicionarAsync(criado.Value, ct);
+        await eventos.PublicarEventosDeAsync(criado.Value, ct);
+        return criado.Value;
+    }
+
     public async Task<Result<Unit>> AtivarAsync(string? token, CancellationToken ct = default)
     {
         // Um token vazio não pode casar com contas que já consumiram o delas.

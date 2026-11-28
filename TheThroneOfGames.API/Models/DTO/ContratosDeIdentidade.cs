@@ -14,6 +14,13 @@ public record ProfileUpdateRequest(string? Name, string? Email);
 /// <param name="Role">"Admin" ou "User".</param>
 public record UserRoleRequest(string? Role);
 
+/// <summary>Cadastro feito pelo Admin: a conta nasce ativa.</summary>
+/// <param name="Name">Nome.</param>
+/// <param name="Email">E-mail.</param>
+/// <param name="Password">Senha inicial, na mesma política do cadastro público.</param>
+/// <param name="Role">"Admin" ou "User".</param>
+public record AdminCreateUserRequest(string? Name, string? Email, string? Password, string? Role);
+
 /// <param name="Status">"Pending", "Active" ou "Disabled".</param>
 public record UserResponse(Guid Id, string Name, string Email, string Role, bool IsActive, string Status)
 {

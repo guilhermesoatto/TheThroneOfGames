@@ -21,6 +21,36 @@ public class UserManagementController(UsuarioService usuarios) : AdminController
         (await usuarios.ObterAsync(id, ct)).Match<IActionResult>(
             usuario => Ok(UserResponse.De(usuario)), this.Erro);
 
+    /// <summary>Cadastra um usuário já ativo, com o perfil escolhido.</summary>
+    [HttpPost]
+    [ProducesResponseType(typeof(UserResponse), 201)]
+    [ProducesResponseType(typeof(ProblemDetails), 400)]
+    [ProducesResponseType(typeof(ProblemDetails), 409)]
+    public async Task<IActionResult> CreateUser([FromBody] AdminCreateUserRequest request, CancellationToken ct) =>
+        (await usuarios.CadastrarPorAdminAsync(request.Name, request.Email, request.Password, request.Role, ct))
+            .Match<IActionResult>(
+                usuario => CreatedAtAction(nameof(GetUserById), new { id = usuario.Id }, UserResponse.De(usuario)),
+                this.Erro);
+
+    /// <summary>Edita nome e e-mail. O perfil muda em <c>PUT {id}/role</c>.</summary>
+    [HttpPut("{id:guid}")]
+    [ProducesResponseType(200)]
+    [ProducesResponseType(typeof(ProblemDetails), 400)]
+    [ProducesResponseType(typeof(ProblemDetails), 404)]
+    [ProducesResponseType(typeof(ProblemDetails), 409)]
+    public async Task<IActionResult> UpdateUser(Guid id, [FromBody] ProfileUpdateRequest request,
+        CancellationToken ct) =>
+        (await usuarios.AtualizarPerfilAsync(id, request.Name, request.Email, ct))
+            .Match<IActionResult>(_ => Ok(), this.Erro);
+
+    /// <summary>Exclui o usuário: a conta é desativada e nada é apagado.</summary>
+    [HttpDelete("{id:guid}")]
+    [ProducesResponseType(204)]
+    [ProducesResponseType(typeof(ProblemDetails), 403)]
+    [ProducesResponseType(typeof(ProblemDetails), 404)]
+    public async Task<IActionResult> DeleteUser(Guid id, CancellationToken ct) =>
+        (await usuarios.DesativarAsync(SolicitanteId, id, ct)).Match<IActionResult>(_ => NoContent(), this.Erro);
+
     [HttpPut("{id:guid}/role")]
     [ProducesResponseType(200)]
     [ProducesResponseType(400)]
