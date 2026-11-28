@@ -44,8 +44,11 @@ public static class ConfiguracaoDoSwagger
                 BearerFormat = "JWT"
             });
 
+            // A ordem importa: o de respostas também ajusta o 401 e o 403 que o de segurança cria.
             options.OperationFilter<FiltroDeSeguranca>();
+            options.OperationFilter<FiltroDeRespostas>();
             options.SchemaFilter<FiltroDeExemplos>();
+            options.SchemaFilter<FiltroDoProblema>();
             options.DocumentFilter<FiltroDeSecoes>();
         });
     }

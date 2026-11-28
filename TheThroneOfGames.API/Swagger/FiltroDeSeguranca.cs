@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
@@ -17,9 +16,13 @@ public sealed class FiltroDeSeguranca : IOperationFilter
         if (autorizacoes.Count == 0 || metadados.OfType<IAllowAnonymous>().Any())
             return;
 
-        Documentar(operation, context, "401", "Token ausente, inválido ou expirado.");
+        // Uma resposta já declarada na ação é mais específica e é mantida.
+        operation.Responses.TryAdd("401", new OpenApiResponse { Description = "Token ausente, inválido ou expirado." });
         if (autorizacoes.Any(a => !string.IsNullOrEmpty(a.Roles)))
-            Documentar(operation, context, "403", "O perfil de quem pede não permite esta operação.");
+        {
+            operation.Responses.TryAdd("403",
+                new OpenApiResponse { Description = "O perfil de quem pede não permite esta operação." });
+        }
 
         var referencia = new OpenApiSecurityScheme
         {
@@ -27,19 +30,4 @@ public sealed class FiltroDeSeguranca : IOperationFilter
         };
         operation.Security = [new OpenApiSecurityRequirement { [referencia] = new List<string>() }];
     }
-
-    // Uma resposta já declarada na ação é mais específica e é mantida.
-    private static void Documentar(OpenApiOperation operation, OperationFilterContext context, string status,
-        string descricao) =>
-        operation.Responses.TryAdd(status, new OpenApiResponse
-        {
-            Description = descricao,
-            Content =
-            {
-                ["application/problem+json"] = new OpenApiMediaType
-                {
-                    Schema = context.SchemaGenerator.GenerateSchema(typeof(ProblemDetails), context.SchemaRepository)
-                }
-            }
-        });
 }
