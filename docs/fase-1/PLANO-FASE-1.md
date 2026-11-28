@@ -345,6 +345,37 @@ As seções 1, 3 e 4 e o anexo abaixo registram o **diagnóstico inicial**, ante
 
 ---
 
+## Resultado da E5 e da E6 (fim da Fase B)
+
+| Item | Resultado |
+|---|---|
+| BDD | 17 cenários da biblioteca (23 casos), em português, executados pela API HTTP com Reqnroll. Ficaram em commit vermelho antes da implementação |
+| Biblioteca | Adquirir pelo preço vigente, listar os meus jogos e listar os que ainda posso adquirir |
+| Catálogo | Preço vigente, filtros por nome, gênero e fornecedor, e páginas de até 100 itens |
+| Administração de usuários | Cadastrar (a conta nasce ativa), editar, excluir (desativa), trocar o perfil, desativar e reativar |
+| F8 | Resolvida pelo desenho: a biblioteca busca só os jogos do usuário e o catálogo é paginado no banco. **A medição de antes e depois continua prevista para a E7 e a E8** |
+| Erros | Todos em `problem+json` com `correlationId` e `traceId`, inclusive 401, 403, 404 e corpo inválido |
+| Logs e métricas | O log leva o ID do usuário. `/metrics` conta eventos de domínio e logins recusados. O painel do Grafana passou a consultar o monólito |
+| R10 | O token de ativação só volta na resposta com `Activation:ExposeTokenInResponse` ligado (desenvolvimento e `docker compose`) |
+| Swagger | Nome e descrição reais, seções na ordem de uso, resumos, exemplos preenchidos, cadeado só nas rotas protegidas e tipos de resposta corretos. A instrução do **Authorize** foi corrigida: ela pedia para digitar o prefixo `Bearer`, que a tela já acrescenta |
+| Testes | 249 passam: 90 de domínio, 38 de aplicação, 12 de infraestrutura, 9 de arquitetura, 85 da API (inclui o BDD) e 15 de integração em SQL Server Express |
+| Verificações | Lint sem diferenças, compilação sem avisos, auditoria sem pacotes vulneráveis e modelo igual às migrations |
+| API real | 47 verificações em `127.0.0.1` com SQL Express: todas corretas. Com 20 pedidos ao mesmo tempo, só um é aceito (aquisição do mesmo jogo em 5 rodadas, cadastro do mesmo e-mail e do mesmo jogo) |
+| Swagger no navegador | Cadastro, ativação, login, **Authorize** e consulta ao catálogo feitos pelo "Try it out" |
+
+**Falhas encontradas pela verificação na API real**, que os testes em memória não alcançavam. Foram corrigidas com um teste de integração antes:
+
+| # | Gravidade | Falha | Causa |
+|---|---|---|---|
+| F14 | Alta | Em duas gravações simultâneas, o e-mail do usuário ia para o log | A mensagem do SQL Server repete o valor duplicado, e a exceção era registrada em três pontos |
+| F15 | Média | O log mostrava erro 500 quando o cliente recebia 409 | O resumo da requisição ficava depois do tratamento de exceções |
+
+**Mudanças no contrato da API desde a E4:** `GET /api/game` devolve uma página (`items`, `page`, `pageSize`, `totalItems`, `totalPages`), e cada item traz `price`, `currentPrice`, `discountPercent` e `promotionId`. Novos: `GET /api/library`, `GET /api/library/available`, `POST /api/library/{gameId}`, `POST`, `PUT {id}` e `DELETE {id}` em `/api/admin/user-management`.
+
+**Não verificado:** imagem Docker e `docker compose up` (Docker parado), painel no Grafana (só o JSON foi validado) e GitHub Actions (nada foi enviado ao remoto).
+
+---
+
 ## Anexo: o que foi verificado
 
 | Verificação | Resultado |

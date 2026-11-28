@@ -154,8 +154,8 @@
       "planPhase": "B",
       "phase": "2-application",
       "description": "Biblioteca e promoções com BDD (Reqnroll) e TDD; administração completa de usuários; catálogo paginado com filtros.",
-      "status": "not-started",
-      "passes": false,
+      "status": "done",
+      "passes": true,
       "testCommand": "dotnet test TheThroneOfGames.sln",
       "artifacts": [
         "TheThroneOfGames.Application",
@@ -167,8 +167,8 @@
       "planPhase": "B",
       "phase": "2-application",
       "description": "ProblemDetails, logs estruturados, Swagger documentado, métricas de negócio e token de ativação na resposta só por configuração (R10). A supressão do token de ativação no log já foi feita na E4 (F13).",
-      "status": "not-started",
-      "passes": false,
+      "status": "done",
+      "passes": true,
       "testCommand": "dotnet test TheThroneOfGames.sln",
       "artifacts": [
         "TheThroneOfGames.API"

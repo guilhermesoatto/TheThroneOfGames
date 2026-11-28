@@ -26,6 +26,12 @@ dotnet user-secrets set "Seed:Admin:Password" "<senha com 8+ caracteres, letra, 
 
 **Com `docker compose`:** copie `.env.example` para `.env` e preencha os valores.
 
+**Swagger:** fica em `/swagger` no ambiente de desenvolvimento. Nos demais, ligue com
+`Swagger:Enabled=true`.
+
+**Token de ativação:** não há envio de e-mail nesta fase. O token só volta na resposta do cadastro
+com `Activation:ExposeTokenInResponse=true`, já ligado em desenvolvimento e no `docker compose`.
+
 **Banco de uma versão anterior:** a migration que torna o e-mail único falha se houver e-mails
 repetidos. Resolva as duplicatas antes de aplicar.
 

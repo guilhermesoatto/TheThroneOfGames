@@ -1,7 +1,7 @@
 # Modelo de domínio: FIAP Cloud Games, Fase 1
 
-> **Situação: modelo aprovado em 27/11/2026 (E3) e implementado no código (E4).** Os endpoints da
-> biblioteca e a execução dos cenários BDD são da etapa E5.
+> **Situação: modelo aprovado em 27/11/2026 (E3), implementado no código (E4) e exposto pela API
+> (E5), com os cenários BDD da Biblioteca em execução.**
 
 ## Decisões do Domain Expert (27/11/2026)
 
@@ -69,7 +69,7 @@ hotspot. Laranja tracejado indica uma recusa.
 
 ![Agregados](diagramas/08-agregados.svg)
 
-## Implementação (E4 e E5)
+## Implementação
 
 | Item | Definição |
 |---|---|
@@ -83,7 +83,7 @@ hotspot. Laranja tracejado indica uma recusa.
 | Persistência | EF Core. A migration `DomainModel` renomeia as tabelas sem apagar dados; a antiga tabela de compras guarda os itens da biblioteca, com índice único por usuário e jogo |
 | Senha | Hash na porta `ISenhaHasher`, comparado em tempo constante. O formato não mudou, então as senhas já gravadas continuam valendo |
 | TDD | Value Objects e `PoliticaDePreco` |
-| BDD | Módulo Biblioteca, com os [cenários aprovados](bdd/biblioteca.feature) |
+| BDD | Módulo Biblioteca: os [cenários aprovados](../../../TheThroneOfGames.E2E.Tests/Features/Biblioteca.feature) rodam pela API HTTP, com Reqnroll |
 
 O vocabulário está na [linguagem ubíqua](linguagem-ubiqua.md).
 

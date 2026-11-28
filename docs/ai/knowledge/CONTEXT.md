@@ -12,7 +12,7 @@
 Entrega:  Tech Challenge Fase 1 — monólito para usuários e biblioteca de jogos adquiridos
 Runtime:  .NET 10 / C# 14 (ADR-006) — SDK em global.json (10.0.302, rollForward latestFeature)
 Banco:    SQL Server (EF Core 10) / EF Core InMemory em testes rápidos
-Testes:   MSTest + Moq (unitários) + xUnit + WebApplicationFactory (E2E e integração SQL)
+Testes:   MSTest + Moq (unitários) + xUnit + WebApplicationFactory (E2E e integração SQL) + Reqnroll (BDD)
 Auth:     JWT Bearer
 Logs:     Serilog (JSON) + correlation id | Métricas: prometheus-net | Tracing: OpenTelemetry
 ```
@@ -20,8 +20,8 @@ Logs:     Serilog (JSON) + correlation id | Métricas: prometheus-net | Tracing:
 - **PRD ativo:** `docs/ai/tasks/prd-fase1.json`
 - **Plano aprovado:** `docs/fase-1/PLANO-FASE-1.md`
 - **Fase A do plano:** concluída e **aprovada** em 2026-11-27 (ADR-007)
-- **Fase B do plano:** em andamento. E3 (modelo) e E4 (refatoração DDD) concluídas; faltam E5 (biblioteca, promoções
-  no preço, administração de usuários, BDD) e E6 (Swagger, erros, logs, métricas, R10)
+- **Fase B do plano:** E3 a E6 concluídas, **aguardando a Aprovação 2** do Domain Expert. 249 testes passam
+- **Próxima:** Fase C (E7: roteiro no Swagger e carga com k6; E8: opcionais), só depois da aprovação
 - **Migrations:** 7. A última, `DomainModel`, foi **escrita à mão**; um teste compara o esquema com o do modelo
 - **Camadas:** API -> Infrastructure -> Application -> Domain (testado em `TheThroneOfGames.Architecture.Tests`)
 
@@ -41,7 +41,7 @@ Logs:     Serilog (JSON) + correlation id | Métricas: prometheus-net | Tracing:
 | `Usuario` | `Identidade/` | VOs `Email` e `Senha` |
 | `Jogo` | `Catalogo/` | VO `Preco` |
 | `Promocao` | `Catalogo/` | VOs `Desconto`, `PeriodoDeVigencia`, `AlvoDaPromocao`; serviço `PoliticaDePreco` |
-| `Biblioteca` | `Bibliotecas/` | Sem endpoint até a E5 |
+| `Biblioteca` | `Bibliotecas/` | `/api/library`; BDD em `TheThroneOfGames.E2E.Tests/Features/` |
 
 ---
 
