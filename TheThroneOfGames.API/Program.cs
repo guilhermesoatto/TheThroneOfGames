@@ -8,6 +8,8 @@ using Serilog.Events;
 using Serilog.Filters;
 using Serilog.Formatting.Compact;
 using TheThroneOfGames.API.Composition;
+using TheThroneOfGames.API.Http;
+using TheThroneOfGames.API.Middleware;
 using TheThroneOfGames.API.Telemetry;
 using TheThroneOfGames.Application.Identidade;
 using TheThroneOfGames.Infrastructure.Persistence;
@@ -70,6 +72,9 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddAuthorization();
 builder.Services.AddControllers(); // Adiciona suporte a controllers
+// Todo erro, inclusive 401, 403, 404 e corpo inválido, sai como problem+json com os IDs da requisição.
+builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = context =>
+    ProblemaPadrao.Completar(context.ProblemDetails, context.HttpContext));
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
@@ -153,17 +158,21 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 // Correlation ID por request — propagado nos logs estruturados e no header de resposta.
-app.UseMiddleware<TheThroneOfGames.API.Middleware.CorrelationIdMiddleware>();
+app.UseMiddleware<CorrelationIdMiddleware>();
 
 // Global exception handling middleware
-app.UseMiddleware<TheThroneOfGames.API.Middleware.ExceptionMiddleware>();
+app.UseMiddleware<ExceptionMiddleware>();
 
-app.UseSerilogRequestLogging();
+app.UseSerilogRequestLogging(options => options.EnrichDiagnosticContext = UsuarioNoLogMiddleware.EnriquecerResumo);
+
+// Preenche o corpo das respostas de erro que sairiam vazias (autenticação e rotas inexistentes).
+app.UseStatusCodePages();
 
 // Métricas Prometheus (scrape em /metrics, ver monitoring/prometheus.yml)
 app.UseHttpMetrics();
 
 app.UseAuthentication();
+app.UseMiddleware<UsuarioNoLogMiddleware>();
 app.UseAuthorization();
 
 app.MapControllers(); // Garante que os controllers sejam mapeados

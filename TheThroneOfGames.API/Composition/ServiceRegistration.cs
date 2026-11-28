@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TheThroneOfGames.API.Services;
+using TheThroneOfGames.API.Telemetry;
 using TheThroneOfGames.Application.Abstractions;
 using TheThroneOfGames.Application.Bibliotecas;
 using TheThroneOfGames.Application.Catalogo;
@@ -25,7 +26,9 @@ public static class ServiceRegistration
         services.AddScoped<IPromocaoRepository, PromocaoRepository>();
         services.AddScoped<IBibliotecaRepository, BibliotecaRepository>();
         services.AddSingleton<ISenhaHasher, SenhaHasherPbkdf2>();
-        services.AddScoped<IPublicadorDeEventos, PublicadorDeEventosEmLog>();
+        services.AddScoped<PublicadorDeEventosEmLog>();
+        services.AddScoped<IPublicadorDeEventos>(provider =>
+            new PublicadorComMetricas(provider.GetRequiredService<PublicadorDeEventosEmLog>()));
         services.AddSingleton(TimeProvider.System);
 
         // Aplicação

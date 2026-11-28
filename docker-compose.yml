@@ -32,6 +32,8 @@ services:
       Jwt__Key: "${JWT_KEY:?Defina JWT_KEY (32+ caracteres) no arquivo .env}"
       Jwt__Issuer: "TheThroneOfGames"
       Jwt__Audience: "TheThroneOfGamesClient"
+      # Demonstração sem serviço de e-mail: o token de ativação volta na resposta (R10).
+      Activation__ExposeTokenInResponse: "true"
       # Primeiro administrador. Sem e-mail e senha, nenhum admin é criado.
       Seed__Admin__Name: "${ADMIN_NAME:-Administrador}"
       Seed__Admin__Email: "${ADMIN_EMAIL:-}"

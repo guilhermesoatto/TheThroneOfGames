@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using TheThroneOfGames.API.Http;
 using TheThroneOfGames.API.Models.DTO;
 using TheThroneOfGames.API.Services;
+using TheThroneOfGames.API.Telemetry;
 using TheThroneOfGames.Application.Identidade;
 using TheThroneOfGames.Domain.Identidade;
 using TheThroneOfGames.Domain.Shared;
@@ -11,7 +12,8 @@ namespace TheThroneOfGames.API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class UsuarioController(UsuarioService usuarios, EmissorDeToken emissor) : ControllerBase
+public class UsuarioController(UsuarioService usuarios, EmissorDeToken emissor, IConfiguration configuration)
+    : ControllerBase
 {
     private static readonly ValidationError CredenciaisObrigatorias =
         new("usuario.credenciais_obrigatorias", "E-mail e senha são obrigatórios.");
@@ -22,10 +24,15 @@ public class UsuarioController(UsuarioService usuarios, EmissorDeToken emissor) 
     [ProducesResponseType(400)]
     [ProducesResponseType(409)]
     public async Task<IActionResult> PreRegisterUser([FromBody] PreRegisterRequest request, CancellationToken ct) =>
-        (await usuarios.PreCadastrarAsync(request.Name, request.Email, request.Password, ct)).Match<IActionResult>(
-            // Sem serviço de e-mail nesta fase, o token volta na resposta (R10).
-            activationToken => Ok(new { message = "E-mail de ativação enviado.", activationToken }),
-            this.Erro);
+        (await usuarios.PreCadastrarAsync(request.Name, request.Email, request.Password, ct))
+            .Match<IActionResult>(RespostaDoPreCadastro, this.Erro);
+
+    // Não há serviço de e-mail nesta fase. O token só volta na resposta quando a configuração
+    // permite, o que se destina ao ambiente de demonstração (R10).
+    private IActionResult RespostaDoPreCadastro(string activationToken) =>
+        configuration.GetValue<bool>("Activation:ExposeTokenInResponse")
+            ? Ok(new { message = "Cadastro recebido. Ative a conta com o token abaixo.", activationToken })
+            : Ok(new { message = "Cadastro recebido. O envio do token por e-mail não está integrado nesta fase." });
 
     [HttpPost("activate")]
     [HttpGet("activate")]
@@ -48,7 +55,11 @@ public class UsuarioController(UsuarioService usuarios, EmissorDeToken emissor) 
 
         return (await usuarios.AutenticarAsync(request.Email, request.Password, ct)).Match<IActionResult>(
             usuario => Ok(new { token = emissor.Emitir(usuario), role = usuario.Perfil.NomeDoPapel() }),
-            this.Erro);
+            erro =>
+            {
+                MetricasDeNegocio.LoginsRecusados.Inc();
+                return this.Erro(erro);
+            });
     }
 
     [HttpGet("public-info")]

@@ -19,8 +19,8 @@ public static class RespostasHttp
         };
 
         var problem = new ProblemDetails { Status = status, Title = erro.Message };
+        ProblemaPadrao.Completar(problem, controller.HttpContext);
         problem.Extensions["code"] = erro.Code;
-        problem.Extensions["correlationId"] = controller.HttpContext.Items["CorrelationId"];
 
         return new ObjectResult(problem) { StatusCode = status, ContentTypes = { "application/problem+json" } };
     }
