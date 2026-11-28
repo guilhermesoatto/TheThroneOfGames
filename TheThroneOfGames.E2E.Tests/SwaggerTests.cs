@@ -85,6 +85,44 @@ public sealed class SwaggerTests(CustomWebApplicationFactory factory) : IClassFi
         Assert.Equal(sections.Order().ToList(), used);
     }
 
+    [Fact]
+    public async Task Respostas_anunciam_os_tipos_de_conteudo_que_a_api_devolve()
+    {
+        var wrong = new List<string>();
+        foreach (var (route, operation) in Operations(await DocumentAsync()))
+        {
+            foreach (var response in operation.GetProperty("responses").EnumerateObject())
+            {
+                var types = response.Value.TryGetProperty("content", out var content)
+                    ? content.EnumerateObject().Select(c => c.Name).ToArray()
+                    : [];
+                var isError = int.Parse(response.Name) >= 400;
+                // Erro é sempre problem+json. Sucesso com corpo descrito é sempre JSON.
+                var ok = isError
+                    ? types is ["application/problem+json"]
+                    : types is [] or ["application/json"];
+                if (!ok)
+                    wrong.Add($"{route} {response.Name} [{string.Join(", ", types)}]");
+            }
+        }
+
+        Assert.True(wrong.Count == 0, "Tipo de conteúdo incorreto: " + string.Join("; ", wrong));
+    }
+
+    [Fact]
+    public async Task Exemplo_de_erro_mostra_os_campos_que_a_api_acrescenta()
+    {
+        var problem = (await DocumentAsync()).GetProperty("components").GetProperty("schemas")
+            .GetProperty("ProblemDetails");
+
+        var properties = problem.GetProperty("properties");
+        Assert.True(properties.TryGetProperty("code", out _), "sem code");
+        Assert.True(properties.TryGetProperty("correlationId", out _), "sem correlationId");
+        Assert.True(properties.TryGetProperty("traceId", out _), "sem traceId");
+        // Sem isso, a tela inventa campos "additionalProp1" no exemplo.
+        Assert.False(problem.GetProperty("additionalProperties").GetBoolean());
+    }
+
     [Theory]
     [InlineData("PreRegisterRequest", "password")]
     [InlineData("LoginRequest", "email")]
