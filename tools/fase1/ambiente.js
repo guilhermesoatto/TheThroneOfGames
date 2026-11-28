@@ -66,9 +66,10 @@ async function iniciarAmbiente({ nome = 'demo', porta = 5199, configuracao = {},
     cwd: PROJETO,
     env: {
       ...process.env,
-      // Produção, com as duas chaves de demonstração ligadas de forma explícita.
+      // Produção, com as chaves de demonstração ligadas de forma explícita.
       ASPNETCORE_ENVIRONMENT: 'Production',
       Swagger__Enabled: 'true',
+      GraphQL__Ide: 'true',
       Activation__ExposeTokenInResponse: 'true',
       ASPNETCORE_URLS: `http://localhost:${porta}`,
       ConnectionStrings__DefaultConnection: sql.conexao(banco),

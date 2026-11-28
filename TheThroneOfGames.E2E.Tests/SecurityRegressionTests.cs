@@ -181,21 +181,6 @@ public sealed class SecurityRegressionTests : IClassFixture<CustomWebApplication
         Assert.Contains(correlationId, body);
     }
 
-    private sealed class RepositorioQueFalha : IJogoRepository
-    {
-        public const string DetalheInterno = "falha-interna-no-servidor-de-banco-xyz";
-
-        public Task<Pagina<Jogo>> BuscarDisponiveisAsync(FiltroDoCatalogo filtro, Paginacao paginacao,
-            CancellationToken ct = default) => throw new InvalidOperationException(DetalheInterno);
-
-        public Task<Jogo?> ObterPorIdAsync(Guid id, CancellationToken ct = default) => throw new NotSupportedException();
-        public Task<IReadOnlyList<Jogo>> ObterPorIdsAsync(IReadOnlyCollection<Guid> ids, CancellationToken ct = default) => throw new NotSupportedException();
-        public Task<bool> ExisteOutroComNomeAsync(string nome, Guid ignorarId, CancellationToken ct = default) => throw new NotSupportedException();
-        public Task<IReadOnlyList<Jogo>> ListarAsync(CancellationToken ct = default) => throw new NotSupportedException();
-        public Task AdicionarAsync(Jogo jogo, CancellationToken ct = default) => throw new NotSupportedException();
-        public Task AtualizarAsync(Jogo jogo, CancellationToken ct = default) => throw new NotSupportedException();
-    }
-
     // ---- F7: troca do próprio e-mail ---------------------------------------
 
     [Fact]
@@ -243,4 +228,20 @@ public sealed class SecurityRegressionTests : IClassFixture<CustomWebApplication
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
+}
+
+/// <summary>Repositório que falha, para conferir o que sai em um erro inesperado.</summary>
+internal sealed class RepositorioQueFalha : IJogoRepository
+{
+    public const string DetalheInterno = "falha-interna-no-servidor-de-banco-xyz";
+
+    public Task<Pagina<Jogo>> BuscarDisponiveisAsync(FiltroDoCatalogo filtro, Paginacao paginacao,
+        CancellationToken ct = default) => throw new InvalidOperationException(DetalheInterno);
+
+    public Task<Jogo?> ObterPorIdAsync(Guid id, CancellationToken ct = default) => throw new NotSupportedException();
+    public Task<IReadOnlyList<Jogo>> ObterPorIdsAsync(IReadOnlyCollection<Guid> ids, CancellationToken ct = default) => throw new NotSupportedException();
+    public Task<bool> ExisteOutroComNomeAsync(string nome, Guid ignorarId, CancellationToken ct = default) => throw new NotSupportedException();
+    public Task<IReadOnlyList<Jogo>> ListarAsync(CancellationToken ct = default) => throw new NotSupportedException();
+    public Task AdicionarAsync(Jogo jogo, CancellationToken ct = default) => throw new NotSupportedException();
+    public Task AtualizarAsync(Jogo jogo, CancellationToken ct = default) => throw new NotSupportedException();
 }

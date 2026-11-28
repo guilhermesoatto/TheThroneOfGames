@@ -1,6 +1,11 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using TheThroneOfGames.Domain.Catalogo;
 using Xunit;
 
 namespace TheThroneOfGames.E2E.Tests;
@@ -129,5 +134,71 @@ public sealed class GraphQlTests(CustomWebApplicationFactory factory) : IClassFi
         Assert.True(result.TryGetProperty("errors", out _), result.ToString());
         Assert.False(result.TryGetProperty("data", out var data) && data.ValueKind == JsonValueKind.Object,
             result.ToString());
+    }
+
+    [Fact]
+    public async Task Consulta_que_repete_o_catalogo_muitas_vezes_e_recusada_sem_executar()
+    {
+        var (_, user) = await ClientsAsync();
+        var repeated = string.Join(" ", Enumerable.Range(0, 100)
+            .Select(i => $"a{i}: games(pageSize: 100) {{ totalItems items {{ name currentPrice }} }}"));
+
+        var response = await user.PostAsJsonAsync("/graphql", new { query = $"{{ {repeated} }}" });
+        var result = await response.Content.ReadFromJsonAsync<JsonElement>();
+
+        Assert.True(result.TryGetProperty("errors", out _), "a consulta foi aceita");
+        Assert.False(result.TryGetProperty("data", out var data) && data.ValueKind == JsonValueKind.Object,
+            "a consulta foi executada");
+    }
+
+    [Fact]
+    public async Task Falha_inesperada_nao_mostra_o_detalhe_e_leva_o_correlation_id()
+    {
+        using var failing = factory.WithWebHostBuilder(builder =>
+            builder.ConfigureTestServices(services => services.AddScoped<IJogoRepository, RepositorioQueFalha>()));
+        var client = failing.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        await client.AuthenticateAsync(TestAccounts.AdminEmail, TestAccounts.AdminPassword);
+
+        var response = await client.PostAsJsonAsync("/graphql", new { query = "{ games { totalItems } }" });
+        var body = await response.Content.ReadAsStringAsync();
+
+        Assert.DoesNotContain(RepositorioQueFalha.DetalheInterno, body);
+        var error = Assert.Single(JsonDocument.Parse(body).RootElement.GetProperty("errors").EnumerateArray());
+        Assert.Equal(response.Headers.GetValues("x-correlation-id").Single(),
+            error.GetProperty("extensions").GetProperty("correlationId").GetString());
+    }
+
+    [Fact]
+    public async Task Fora_do_desenvolvimento_a_tela_e_a_leitura_do_esquema_ficam_desligadas()
+    {
+        var (admin, _) = await ClientsAsync();
+        admin.DefaultRequestHeaders.Accept.ParseAdd("text/html,*/*;q=0.8");
+
+        var page = await admin.GetAsync("/graphql-ui/");
+        var schema = await admin.PostAsJsonAsync("/graphql", new { query = "{ __schema { queryType { name } } }" });
+
+        Assert.Equal(HttpStatusCode.NotFound, page.StatusCode);
+        Assert.Contains("Introspection is not allowed", await schema.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
+    public async Task A_tela_ligada_e_servida_pela_API_sem_CDN_e_consegue_ler_o_esquema()
+    {
+        using var demo = factory.WithWebHostBuilder(builder => builder.UseSetting("GraphQL:Ide", "true"));
+        var client = demo.CreateClient();
+        // A página é entregue a quem pede HTML, como um navegador.
+        client.DefaultRequestHeaders.Accept.ParseAdd("text/html,application/json;q=0.9,*/*;q=0.8");
+
+        var page = await client.GetAsync("/graphql-ui/");
+        var html = await page.Content.ReadAsStringAsync();
+        await client.AuthenticateAsync(TestAccounts.AdminEmail, TestAccounts.AdminPassword);
+        var schema = await QueryAsync(client, "{ __schema { queryType { name } mutationType { name } } }");
+
+        Assert.Equal(HttpStatusCode.OK, page.StatusCode);
+        Assert.DoesNotContain("cdn.chillicream.com", html);
+        Assert.False(schema.TryGetProperty("errors", out var errors), errors.ToString());
+        var root = schema.GetProperty("data").GetProperty("__schema");
+        Assert.Equal("Query", root.GetProperty("queryType").GetProperty("name").GetString());
+        Assert.Equal(JsonValueKind.Null, root.GetProperty("mutationType").ValueKind);
     }
 }

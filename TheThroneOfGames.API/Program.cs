@@ -8,6 +8,7 @@ using Serilog.Events;
 using Serilog.Filters;
 using Serilog.Formatting.Compact;
 using TheThroneOfGames.API.Composition;
+using TheThroneOfGames.API.GraphQl;
 using TheThroneOfGames.API.Http;
 using TheThroneOfGames.API.Middleware;
 using TheThroneOfGames.API.Swagger;
@@ -80,6 +81,7 @@ builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = 
     ProblemaPadrao.Completar(context.ProblemDetails, context.HttpContext));
 
 builder.Services.AddFcgSwagger();
+builder.Services.AddFcgGraphQl(builder.Environment, builder.Configuration);
 
 var app = builder.Build();
 
@@ -127,6 +129,7 @@ app.UseAuthorization();
 
 app.MapControllers(); // Garante que os controllers sejam mapeados
 app.MapMetrics(); // Expõe /metrics para o Prometheus
+app.MapFcgGraphQl();
 
 app.Run(); // Mantém a aplicação rodando
 
