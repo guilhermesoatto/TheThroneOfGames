@@ -51,7 +51,9 @@ public static class ConfiguracaoDoGraphQl
                 // Arquivos servidos pela própria API, sem CDN e sem envio de dados de uso.
                 tela.ServeMode = ServeMode.Embedded;
                 tela.DisableTelemetry = true;
-                tela.GraphQLEndpoint = Rota;
+                // Ao salvar as configurações, a tela transforma um endereço relativo em "https://graphql".
+                // Com GraphQL:EnderecoDaTela, ela já recebe o endereço completo.
+                tela.GraphQLEndpoint = app.Configuration["GraphQL:EnderecoDaTela"] ?? Rota;
                 tela.UseBrowserUrlAsGraphQLEndpoint = false;
                 tela.Title = "FIAP Cloud Games - GraphQL";
             });

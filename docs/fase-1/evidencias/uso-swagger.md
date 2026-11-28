@@ -1,9 +1,9 @@
 # Simulação de uso pelo Swagger
 
-Gerado por `tools/fase1/uso-swagger.js` em 27/11/2026, 23:32:45.
+Gerado por `tools/fase1/uso-swagger.js` em 28/11/2026, 01:05:12.
 A API roda em Release, com SQL Server num banco descartável. Cada passo usa o **Try it out** do Swagger UI.
 
-**15 de 15 passos conforme o esperado**, em 45 s.
+**15 de 15 passos conforme o esperado**, em 55 s.
 
 | # | Ação | Esperado | Observado | Resultado |
 |---|---|---|---|---|
@@ -21,17 +21,17 @@ A API roda em Release, com SQL Server num banco descartável. Cada passo usa o *
 | 12 | Usuária vê o preço promocional, adquire e tenta de novo | 201 e 409 | de R$ 199,90 por R$ 159,92; 201 na aquisição e 409 na repetição (biblioteca.jogo_ja_adquirido) | OK |
 | 13 | Usuária consulta a biblioteca | 200 com o jogo | 200; um jogo, com o preço pago de R$ 159,92 | OK |
 | 14 | Admin desativa a usuária, que tenta entrar e se reativar | 401 no login e 400 na reativação | 401 no login e 400 na tentativa de reativação | OK |
-| 15 | Localizar no log o correlation id de uma resposta de erro | log correspondente | o log tem a requisição 6e481613-030d-4bb4-bc77-83663148ca2b, com status 409 e o ID de quem pediu | OK |
+| 15 | Localizar no log o correlation id de uma resposta de erro | log correspondente | o log tem a requisição 5fd9537e-de61-46ac-b254-e9cfe5a29825, com status 409 e o ID de quem pediu | OK |
 
 ## Registro do passo 15 no log
 
 ```json
 {
-  "@t": "2026-11-28T02:32:36.4678978Z",
+  "@t": "2026-11-28T04:05:04.1283185Z",
   "RequestMethod": "POST",
   "StatusCode": 409,
-  "CorrelationId": "6e481613-030d-4bb4-bc77-83663148ca2b",
-  "TraceId": "7f45d952d4e3ddb672a8b25005043119",
-  "UserId": "8edd49dd-03b5-4211-a86d-2a46ab62ef6e"
+  "CorrelationId": "5fd9537e-de61-46ac-b254-e9cfe5a29825",
+  "TraceId": "ef2717e8ec2ec68a4ae7982bbc2299a1",
+  "UserId": "b3ffb118-e2e3-4948-82cc-fcf9302b61da"
 }
 ```

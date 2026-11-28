@@ -6,7 +6,7 @@ A mistura é de 60% catálogo, 20% biblioteca, 10% aquisição, 7% login e 3% ca
 pausas de 0,5 a 1,5 s.
 
 **Ambiente:** gerador, API e banco na mesma máquina (12 CPUs lógicas, 16 GB). Os números servem para comparar versões, não para estimar a capacidade em
-produção. Commit medido: 6734348, 5d90655, be6425a, 44d6bd8.
+produção. Commit medido: 6734348, 5d90655, be6425a, 44d6bd8, 07737d5.
 
 ## Resumo por perfil
 
@@ -18,6 +18,7 @@ produção. Commit medido: 6734348, 5d90655, be6425a, 44d6bd8.
 | pico | 200 | 9020 | 0.00% | 100.00% | 12.7 ms | 16.4 ms | 32.9 ms | 0 | 0 | sim |
 | demonstracao | 50 | 3471 | 0.00% | 100.00% | 12.1 ms | 16.6 ms | 33.2 ms | 0 | 0 | sim |
 | demonstracao (grafana) | 50 | 3489 | 0.00% | 100.00% | 12.1 ms | 17.2 ms | 32.3 ms | 0 | 0 | sim |
+| demonstracao (mongo) | 50 | 3485 | 0.00% | 100.00% | 11.8 ms | 19.9 ms | 33.0 ms | 0 | 0 | sim |
 
 Um 409 em uma aquisição repetida é a resposta correta e não conta como falha.
 
@@ -93,6 +94,18 @@ Um 409 em uma aquisição repetida é a resposta correta e não conta como falha
 | `GET /api/game` | 6.0 ms | 12.1 ms | 22.9 ms | 122 ms | |
 | `GET /api/library` | 4.5 ms | 10.0 ms | 15.2 ms | 31.6 ms | |
 | `GET /api/library/available` | 7.6 ms | 24.8 ms | 30.4 ms | 58.8 ms | |
+
+### demonstracao (mongo)
+
+| Operação | Mediana | p95 | p99 | Máximo | Meta de p95 |
+|---|---|---|---|---|---|
+| leitura | 5.6 ms | 11.8 ms | 22.4 ms | 76.9 ms | < 300 ms |
+| aquisição | 7.3 ms | 19.9 ms | 31.5 ms | 47.0 ms | < 500 ms |
+| login | 29.5 ms | 33.0 ms | 34.7 ms | 37.7 ms | < 800 ms |
+| cadastro e ativação | 18.8 ms | 34.8 ms | 45.0 ms | 51.2 ms | sem meta |
+| `GET /api/game` | 5.7 ms | 13.4 ms | 21.2 ms | 76.9 ms | |
+| `GET /api/library` | 3.5 ms | 7.9 ms | 11.9 ms | 70.7 ms | |
+| `GET /api/library/available` | 7.2 ms | 21.7 ms | 34.7 ms | 56.1 ms | |
 
 ## Disputa pela mesma aquisição
 

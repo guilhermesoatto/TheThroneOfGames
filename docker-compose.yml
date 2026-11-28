@@ -54,6 +54,8 @@ services:
       Jwt__Audience: "TheThroneOfGamesClient"
       # Demonstração sem serviço de e-mail: o token de ativação volta na resposta (R10).
       Activation__ExposeTokenInResponse: "true"
+      # Endereço que a tela do GraphQL (/graphql-ui) usa, visto do navegador.
+      GraphQL__EnderecoDaTela: "http://localhost:5000/graphql"
       Mongo__ConnectionString: "mongodb://fcg:${MONGO_PASSWORD}@mongo:27017/?authSource=admin"
       # Primeiro administrador. Sem e-mail e senha, nenhum admin é criado.
       Seed__Admin__Name: "${ADMIN_NAME:-Administrador}"
