@@ -18,6 +18,26 @@ services:
       timeout: 5s
       retries: 10
 
+  # MongoDB: cópia dos eventos de domínio (opcional do enunciado). O SQL Server é a fonte dos
+  # dados, e a API funciona sem ele. A porta só responde neste computador.
+  mongo:
+    image: mongo:8.0
+    container_name: thethroneofgames-mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: "fcg"
+      MONGO_INITDB_ROOT_PASSWORD: "${MONGO_PASSWORD:?Defina MONGO_PASSWORD no arquivo .env}"
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - thethroneofgames-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
   # TheThroneOfGames API (Monolito - Fase 1). Imagem construída localmente.
   api:
     image: thethroneofgames-api:fase-1
@@ -34,6 +54,7 @@ services:
       Jwt__Audience: "TheThroneOfGamesClient"
       # Demonstração sem serviço de e-mail: o token de ativação volta na resposta (R10).
       Activation__ExposeTokenInResponse: "true"
+      Mongo__ConnectionString: "mongodb://fcg:${MONGO_PASSWORD}@mongo:27017/?authSource=admin"
       # Primeiro administrador. Sem e-mail e senha, nenhum admin é criado.
       Seed__Admin__Name: "${ADMIN_NAME:-Administrador}"
       Seed__Admin__Email: "${ADMIN_EMAIL:-}"
@@ -105,6 +126,8 @@ networks:
 
 volumes:
   mssql-data:
+    driver: local
+  mongo-data:
     driver: local
   prometheus-data:
     driver: local

@@ -19,7 +19,7 @@ namespace TheThroneOfGames.API.Composition;
 public static class ServiceRegistration
 {
     public static IServiceCollection AddFcgServices(this IServiceCollection services, string connectionString,
-        string? consultaDaBiblioteca = null)
+        string? consultaDaBiblioteca = null, OpcoesDoMongo? mongo = null)
     {
         // Infraestrutura
         // O EF registraria a exceção de toda gravação recusada, e a mensagem do SQL Server repete o valor
@@ -34,8 +34,26 @@ public static class ServiceRegistration
         services.AddScoped(typeof(IConsultaDaBiblioteca), VersaoDaConsulta(consultaDaBiblioteca));
         services.AddSingleton<ISenhaHasher, SenhaHasherPbkdf2>();
         services.AddScoped<PublicadorDeEventosEmLog>();
+        if (mongo is not null)
+        {
+            services.AddSingleton(mongo);
+            services.AddSingleton<FilaDeEventos>();
+            services.AddSingleton<ArmazemDeEventosNoMongo>();
+            services.AddHostedService<GravadorDeEventosNoMongo>();
+        }
+
+        // Métricas -> cópia no Mongo (quando configurada) -> log.
         services.AddScoped<IPublicadorDeEventos>(provider =>
-            new PublicadorComMetricas(provider.GetRequiredService<PublicadorDeEventosEmLog>()));
+        {
+            IPublicadorDeEventos destino = provider.GetRequiredService<PublicadorDeEventosEmLog>();
+            if (mongo is not null)
+            {
+                destino = new PublicadorParaOMongo(destino, provider.GetRequiredService<FilaDeEventos>(),
+                    provider.GetRequiredService<IContextoDeCorrelacao>());
+            }
+
+            return new PublicadorComMetricas(destino);
+        });
         services.AddSingleton(TimeProvider.System);
 
         // Aplicação

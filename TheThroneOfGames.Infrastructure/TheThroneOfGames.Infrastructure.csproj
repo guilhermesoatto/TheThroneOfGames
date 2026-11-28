@@ -13,6 +13,7 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.11" />
+    <PackageReference Include="MongoDB.Driver" Version="3.14.1" />
     <!-- Fixado para sair da versão 10.0.0 trazida pelo Microsoft.Data.SqlClient, que tem
          vulnerabilidade HIGH (GHSA-846f-f764-76mx). Remover quando o SqlClient trouxer >= 10.0.13. -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />

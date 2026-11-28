@@ -14,6 +14,7 @@ using TheThroneOfGames.API.Middleware;
 using TheThroneOfGames.API.Swagger;
 using TheThroneOfGames.API.Telemetry;
 using TheThroneOfGames.Application.Identidade;
+using TheThroneOfGames.Infrastructure.Events;
 using TheThroneOfGames.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -39,7 +40,9 @@ builder.Host.UseSerilog((context, services, configuration) =>
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("DefaultConnection is not configured.");
 
 // Banco, repositórios, casos de uso e adaptadores (raiz de composição)
-builder.Services.AddFcgServices(connectionString, builder.Configuration["Biblioteca:Consulta"]);
+// Sem Mongo:ConnectionString, a cópia dos eventos no MongoDB fica desligada.
+builder.Services.AddFcgServices(connectionString, builder.Configuration["Biblioteca:Consulta"],
+    OpcoesDoMongo.De(builder.Configuration["Mongo:ConnectionString"], builder.Configuration["Mongo:Database"]));
 
 // APM leve: tracing distribuído via OpenTelemetry (exportado para o console/stdout).
 // Métricas seguem via prometheus-net (UseHttpMetrics/MapMetrics abaixo).
