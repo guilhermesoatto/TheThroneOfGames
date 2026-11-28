@@ -19,9 +19,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Logs estruturados (JSON) via Serilog — substitui o logger de console padrão do ASP.NET Core.
 // CorrelationId é anexado por request via CorrelationIdMiddleware (LogContext.PushProperty).
-builder.Host.UseSerilog((context, configuration) =>
+builder.Host.UseSerilog((context, services, configuration) =>
     configuration
         .ReadFrom.Configuration(context.Configuration)
+        // Destinos registrados na injeção de dependência; os testes usam um para inspecionar o log.
+        .ReadFrom.Services(services)
         // As mensagens internas do ASP.NET trazem a URL com a query string, que no /activate leva
         // o token de ativação. O resumo de cada requisição vem do UseSerilogRequestLogging, sem ela.
         .MinimumLevel.Override("Microsoft.AspNetCore", LogEventLevel.Warning)
