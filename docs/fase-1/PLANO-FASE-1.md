@@ -347,6 +347,8 @@ As seções 1, 3 e 4 e o anexo abaixo registram o **diagnóstico inicial**, ante
 
 ## Resultado da E5 e da E6 (fim da Fase B)
 
+**Fase B aprovada pelo Domain Expert em 27/11/2026** (ADR-008 e ADR-009).
+
 | Item | Resultado |
 |---|---|
 | BDD | 17 cenários da biblioteca (23 casos), em português, executados pela API HTTP com Reqnroll. Ficaram em commit vermelho antes da implementação |

@@ -3,7 +3,7 @@
   "aggregate": "FCGMonolithFase1",
   "boundedContext": "platform",
   "createdAt": "2026-11-27T12:00:00Z",
-  "currentPhase": "1-domain",
+  "currentPhase": "3-infrastructure",
   "description": "Tech Challenge FIAP Cloud Games, Fase 1: monólito .NET 10 (ADR-0006) para usuários e biblioteca de jogos adquiridos. Plano aprovado em docs/fase-1/PLANO-FASE-1.md. Cada fase do plano (A a D) exige aprovação do Domain Expert antes da seguinte.",
   "businessRules": [
     {

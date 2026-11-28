@@ -8,7 +8,7 @@
 ## Estado do Sistema (branch `release/fase-1-monolito`)
 
 ```
-Última atualização: 2026-11-27
+Última atualização: 2026-11-28 02:17 UTC
 Entrega:  Tech Challenge Fase 1 — monólito para usuários e biblioteca de jogos adquiridos
 Runtime:  .NET 10 / C# 14 (ADR-006) — SDK em global.json (10.0.302, rollForward latestFeature)
 Banco:    SQL Server (EF Core 10) / EF Core InMemory em testes rápidos
@@ -20,8 +20,8 @@ Logs:     Serilog (JSON) + correlation id | Métricas: prometheus-net | Tracing:
 - **PRD ativo:** `docs/ai/tasks/prd-fase1.json`
 - **Plano aprovado:** `docs/fase-1/PLANO-FASE-1.md`
 - **Fase A do plano:** concluída e **aprovada** em 2026-11-27 (ADR-007)
-- **Fase B do plano:** E3 a E6 concluídas, **aguardando a Aprovação 2** do Domain Expert. 249 testes passam
-- **Próxima:** Fase C (E7: roteiro no Swagger e carga com k6; E8: opcionais), só depois da aprovação
+- **Fase B do plano:** concluída e **aprovada** em 2026-11-27 (ADR-008 e ADR-009). 249 testes passam
+- **Fase C do plano:** em andamento (E7: roteiro no Swagger e carga com k6; E8: opcionais)
 - **Migrations:** 7. A última, `DomainModel`, foi **escrita à mão**; um teste compara o esquema com o do modelo
 - **Camadas:** API -> Infrastructure -> Application -> Domain (testado em `TheThroneOfGames.Architecture.Tests`)
 
@@ -62,5 +62,7 @@ R1 a R18, em `docs/ai/tasks/prd-fase1.json` (`businessRules`). Modelo em `docs/f
 | ADR-005 | Monólito Fase 2: `net10.0`, CI/CD em jobs separados, suíte E2E e integração SQL, job de segurança | 2026-09-06 |
 | ADR-006 | Entrega da Fase 1 sobre .NET 10, apesar de o enunciado citar .NET 8 | 2026-11-27 |
 | ADR-007 | Conclusão da Fase A: segurança, integridade, segredos e CI da Fase 1 | 2026-11-27 |
+| ADR-008 | Fase B, domínio: Event Storming e refatoração DDD (gerado pelo `reflect.py`) | 2026-11-27 |
+| ADR-009 | Conclusão da Fase B: biblioteca, qualidade da API e log sem dados pessoais | 2026-11-27 |
 
-> Textos completos de ADR-005 a ADR-007 em [`decisions/`](decisions/).
+> Textos completos de ADR-005 a ADR-009 em [`decisions/`](decisions/).
