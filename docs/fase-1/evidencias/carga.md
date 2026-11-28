@@ -6,7 +6,7 @@ A mistura é de 60% catálogo, 20% biblioteca, 10% aquisição, 7% login e 3% ca
 pausas de 0,5 a 1,5 s.
 
 **Ambiente:** gerador, API e banco na mesma máquina (12 CPUs lógicas, 16 GB). Os números servem para comparar versões, não para estimar a capacidade em
-produção. Commit medido: be6425a, 44d6bd8.
+produção. Commit medido: 6734348, 5d90655, be6425a, 44d6bd8.
 
 ## Resumo por perfil
 
@@ -102,3 +102,15 @@ Um 409 em uma aquisição repetida é a resposta correta e não conta como falha
 - Itens de biblioteca gravados: 10
 - Duplicatas no banco: 0
 - Respostas 5xx: 0
+
+## Consulta da biblioteca
+
+Somente `GET /api/library`, com 20 usuários virtuais sem pausa por 60 s e bibliotecas de 50 jogos.
+
+| Versão | Commit | Pedidos por segundo | Mediana | p95 | p99 | Falhas |
+|---|---|---|---|---|---|---|
+| antes | 6734348 | 1775 | 9.9 ms | 19.7 ms | 25.5 ms | 0.00% |
+| dapper | 5d90655 | 3041 | 5.8 ms | 10.8 ms | 14.5 ms | 0.00% |
+| dapper-2 | 5d90655 | 3212 | 5.6 ms | 10.2 ms | 13.4 ms | 0.00% |
+| ef | 5d90655 | 2578 | 6.9 ms | 13.0 ms | 18.0 ms | 0.00% |
+| ef-2 | 5d90655 | 2346 | 7.7 ms | 14.0 ms | 20.0 ms | 0.00% |
