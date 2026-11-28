@@ -5,6 +5,7 @@
   "scripts": {
     "record-delivery": "node record-delivery.js",
     "uso:swagger": "node fase1/uso-swagger.js",
+    "carga": "node fase1/carga.js",
     "playwright:install": "playwright install chromium"
   },
   "dependencies": {

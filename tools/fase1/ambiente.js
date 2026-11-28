@@ -48,7 +48,7 @@ function compilar() {
   execFileSync('dotnet', ['build', PROJETO, '-c', 'Release', '--nologo', '-v', 'quiet'], { stdio: 'inherit' });
 }
 
-async function iniciarAmbiente({ nome = 'demo', porta = 5199, endereco = 'localhost', configuracao = {} } = {}) {
+async function iniciarAmbiente({ nome = 'demo', porta = 5199, configuracao = {}, observarLinha } = {}) {
   compilar();
 
   const sql = sqlServer();
@@ -70,7 +70,7 @@ async function iniciarAmbiente({ nome = 'demo', porta = 5199, endereco = 'localh
       ASPNETCORE_ENVIRONMENT: 'Production',
       Swagger__Enabled: 'true',
       Activation__ExposeTokenInResponse: 'true',
-      ASPNETCORE_URLS: `http://${endereco}:${porta}`,
+      ASPNETCORE_URLS: `http://localhost:${porta}`,
       ConnectionStrings__DefaultConnection: sql.conexao(banco),
       Jwt__Key: segredo(),
       Seed__Admin__Name: admin.name,
@@ -84,7 +84,12 @@ async function iniciarAmbiente({ nome = 'demo', porta = 5199, endereco = 'localh
     destino.write(pedaco);
     const partes = (resto + pedaco.toString('utf8')).split(/\r?\n/);
     resto = partes.pop();
-    linhas.push(...partes);
+    for (const linha of partes) {
+      observarLinha?.(linha);
+      linhas.push(linha);
+    }
+    // Sob carga, o log passa de centenas de MB. Com um observador, a memória guarda só o fim.
+    if (observarLinha && linhas.length > 5000) linhas.splice(0, linhas.length - 500);
   };
   processo.stdout.on('data', receber);
   processo.stderr.on('data', receber);
