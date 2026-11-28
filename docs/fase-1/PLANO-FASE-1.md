@@ -380,6 +380,8 @@ As seções 1, 3 e 4 e o anexo abaixo registram o **diagnóstico inicial**, ante
 
 ## Resultado da Fase C (E7 e E8)
 
+**Fase C aprovada pelo Domain Expert em 28/11/2026** (ADR-010 e ADR-011).
+
 | Item | Resultado |
 |---|---|
 | Uso pelo Swagger | 15 de 15 passos pelo **Try it out**, com **Authorize** e a linha do log encontrada pelo correlation id ([evidência](evidencias/uso-swagger.md)). O cadastro válido responde 200, e não 201 como o plano previa |

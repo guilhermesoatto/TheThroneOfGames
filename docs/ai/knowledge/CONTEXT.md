@@ -8,7 +8,7 @@
 ## Estado do Sistema (branch `release/fase-1-monolito`)
 
 ```
-Última atualização: 2026-11-28 02:17 UTC
+Última atualização: 2026-11-28 23:06 UTC
 Entrega:  Tech Challenge Fase 1 — monólito para usuários e biblioteca de jogos adquiridos
 Runtime:  .NET 10 / C# 14 (ADR-006) — SDK em global.json (10.0.302, rollForward latestFeature)
 Banco:    SQL Server (EF Core 10) / EF Core InMemory em testes rápidos
@@ -22,7 +22,8 @@ Logs:     Serilog (JSON) + correlation id | Métricas: prometheus-net | Tracing:
 - **Plano aprovado:** `docs/fase-1/PLANO-FASE-1.md`
 - **Fase A do plano:** concluída e **aprovada** em 2026-11-27 (ADR-007)
 - **Fase B do plano:** concluída e **aprovada** em 2026-11-27 (ADR-008 e ADR-009). 249 testes passam
-- **Fase C do plano:** E7 e E8 concluídas, **aguardando a Aprovação 3**. 273 testes passam
+- **Fase C do plano:** concluída e **aprovada** em 2026-11-28 (ADR-010 e ADR-011). 273 testes passam
+- **Fase D do plano:** em andamento (E9: documentação e README; E10: vídeo e relatório)
 - **Uso e carga:** `tools/fase1/` (Swagger com Playwright; k6 e Grafana); resultados em `docs/fase-1/evidencias/`
 - **Migrations:** 7. A última, `DomainModel`, foi **escrita à mão**; um teste compara o esquema com o do modelo
 - **Camadas:** API -> Infrastructure -> Application -> Domain (testado em `TheThroneOfGames.Architecture.Tests`)
@@ -66,5 +67,7 @@ R1 a R18, em `docs/ai/tasks/prd-fase1.json` (`businessRules`). Modelo em `docs/f
 | ADR-007 | Conclusão da Fase A: segurança, integridade, segredos e CI da Fase 1 | 2026-11-27 |
 | ADR-008 | Fase B, domínio: Event Storming e refatoração DDD (gerado pelo `reflect.py`) | 2026-11-27 |
 | ADR-009 | Conclusão da Fase B: biblioteca, qualidade da API e log sem dados pessoais | 2026-11-27 |
+| ADR-010 | Fase C, adaptadores (gerado pelo `reflect.py`) | 2026-11-28 |
+| ADR-011 | Conclusão da Fase C: uso, carga e opcionais | 2026-11-28 |
 
-> Textos completos de ADR-005 a ADR-009 em [`decisions/`](decisions/).
+> Textos completos de ADR-005 a ADR-011 em [`decisions/`](decisions/).
