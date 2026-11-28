@@ -8,7 +8,8 @@ const BASE = __ENV.BASE_URL;
 const PERFIL = __ENV.PERFIL || 'smoke';
 const SENHA = __ENV.SENHA_DE_CARGA;
 const TOTAL_DE_JOGOS = 100;
-const JOGOS_POR_BIBLIOTECA = 5;
+// A comparação de consultas usa bibliotecas grandes, para a diferença aparecer acima do ruído.
+const JOGOS_POR_BIBLIOTECA = PERFIL === 'biblioteca' ? 50 : 5;
 const GENEROS = ['RPG', 'Ação', 'Corrida', 'Estratégia', 'Esporte'];
 const FORNECEDORES = ['Estúdio Norte', 'Estúdio Sul', 'Aurora Games', 'Forja Digital'];
 
@@ -27,14 +28,23 @@ const PERFIS = {
   ]),
   demonstracao: rampa([{ duration: '45s', target: 50 }, { duration: '45s', target: 50 }]),
   concorrencia: { executor: 'per-vu-iterations', vus: 1, iterations: 10, maxDuration: '2m' },
+  // Só a consulta da biblioteca, sem pausas, para comparar implementações.
+  biblioteca: { executor: 'constant-vus', vus: 20, duration: '60s' },
 };
 
 if (!PERFIS[PERFIL]) throw new Error(`perfil desconhecido: ${PERFIL}`);
 
 // Os limites olham só o cenário de uso; a preparação da massa de dados fica de fora.
+const limitesDaComparacao = {
+  'http_req_failed{scenario:uso}': ['rate<0.01'],
+  'checks{scenario:uso}': ['rate>0.99'],
+  'http_req_duration{name:GET /api/library}': ['max>=0'],
+  'http_reqs{scenario:uso}': ['count>=0'],
+};
+
 const limites = PERFIL === 'concorrencia'
   ? { 'checks{scenario:uso}': ['rate==1'] }
-  : {
+  : PERFIL === 'biblioteca' ? limitesDaComparacao : {
     'http_req_failed{scenario:uso}': ['rate<0.01'],
     'checks{scenario:uso}': ['rate>0.99'],
     'http_req_duration{tipo:leitura}': ['p(95)<300'],
@@ -130,7 +140,7 @@ export function setup() {
     return { admin, jogos, usuarios: [{ email, token: exigir(entrarComo(email, SENHA, preparo), 200, 'login').json('token') }] };
   }
 
-  const quantos = Number(__ENV.USUARIOS || (PERFIL === 'smoke' ? 5 : 300));
+  const quantos = Number(__ENV.USUARIOS || { smoke: 5, biblioteca: 40 }[PERFIL] || 300);
   const emails = Array.from({ length: quantos }, (_, i) => `jogador${i + 1}@carga.local`);
   emLotes(emails.map((email, i) => pedido('POST', '/api/admin/user-management',
     { name: `Jogador ${i + 1}`, email, password: SENHA, role: 'User' }, admin)), 10, 201, 'cadastro de usuário');
@@ -217,6 +227,11 @@ export default function (dados) {
   }
 
   const usuario = dados.usuarios[(exec.vu.idInTest - 1) % dados.usuarios.length];
+  if (PERFIL === 'biblioteca') {
+    conferirStatus(obter('/api/library', usuario.token, { tipo: 'leitura', name: 'GET /api/library' }), [200]);
+    return;
+  }
+
   const sorteio = Math.random();
   if (sorteio < 0.6) catalogo(usuario);
   else if (sorteio < 0.8) biblioteca(usuario);

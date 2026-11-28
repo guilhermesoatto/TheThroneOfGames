@@ -1,0 +1,11 @@
+# Coleta a API que roda neste computador, fora do Docker (ver docker-compose.carga.yml).
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  # Mesmo nome de job do ambiente completo, para os painéis valerem nos dois.
+  - job_name: 'api-monolithic'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['host.docker.internal:5199']

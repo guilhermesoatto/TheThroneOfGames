@@ -58,6 +58,14 @@ function detalhe(resumo) {
   return linhas;
 }
 
+function linhaDaComparacao(resumo) {
+  const pedidos = valores(resumo, 'http_reqs{scenario:uso}');
+  const tempos = valores(resumo, 'http_req_duration{name:GET /api/library}');
+  return `| ${resumo.fcg.rotulo || '-'} | ${resumo.fcg.commit} | ${pedidos ? Math.round(pedidos.count / 60) : '-'} | ` +
+    `${ms(tempos?.med)} | ${ms(tempos?.['p(95)'])} | ${ms(tempos?.['p(99)'])} | ` +
+    `${porcento(taxa(resumo, 'http_req_failed{scenario:uso}'))} |`;
+}
+
 function gerarRelatorio(pasta) {
   const resumos = fs.readdirSync(pasta).filter((f) => f.endsWith('.json'))
     .map((f) => JSON.parse(fs.readFileSync(path.join(pasta, f), 'utf8')))
@@ -68,7 +76,8 @@ function gerarRelatorio(pasta) {
 
   const { maquina } = resumos[0].fcg;
   const commits = [...new Set(resumos.map((r) => r.fcg.commit))].join(', ');
-  const uso = resumos.filter((r) => r.fcg.perfil !== 'concorrencia');
+  const uso = resumos.filter((r) => !['concorrencia', 'biblioteca'].includes(r.fcg.perfil));
+  const comparacoes = resumos.filter((r) => r.fcg.perfil === 'biblioteca');
   const disputa = resumos.filter((r) => r.fcg.perfil === 'concorrencia');
 
   const linhas = [
@@ -102,6 +111,13 @@ function gerarRelatorio(pasta) {
       `- Itens de biblioteca gravados: ${fcg.itensDeBiblioteca}`,
       `- Duplicatas no banco: ${fcg.duplicatas}`,
       `- Respostas 5xx: ${fcg.respostas5xx}`);
+  }
+
+  if (comparacoes.length) {
+    linhas.push('', '## Consulta da biblioteca', '',
+      'Somente `GET /api/library`, com 20 usuários virtuais sem pausa por 60 s e bibliotecas de 50 jogos.', '',
+      '| Versão | Commit | Pedidos por segundo | Mediana | p95 | p99 | Falhas |', '|---|---|---|---|---|---|---|',
+      ...comparacoes.map(linhaDaComparacao));
   }
 
   return `${linhas.join('\n')}\n`;

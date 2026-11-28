@@ -9,6 +9,8 @@
  *   node fase1/carga.js todos --evidencia    todos, gravando docs/fase-1/evidencias/carga.md
  *   --rotulo=<nome>                          separa os arquivos de uma execução de comparação
  *   --config=Secao:Chave=valor               repassa uma configuração à API (pode repetir)
+ *   --grafana                                sobe Prometheus e Grafana e fotografa o painel
+ *   --manter-grafana                         o mesmo, deixando o painel no ar ao terminar
  *
  * O k6 é procurado na variável K6_PATH e, sem ela, no PATH.
  */
@@ -21,6 +23,8 @@ const { iniciarAmbiente, senhaForte, RAIZ, SAIDA } = require('./ambiente');
 const { gerarRelatorio } = require('./carga/relatorio');
 
 const TODOS = ['smoke', 'carga', 'estresse', 'pico', 'demonstracao', 'concorrencia'];
+// Fica fora de "todos": serve para comparar implementações, com --rotulo e --config.
+const COMPARACOES = ['biblioteca'];
 const PASTA = path.join(SAIDA, 'carga');
 
 const argumentos = process.argv.slice(2);
@@ -28,6 +32,10 @@ const opcao = (nome) => argumentos.filter((a) => a.startsWith(`--${nome}=`)).map
 const pedidos = argumentos.filter((a) => !a.startsWith('--'));
 const perfis = pedidos.includes('todos') ? TODOS : pedidos.length ? pedidos : ['smoke'];
 const rotulo = opcao('rotulo')[0] || '';
+const evidencia = argumentos.includes('--evidencia');
+const manterGrafana = argumentos.includes('--manter-grafana');
+// Carregado só quando pedido: depende do Docker.
+const grafana = manterGrafana || argumentos.includes('--grafana') ? require('./carga/grafana') : null;
 const configuracao = Object.fromEntries(opcao('config').map((par) => {
   const corte = par.indexOf('=');
   if (corte < 1) throw new Error(`--config espera Secao:Chave=valor, veio ${par}`);
@@ -93,6 +101,7 @@ async function executar(perfil) {
   const ambiente = await iniciarAmbiente({ nome: `carga_${perfil}`, configuracao, observarLinha: log.observar });
 
   try {
+    if (grafana) await grafana.aguardarColetaDaApi();
     console.log(`== ${nome}: k6 em execução`);
     const inicio = new Date();
     const codigo = await rodarK6({
@@ -122,6 +131,7 @@ async function executar(perfil) {
     console.log(`== ${nome}: k6 ${codigo === 0 ? 'dentro das metas' : `código ${codigo}`}; ` +
       `${itensDeBiblioteca} itens de biblioteca, ${duplicatas} duplicatas, ${respostas5xx} respostas 5xx, ` +
       `${errosNoLog} erros no log`);
+    if (grafana) await fotografarPainel(nome, inicio);
     // Duplicata ou 5xx é defeito, com ou sem meta de tempo.
     sucesso = duplicatas === 0 && respostas5xx === 0 && errosNoLog === 0;
     return sucesso;
@@ -132,25 +142,57 @@ async function executar(perfil) {
   }
 }
 
+async function fotografarPainel(nome, inicio) {
+  const imagem = path.join(PASTA, `painel-${nome}.png`);
+  try {
+    // Espera mais uma coleta, para o fim do teste aparecer no gráfico.
+    await new Promise((resolve) => setTimeout(resolve, 7000));
+    await grafana.fotografar(inicio, imagem);
+  } catch (erro) {
+    console.log(`== ${nome}: o painel não foi fotografado: ${erro.message.split('\n')[0]}`);
+    process.exitCode = 1;
+    return;
+  }
+  console.log(`== ${nome}: painel salvo em ${imagem}`);
+  if (evidencia) {
+    const destino = path.join(RAIZ, 'docs', 'fase-1', 'evidencias');
+    fs.mkdirSync(destino, { recursive: true });
+    fs.copyFileSync(imagem, path.join(destino, `painel-${nome}.png`));
+  }
+}
+
 async function main() {
-  const desconhecidos = perfis.filter((p) => !TODOS.includes(p));
+  const desconhecidos = perfis.filter((p) => !TODOS.includes(p) && !COMPARACOES.includes(p));
   if (desconhecidos.length) throw new Error(`perfil desconhecido: ${desconhecidos.join(', ')}`);
   fs.mkdirSync(PASTA, { recursive: true });
 
   let integro = true;
-  for (const perfil of perfis) {
-    integro = (await executar(perfil)) && integro;
+  if (grafana) await grafana.subir();
+  try {
+    for (const perfil of perfis) {
+      integro = (await executar(perfil)) && integro;
+    }
+  } finally {
+    if (grafana && !manterGrafana) {
+      try {
+        grafana.derrubar();
+      } catch (erro) {
+        // Não pode substituir o erro que interrompeu os testes.
+        console.error(`Os contêineres do painel continuam no ar: ${erro.message.split('\n')[0]}`);
+      }
+    }
   }
+  if (manterGrafana) console.log(`Painel no ar: ${grafana.GRAFANA}/d/fcg-carga`);
 
   const texto = gerarRelatorio(PASTA);
   fs.writeFileSync(path.join(PASTA, 'carga.md'), texto);
-  if (argumentos.includes('--evidencia')) {
+  if (evidencia) {
     const destino = path.join(RAIZ, 'docs', 'fase-1', 'evidencias');
     fs.mkdirSync(destino, { recursive: true });
     fs.writeFileSync(path.join(destino, 'carga.md'), texto);
   }
   console.log(`\nRelatório: ${path.join(PASTA, 'carga.md')}`);
-  process.exitCode = integro ? 0 : 1;
+  if (!integro) process.exitCode = 1;
 }
 
 main().catch((erro) => {
