@@ -23,8 +23,12 @@ public sealed record Senha
 
         return faltando.Count == 0
             ? new Senha(senha)
-            : new ValidationError("senha.fraca", $"A senha precisa de {string.Join(", ", faltando)}.");
+            : new ValidationError("senha.fraca", $"A senha precisa de {Enumerar(faltando)}.");
     }
+
+    // "a", "a e b" ou "a, b e c".
+    private static string Enumerar(List<string> itens) =>
+        itens.Count == 1 ? itens[0] : $"{string.Join(", ", itens[..^1])} e {itens[^1]}";
 
     // O ToString padrão de um record mostraria o valor.
     public override string ToString() => "Senha { *** }";
