@@ -177,7 +177,7 @@ Um script Playwright usa o **Swagger UI** como uma pessoa usaria (*Authorize*, *
 | 1 | Cadastro com e-mail inválido | 400 |
 | 2 | Cadastro com senha fraca | 400 |
 | 3 | Cadastro tentando enviar perfil Admin | conta criada como Usuário |
-| 4 | Cadastro válido | 201 |
+| 4 | Cadastro válido | 200, com o token de ativação *(a conta fica pendente; o plano previa 201)* |
 | 5 | Mesmo e-mail de novo | 409 |
 | 6 | Login antes de ativar | 401 |
 | 7 | Ativar e depois reutilizar o token | 200 e depois 400 |
