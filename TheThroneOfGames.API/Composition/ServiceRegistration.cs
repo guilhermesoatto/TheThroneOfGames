@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TheThroneOfGames.API.Services;
 using TheThroneOfGames.Application.Abstractions;
+using TheThroneOfGames.Application.Bibliotecas;
 using TheThroneOfGames.Application.Catalogo;
 using TheThroneOfGames.Application.Identidade;
 using TheThroneOfGames.Domain.Bibliotecas;
@@ -33,6 +34,7 @@ public static class ServiceRegistration
         services.AddScoped<JogoService>();
         services.AddScoped<PromocaoService>();
         services.AddScoped<CatalogoService>();
+        services.AddScoped<BibliotecaService>();
 
         // API
         services.AddHttpContextAccessor();
