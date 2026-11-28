@@ -1,4 +1,13 @@
+using TheThroneOfGames.Domain.Shared;
+
 namespace TheThroneOfGames.Domain.Catalogo;
+
+/// <summary>Filtros do catálogo. Texto é comparado sem diferenciar maiúsculas.</summary>
+public sealed record FiltroDoCatalogo(
+    string? Busca = null,
+    string? Genero = null,
+    string? Fornecedor = null,
+    IReadOnlyCollection<Guid>? IgnorarIds = null);
 
 public interface IJogoRepository
 {
@@ -9,7 +18,9 @@ public interface IJogoRepository
     Task<bool> ExisteOutroComNomeAsync(string nome, Guid ignorarId, CancellationToken ct = default);
 
     Task<IReadOnlyList<Jogo>> ListarAsync(CancellationToken ct = default);
-    Task<IReadOnlyList<Jogo>> ListarDisponiveisAsync(CancellationToken ct = default);
+    /// <summary>Página de jogos disponíveis, em ordem de nome.</summary>
+    Task<Pagina<Jogo>> BuscarDisponiveisAsync(FiltroDoCatalogo filtro, Paginacao paginacao,
+        CancellationToken ct = default);
     Task AdicionarAsync(Jogo jogo, CancellationToken ct = default);
     Task AtualizarAsync(Jogo jogo, CancellationToken ct = default);
 }

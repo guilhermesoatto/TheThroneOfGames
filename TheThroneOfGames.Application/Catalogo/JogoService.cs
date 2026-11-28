@@ -10,10 +10,6 @@ public class JogoService(IJogoRepository jogos, IPublicadorDeEventos eventos, Ti
     /// <summary>Visão do Administrador: inclui os indisponíveis.</summary>
     public Task<IReadOnlyList<Jogo>> ListarAsync(CancellationToken ct = default) => jogos.ListarAsync(ct);
 
-    /// <summary>Visão do usuário: somente jogos disponíveis.</summary>
-    public Task<IReadOnlyList<Jogo>> ListarCatalogoAsync(CancellationToken ct = default) =>
-        jogos.ListarDisponiveisAsync(ct);
-
     public async Task<Result<Jogo>> ObterAsync(Guid id, CancellationToken ct = default) =>
         await jogos.ObterPorIdAsync(id, ct) is { } jogo ? jogo : Jogo.NaoEncontrado;
 

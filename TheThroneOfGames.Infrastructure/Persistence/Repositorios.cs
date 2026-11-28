@@ -79,8 +79,35 @@ public sealed class JogoRepository(MainDbContext context) : IJogoRepository
     public async Task<IReadOnlyList<Jogo>> ListarAsync(CancellationToken ct = default) =>
         await context.Jogos.OrderBy(j => j.Nome).ToListAsync(ct);
 
-    public async Task<IReadOnlyList<Jogo>> ListarDisponiveisAsync(CancellationToken ct = default) =>
-        await context.Jogos.Where(j => j.Disponivel).OrderBy(j => j.Nome).ToListAsync(ct);
+    public async Task<Pagina<Jogo>> BuscarDisponiveisAsync(FiltroDoCatalogo filtro, Paginacao paginacao,
+        CancellationToken ct = default)
+    {
+        var consulta = context.Jogos.AsNoTracking().Where(j => j.Disponivel);
+
+        if (Procurado(filtro.Busca) is { } busca)
+            consulta = consulta.Where(j => j.Nome.ToLower().Contains(busca));
+        if (Procurado(filtro.Genero) is { } genero)
+            consulta = consulta.Where(j => j.Genero.ToLower() == genero);
+        if (Procurado(filtro.Fornecedor) is { } fornecedor)
+            consulta = consulta.Where(j => j.Fornecedor != null && j.Fornecedor.ToLower() == fornecedor);
+        if (filtro.IgnorarIds is { Count: > 0 } ignorados)
+            consulta = consulta.Where(j => !ignorados.Contains(j.Id));
+
+        var total = await consulta.CountAsync(ct);
+        var itens = await consulta
+            .OrderBy(j => j.Nome)
+            .Skip(paginacao.Anteriores)
+            .Take(paginacao.Tamanho)
+            .ToListAsync(ct);
+
+        return new Pagina<Jogo>(itens, paginacao, total);
+    }
+
+    private static string? Procurado(string? texto)
+    {
+        var aparado = Texto.Aparar(texto);
+        return aparado.Length == 0 ? null : aparado.ToLower();
+    }
 
     public Task AdicionarAsync(Jogo jogo, CancellationToken ct = default)
     {

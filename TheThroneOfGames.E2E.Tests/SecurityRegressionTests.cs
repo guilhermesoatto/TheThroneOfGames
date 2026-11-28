@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using TheThroneOfGames.Domain.Catalogo;
+using TheThroneOfGames.Domain.Shared;
 using Xunit;
 
 namespace TheThroneOfGames.E2E.Tests;
@@ -152,12 +153,12 @@ public sealed class SecurityRegressionTests : IClassFixture<CustomWebApplication
 
         var delete = await admin.DeleteAsync($"/api/admin/game/{gameId}");
         var afterDelete = await admin.GetAsync($"/api/admin/game/{gameId}");
-        var catalog = await admin.GetFromJsonAsync<JsonElement>("/api/game");
+        var catalog = await admin.GetFromJsonAsync<JsonElement>("/api/game?pageSize=100");
 
         Assert.Equal(HttpStatusCode.NoContent, delete.StatusCode);
         Assert.Equal(HttpStatusCode.OK, afterDelete.StatusCode);
         Assert.False((await afterDelete.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("isAvailable").GetBoolean());
-        Assert.DoesNotContain(name, catalog.EnumerateArray().Select(g => g.GetProperty("name").GetString()));
+        Assert.DoesNotContain(name, catalog.GetProperty("items").EnumerateArray().Select(g => g.GetProperty("name").GetString()));
     }
 
     // ---- F5: detalhes internos em erro 500 ---------------------------------
@@ -184,8 +185,8 @@ public sealed class SecurityRegressionTests : IClassFixture<CustomWebApplication
     {
         public const string DetalheInterno = "falha-interna-no-servidor-de-banco-xyz";
 
-        public Task<IReadOnlyList<Jogo>> ListarDisponiveisAsync(CancellationToken ct = default) =>
-            throw new InvalidOperationException(DetalheInterno);
+        public Task<Pagina<Jogo>> BuscarDisponiveisAsync(FiltroDoCatalogo filtro, Paginacao paginacao,
+            CancellationToken ct = default) => throw new InvalidOperationException(DetalheInterno);
 
         public Task<Jogo?> ObterPorIdAsync(Guid id, CancellationToken ct = default) => throw new NotSupportedException();
         public Task<IReadOnlyList<Jogo>> ObterPorIdsAsync(IReadOnlyCollection<Guid> ids, CancellationToken ct = default) => throw new NotSupportedException();

@@ -1,7 +1,7 @@
 namespace TheThroneOfGames.Domain.Catalogo;
 
 /// <summary>Preço a pagar em um instante e a promoção que o definiu, se houver.</summary>
-public sealed record CotacaoDePreco(Preco Preco, Guid? PromocaoId);
+public sealed record CotacaoDePreco(Preco Preco, Guid? PromocaoId, int? DescontoPercentual = null);
 
 /// <summary>Serviço de domínio: cruza um jogo com as promoções.</summary>
 public static class PoliticaDePreco
@@ -17,6 +17,6 @@ public static class PoliticaDePreco
 
         return melhor is null
             ? new CotacaoDePreco(jogo.Preco, null)
-            : new CotacaoDePreco(jogo.Preco.AplicarDesconto(melhor.Desconto), melhor.Id);
+            : new CotacaoDePreco(jogo.Preco.AplicarDesconto(melhor.Desconto), melhor.Id, melhor.Desconto.Percentual);
     }
 }

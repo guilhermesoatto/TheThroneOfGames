@@ -30,7 +30,7 @@ public sealed class CatalogoTests(CustomWebApplicationFactory factory) : IClassF
     public async Task Catalogo_pagina_o_resultado()
     {
         var admin = await AdminAsync();
-        var genre = $"Genero {Guid.NewGuid():N}"[..40];
+        var genre = $"Genero {Guid.NewGuid():N}";
         foreach (var name in new[] { "C", "A", "B" })
             await CreateAsync(admin, $"{name} {genre}", genre, 10m);
         var url = $"/api/game?genre={Uri.EscapeDataString(genre)}&pageSize=2";

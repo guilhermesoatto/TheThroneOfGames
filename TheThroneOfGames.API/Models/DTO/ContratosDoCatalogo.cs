@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
+using TheThroneOfGames.Application.Catalogo;
 using TheThroneOfGames.Domain.Catalogo;
+using TheThroneOfGames.Domain.Shared;
 
 namespace TheThroneOfGames.API.Models.DTO;
 
@@ -30,6 +32,31 @@ public record GameResponse(
     public static GameResponse De(Jogo jogo) => new(
         jogo.Id, jogo.Nome, jogo.Genero, jogo.Fornecedor, jogo.Descricao, jogo.Preco.Valor, jogo.Disponivel,
         jogo.CriadoEm, jogo.AtualizadoEm);
+}
+
+/// <summary>Uma página de resultados.</summary>
+public record PageResponse<T>(IReadOnlyList<T> Items, int Page, int PageSize, int TotalItems, int TotalPages)
+{
+    public static PageResponse<T> De<TOrigem>(Pagina<TOrigem> pagina, Func<TOrigem, T> conversao) => new(
+        pagina.Itens.Select(conversao).ToList(), pagina.Paginacao.Numero, pagina.Paginacao.Tamanho,
+        pagina.TotalDeItens, pagina.TotalDePaginas);
+}
+
+/// <summary>Jogo como o usuário o vê: preço de lista e preço vigente.</summary>
+public record CatalogGameResponse(
+    Guid Id,
+    string Name,
+    string Genre,
+    string? Supplier,
+    string? Description,
+    decimal Price,
+    decimal CurrentPrice,
+    int? DiscountPercent,
+    Guid? PromotionId)
+{
+    public static CatalogGameResponse De(JogoComPreco item) => new(
+        item.Jogo.Id, item.Jogo.Nome, item.Jogo.Genero, item.Jogo.Fornecedor, item.Jogo.Descricao,
+        item.Jogo.Preco.Valor, item.Cotacao.Preco.Valor, item.Cotacao.DescontoPercentual, item.Cotacao.PromocaoId);
 }
 
 /// <summary>O alvo é a união de categorias (gêneros), fornecedores e jogos escolhidos.</summary>

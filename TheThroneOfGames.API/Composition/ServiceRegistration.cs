@@ -32,6 +32,7 @@ public static class ServiceRegistration
         services.AddScoped<AdminSeeder>();
         services.AddScoped<JogoService>();
         services.AddScoped<PromocaoService>();
+        services.AddScoped<CatalogoService>();
 
         // API
         services.AddHttpContextAccessor();

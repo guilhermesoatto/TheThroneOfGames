@@ -36,10 +36,10 @@ public sealed class RegrasDeDominioTests(CustomWebApplicationFactory factory) : 
         await admin.DeleteAsync($"/api/admin/game/{gameId}");
 
         var enable = await admin.PostAsync($"/api/admin/game/{gameId}/enable", content: null);
-        var catalog = await admin.GetFromJsonAsync<JsonElement>("/api/game");
+        var catalog = await admin.GetFromJsonAsync<JsonElement>("/api/game?pageSize=100");
 
         Assert.Equal(HttpStatusCode.NoContent, enable.StatusCode);
-        Assert.Contains(name, catalog.EnumerateArray().Select(g => g.GetProperty("name").GetString()));
+        Assert.Contains(name, catalog.GetProperty("items").EnumerateArray().Select(g => g.GetProperty("name").GetString()));
     }
 
     [Fact]
