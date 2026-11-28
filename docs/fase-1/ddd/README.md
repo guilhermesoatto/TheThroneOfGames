@@ -69,6 +69,21 @@ hotspot. Laranja tracejado indica uma recusa.
 
 ![Agregados](diagramas/08-agregados.svg)
 
+## Domain Storytelling (opcional)
+
+Duas histórias contam, com o vocabulário da linguagem ubíqua, como o sistema funciona nesta fase.
+Cada linha é uma frase, lida na ordem dos números: **quem** faz **o quê**, com **qual objeto de
+trabalho** e **para quem**. À direita fica a regra de negócio que vale naquela frase. As frases
+repetem as regras R1 a R18 e o Event Storming; não criam regra nova.
+
+### 9. Uma pessoa entra na plataforma
+
+![Domain Storytelling: entrada na plataforma](diagramas/09-ds-entrada-na-plataforma.svg)
+
+### 10. Um jogo chega à biblioteca
+
+![Domain Storytelling: do jogo à biblioteca](diagramas/10-ds-do-jogo-a-biblioteca.svg)
+
 ## Implementação
 
 | Item | Definição |
@@ -91,8 +106,8 @@ O vocabulário está na [linguagem ubíqua](linguagem-ubiqua.md).
 
 O enunciado pede "diagramas conforme apresentado na disciplina de DDD". **O material da disciplina
 não foi fornecido.** Foram usados Event Storming (visão geral, processo e design) e mapa de
-contexto. Se a disciplina pediu outro formato, ele precisa ser incluído. O Domain Storytelling,
-opcional, está previsto na etapa E8.
+contexto, além do Domain Storytelling, que é opcional. Se a disciplina pediu outro formato, ele
+precisa ser incluído.
 
 ## Como editar
 

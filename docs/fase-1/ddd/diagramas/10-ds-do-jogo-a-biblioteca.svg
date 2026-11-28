@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="858" viewBox="0 0 1520 858" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="ponta" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#455A64"/></marker></defs>
+<rect width="1520" height="858" fill="#FFFFFF"/>
+<text x="20" y="36.9" font-size="22" text-anchor="start" fill="#263238" font-weight="700">Domain Storytelling: um jogo chega à biblioteca</text>
+<text x="20" y="63.7" font-size="13" text-anchor="start" fill="#263238">Da publicação pelo Administrador à biblioteca de quem adquiriu. Cada linha é uma frase, na ordem dos números: quem faz o quê, com o quê e para quem.</text>
+<rect x="30" y="100" width="200" height="58" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<circle cx="51.0" cy="118.0" r="5.5" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M51.0,123.5 V136.0 M42.0,128.0 H60.0 M51.0,136.0 L44.0,147.0 M51.0,136.0 L58.0,147.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="147.0" y="134.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Administrador</text>
+<path d="M470,100 H746 L760,114 V158 H470 Z" fill="#FFFFFF" stroke="#455A64" stroke-width="1.4"/><path d="M746,100 V114 H760" fill="none" stroke="#455A64" stroke-width="1.4"/>
+<text x="615.0" y="133.7" font-size="13" text-anchor="middle" fill="#1B1B1B">Jogo: nome, gênero, fornecedor e preço</text>
+<rect x="930" y="100" width="200" height="58" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<rect x="939.0" y="118.0" width="24" height="17" rx="2" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M951.0,135.0 V141.0 M943.0,141.0 H959.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="1047.0" y="134.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Plataforma FCG</text>
+<text x="1160" y="133.3" font-size="12" text-anchor="start" fill="#263238">Nome único e preço de zero para cima (R8)</text>
+<rect x="30" y="186" width="200" height="58" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<circle cx="51.0" cy="204.0" r="5.5" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M51.0,209.5 V222.0 M42.0,214.0 H60.0 M51.0,222.0 L44.0,233.0 M51.0,222.0 L58.0,233.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="147.0" y="220.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Administrador</text>
+<path d="M470,186 H746 L760,200 V244 H470 Z" fill="#FFFFFF" stroke="#455A64" stroke-width="1.4"/><path d="M746,186 V200 H760" fill="none" stroke="#455A64" stroke-width="1.4"/>
+<text x="615.0" y="219.7" font-size="13" text-anchor="middle" fill="#1B1B1B">Promoção: desconto, vigência e alvo</text>
+<rect x="930" y="186" width="200" height="58" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<rect x="939.0" y="204.0" width="24" height="17" rx="2" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M951.0,221.0 V227.0 M943.0,227.0 H959.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="1047.0" y="220.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Plataforma FCG</text>
+<text x="1160" y="211.6" font-size="12" text-anchor="start" fill="#263238">De 1% a 90%, por categoria, fornecedor ou jogos</text>
+<text x="1160" y="227.0" font-size="12" text-anchor="start" fill="#263238">escolhidos (R6)</text>
+<rect x="30" y="272" width="200" height="58" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<circle cx="51.0" cy="290.0" r="5.5" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M51.0,295.5 V308.0 M42.0,300.0 H60.0 M51.0,308.0 L44.0,319.0 M51.0,308.0 L58.0,319.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="147.0" y="306.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário</text>
+<path d="M470,272 H746 L760,286 V330 H470 Z" fill="#FFFFFF" stroke="#455A64" stroke-width="1.4"/><path d="M746,272 V286 H760" fill="none" stroke="#455A64" stroke-width="1.4"/>
+<text x="615.0" y="305.7" font-size="13" text-anchor="middle" fill="#1B1B1B">Catálogo</text>
+<rect x="930" y="272" width="200" height="58" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<rect x="939.0" y="290.0" width="24" height="17" rx="2" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M951.0,307.0 V313.0 M943.0,313.0 H959.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="1047.0" y="306.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Plataforma FCG</text>
+<text x="1160" y="305.3" font-size="12" text-anchor="start" fill="#263238">Só aparecem jogos disponíveis</text>
+<rect x="30" y="358" width="200" height="58" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<rect x="39.0" y="376.0" width="24" height="17" rx="2" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M51.0,393.0 V399.0 M43.0,399.0 H59.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="147.0" y="392.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Plataforma FCG</text>
+<path d="M470,358 H746 L760,372 V416 H470 Z" fill="#FFFFFF" stroke="#455A64" stroke-width="1.4"/><path d="M746,358 V372 H760" fill="none" stroke="#455A64" stroke-width="1.4"/>
+<text x="615.0" y="391.7" font-size="13" text-anchor="middle" fill="#1B1B1B">Preço vigente de cada jogo</text>
+<rect x="930" y="358" width="200" height="58" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<circle cx="951.0" cy="376.0" r="5.5" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M951.0,381.5 V394.0 M942.0,386.0 H960.0 M951.0,394.0 L944.0,405.0 M951.0,394.0 L958.0,405.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="1047.0" y="392.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário</text>
+<text x="1160" y="391.3" font-size="12" text-anchor="start" fill="#263238">Vale o maior desconto, sem somar (R7)</text>
+<rect x="30" y="444" width="200" height="58" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<circle cx="51.0" cy="462.0" r="5.5" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M51.0,467.5 V480.0 M42.0,472.0 H60.0 M51.0,480.0 L44.0,491.0 M51.0,480.0 L58.0,491.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="147.0" y="478.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário</text>
+<path d="M470,444 H746 L760,458 V502 H470 Z" fill="#FFFFFF" stroke="#455A64" stroke-width="1.4"/><path d="M746,444 V458 H760" fill="none" stroke="#455A64" stroke-width="1.4"/>
+<text x="615.0" y="477.7" font-size="13" text-anchor="middle" fill="#1B1B1B">Jogo, pelo preço vigente</text>
+<rect x="930" y="444" width="200" height="58" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<rect x="939.0" y="462.0" width="24" height="17" rx="2" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M951.0,479.0 V485.0 M943.0,485.0 H959.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="1047.0" y="478.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Plataforma FCG</text>
+<text x="1160" y="469.6" font-size="12" text-anchor="start" fill="#263238">Sem pagamento (R3) e sem repetir (R4).</text>
+<text x="1160" y="485.0" font-size="12" text-anchor="start" fill="#263238">Administrador não adquire (R18)</text>
+<rect x="30" y="530" width="200" height="58" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<rect x="39.0" y="548.0" width="24" height="17" rx="2" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M51.0,565.0 V571.0 M43.0,571.0 H59.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="147.0" y="564.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Plataforma FCG</text>
+<path d="M470,530 H746 L760,544 V588 H470 Z" fill="#FFFFFF" stroke="#455A64" stroke-width="1.4"/><path d="M746,530 V544 H760" fill="none" stroke="#455A64" stroke-width="1.4"/>
+<text x="615.0" y="563.7" font-size="13" text-anchor="middle" fill="#1B1B1B">Item da biblioteca, com o preço pago</text>
+<rect x="930" y="530" width="200" height="58" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<circle cx="951.0" cy="548.0" r="5.5" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M951.0,553.5 V566.0 M942.0,558.0 H960.0 M951.0,566.0 L944.0,577.0 M951.0,566.0 L958.0,577.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="1047.0" y="564.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário</text>
+<text x="1160" y="563.3" font-size="12" text-anchor="start" fill="#263238">O preço pago não muda depois (R3)</text>
+<rect x="30" y="616" width="200" height="58" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<circle cx="51.0" cy="634.0" r="5.5" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M51.0,639.5 V652.0 M42.0,644.0 H60.0 M51.0,652.0 L44.0,663.0 M51.0,652.0 L58.0,663.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="147.0" y="650.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Usuário</text>
+<path d="M470,616 H746 L760,630 V674 H470 Z" fill="#FFFFFF" stroke="#455A64" stroke-width="1.4"/><path d="M746,616 V630 H760" fill="none" stroke="#455A64" stroke-width="1.4"/>
+<text x="615.0" y="649.7" font-size="13" text-anchor="middle" fill="#1B1B1B">Biblioteca</text>
+<rect x="930" y="616" width="200" height="58" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<rect x="939.0" y="634.0" width="24" height="17" rx="2" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M951.0,651.0 V657.0 M943.0,657.0 H959.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="1047.0" y="650.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Plataforma FCG</text>
+<text x="1160" y="649.3" font-size="12" text-anchor="start" fill="#263238">Só os próprios jogos</text>
+<rect x="30" y="702" width="200" height="58" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<circle cx="51.0" cy="720.0" r="5.5" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M51.0,725.5 V738.0 M42.0,730.0 H60.0 M51.0,738.0 L44.0,749.0 M51.0,738.0 L58.0,749.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="147.0" y="736.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Administrador</text>
+<path d="M470,702 H746 L760,716 V760 H470 Z" fill="#FFFFFF" stroke="#455A64" stroke-width="1.4"/><path d="M746,702 V716 H760" fill="none" stroke="#455A64" stroke-width="1.4"/>
+<text x="615.0" y="735.7" font-size="13" text-anchor="middle" fill="#1B1B1B">Jogo do catálogo</text>
+<rect x="930" y="702" width="200" height="58" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<rect x="939.0" y="720.0" width="24" height="17" rx="2" fill="none" stroke="#37474F" stroke-width="1.8"/><path d="M951.0,737.0 V743.0 M943.0,743.0 H959.0" fill="none" stroke="#37474F" stroke-width="1.8"/>
+<text x="1047.0" y="736.0" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Plataforma FCG</text>
+<text x="1160" y="727.6" font-size="12" text-anchor="start" fill="#263238">Nada é apagado: quem adquiriu continua com o jogo</text>
+<text x="1160" y="743.0" font-size="12" text-anchor="start" fill="#263238">(R5)</text>
+<rect x="30" y="802" width="20" height="18" rx="4" fill="#FFF9C4" stroke="#A68B00" stroke-width="1.4"/>
+<text x="56" y="815.3" font-size="12" text-anchor="start" fill="#263238">Ator: pessoa</text>
+<rect x="250" y="802" width="20" height="18" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<text x="276" y="815.3" font-size="12" text-anchor="start" fill="#263238">Ator: sistema</text>
+<path d="M470,802 H484.0 L490,808.0 V820 H470 Z" fill="#FFFFFF" stroke="#455A64" stroke-width="1.4"/><path d="M484.0,802 V808.0 H490" fill="none" stroke="#455A64" stroke-width="1.4"/>
+<text x="496" y="815.3" font-size="12" text-anchor="start" fill="#263238">Objeto de trabalho</text>
+<line x1="230.0" y1="129.0" x2="470.0" y2="129.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="760.0" y1="129.0" x2="930.0" y2="129.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="230.0" y1="215.0" x2="470.0" y2="215.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="760.0" y1="215.0" x2="930.0" y2="215.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="230.0" y1="301.0" x2="470.0" y2="301.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="760.0" y1="301.0" x2="930.0" y2="301.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="230.0" y1="387.0" x2="470.0" y2="387.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="760.0" y1="387.0" x2="930.0" y2="387.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="230.0" y1="473.0" x2="470.0" y2="473.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="760.0" y1="473.0" x2="930.0" y2="473.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="230.0" y1="559.0" x2="470.0" y2="559.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="760.0" y1="559.0" x2="930.0" y2="559.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="230.0" y1="645.0" x2="470.0" y2="645.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="760.0" y1="645.0" x2="930.0" y2="645.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="230.0" y1="731.0" x2="470.0" y2="731.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="760.0" y1="731.0" x2="930.0" y2="731.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<rect x="305.6" y="117.0" width="88.8" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="350.0" y="133.0" font-size="12" text-anchor="middle" fill="#263238">1. cadastra</text>
+<rect x="831.2" y="117.0" width="27.6" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="845.0" y="133.0" font-size="12" text-anchor="middle" fill="#263238">na</text>
+<rect x="319.2" y="203.0" width="61.6" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="350.0" y="219.0" font-size="12" text-anchor="middle" fill="#263238">2. cria</text>
+<rect x="831.2" y="203.0" width="27.6" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="845.0" y="219.0" font-size="12" text-anchor="middle" fill="#263238">na</text>
+<rect x="305.6" y="289.0" width="88.8" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="350.0" y="305.0" font-size="12" text-anchor="middle" fill="#263238">3. consulta</text>
+<rect x="831.2" y="289.0" width="27.6" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="845.0" y="305.0" font-size="12" text-anchor="middle" fill="#263238">na</text>
+<rect x="312.4" y="375.0" width="75.2" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="350.0" y="391.0" font-size="12" text-anchor="middle" fill="#263238">4. mostra</text>
+<rect x="831.2" y="375.0" width="27.6" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="845.0" y="391.0" font-size="12" text-anchor="middle" fill="#263238">ao</text>
+<rect x="309.0" y="461.0" width="82.0" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="350.0" y="477.0" font-size="12" text-anchor="middle" fill="#263238">5. adquire</text>
+<rect x="831.2" y="461.0" width="27.6" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="845.0" y="477.0" font-size="12" text-anchor="middle" fill="#263238">na</text>
+<rect x="312.4" y="547.0" width="75.2" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="350.0" y="563.0" font-size="12" text-anchor="middle" fill="#263238">6. guarda</text>
+<rect x="831.2" y="547.0" width="27.6" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="845.0" y="563.0" font-size="12" text-anchor="middle" fill="#263238">do</text>
+<rect x="305.6" y="633.0" width="88.8" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="350.0" y="649.0" font-size="12" text-anchor="middle" fill="#263238">7. consulta</text>
+<rect x="831.2" y="633.0" width="27.6" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="845.0" y="649.0" font-size="12" text-anchor="middle" fill="#263238">na</text>
+<rect x="312.4" y="719.0" width="75.2" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="350.0" y="735.0" font-size="12" text-anchor="middle" fill="#263238">8. exclui</text>
+<rect x="831.2" y="719.0" width="27.6" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
+<text x="845.0" y="735.0" font-size="12" text-anchor="middle" fill="#263238">na</text>
+</svg>

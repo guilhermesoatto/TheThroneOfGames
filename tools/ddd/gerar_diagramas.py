@@ -40,7 +40,12 @@ CORES = {
     "fronteira": ("none", "#546E7A", "#37474F"),
     "nota": ("#ECEFF1", "#78909C", "#1B1B1B"),
     "texto": ("none", "none", "#263238"),
+    # Domain Storytelling: atores (pessoa ou sistema) e objetos de trabalho.
+    "pessoa": ("#FFF9C4", "#A68B00", "#1B1B1B"),
+    "sistema": ("#E3F2FD", "#1565C0", "#1B1B1B"),
+    "documento": ("#FFFFFF", "#455A64", "#1B1B1B"),
 }
+LARGURA_DO_ICONE = 34
 LEGENDA = [("ator", "Ator"), ("leitura", "Modelo de leitura"), ("comando", "Comando"),
            ("agregado", "Agregado e regras"), ("evento", "Evento de domínio"),
            ("alternativo", "Evento alternativo (recusa)"), ("politica", "Política"),
@@ -286,10 +291,32 @@ def conferir_consistencia():
     print(f"Consistência ok: {len(no_tempo)} eventos, {len(modelo.HOTSPOTS)} hotspots")
 
 
+def quadro_historia(historia):
+    topo, altura_da_frase = 100, 86
+    rodape = topo + altura_da_frase * len(historia["frases"])
+    q = Quadro(historia["arquivo"], 1520, rodape + 70)
+    q.texto(20, 14, 1100, 30, historia["titulo"], fs=22, negrito=True)
+    q.texto(20, 48, 1450, 22, historia["subtitulo"] + " Cada linha é uma frase, na ordem dos números: "
+            "quem faz o quê, com o quê e para quem.", fs=13)
+    atores = historia["atores"]
+    for numero, (ator, atividade, objeto, preposicao, destino, regra) in enumerate(historia["frases"], 1):
+        y = topo + (numero - 1) * altura_da_frase
+        origem = q.forma(atores[ator], 30, y, 200, 58, ator, fs=14)
+        trabalho = q.forma("documento", 470, y, 290, 58, objeto, fs=13, negrito=False)
+        chegada = q.forma(atores[destino], 930, y, 200, 58, destino, fs=14)
+        q.seta(origem, trabalho, f"{numero}. {atividade}")
+        q.seta(trabalho, chegada, preposicao)
+        q.texto(1160, y + 6, 340, 46, regra, fs=12)
+    q.legenda(30, rodape + 14, itens=[("pessoa", "Ator: pessoa"), ("sistema", "Ator: sistema"),
+                                      ("documento", "Objeto de trabalho")], por_linha=3, largura=220)
+    return q
+
+
 def todos_os_quadros():
     conferir_consistencia()
     fluxos = [quadro_fluxo(f) for f in modelo.FLUXOS]
-    quadros = [quadro_big_picture(), *fluxos, quadro_contexto(), quadro_agregados()]
+    historias = [quadro_historia(h) for h in modelo.HISTORIAS]
+    quadros = [quadro_big_picture(), *fluxos, quadro_contexto(), quadro_agregados(), *historias]
     return sorted(quadros, key=lambda q: q.arquivo)
 
 
@@ -311,6 +338,26 @@ def ancora(origem, destino):
     return borda(origem, ocx, ocy, dcx, dcy), borda(destino, dcx, dcy, ocx, ocy)
 
 
+def folha_svg(f, fundo, borda):
+    """Folha com o canto dobrado: o objeto de trabalho do Domain Storytelling."""
+    x, y, w, h = f["x"], f["y"], f["w"], f["h"]
+    d = min(14, w / 3, h / 3)
+    return (f'<path d="M{x},{y} H{x + w - d} L{x + w},{y + d} V{y + h} H{x} Z" fill="{fundo}" '
+            f'stroke="{borda}" stroke-width="1.4"/>'
+            f'<path d="M{x + w - d},{y} V{y + d} H{x + w}" fill="none" stroke="{borda}" stroke-width="1.4"/>')
+
+
+def icone_svg(f):
+    cx, cy = f["x"] + LARGURA_DO_ICONE / 2 + 4, f["y"] + f["h"] / 2
+    traco = 'fill="none" stroke="#37474F" stroke-width="1.8"'
+    if f["tipo"] == "pessoa":
+        return (f'<circle cx="{cx}" cy="{cy - 11}" r="5.5" {traco}/>'
+                f'<path d="M{cx},{cy - 5.5} V{cy + 7} M{cx - 9},{cy - 1} H{cx + 9} '
+                f'M{cx},{cy + 7} L{cx - 7},{cy + 18} M{cx},{cy + 7} L{cx + 7},{cy + 18}" {traco}/>')
+    return (f'<rect x="{cx - 12}" y="{cy - 11}" width="24" height="17" rx="2" {traco}/>'
+            f'<path d="M{cx},{cy + 6} V{cy + 12} M{cx - 8},{cy + 12} H{cx + 8}" {traco}/>')
+
+
 def para_svg(q):
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{q.largura}" height="{q.altura}" '
          f'viewBox="0 0 {q.largura} {q.altura}" font-family="Segoe UI, Arial, sans-serif">',
@@ -319,11 +366,17 @@ def para_svg(q):
          f'<rect width="{q.largura}" height="{q.altura}" fill="#FFFFFF"/>']
     for f in q.formas:
         fundo, borda, cor_texto = CORES[f["tipo"]]
-        if f["tipo"] != "texto":
+        if f["tipo"] == "documento":
+            s.append(folha_svg(f, fundo, borda))
+        elif f["tipo"] != "texto":
             traco = ' stroke-dasharray="6 4"' if f["tracejado"] else ""
             espessura = 4 if f["destaque"] else 1.4
             s.append(f'<rect x="{f["x"]}" y="{f["y"]}" width="{f["w"]}" height="{f["h"]}" rx="4" '
                      f'fill="{fundo}" stroke="{borda}" stroke-width="{espessura}"{traco}/>')
+        # Atores com nome levam um ícone à esquerda; na legenda, sem nome, só a cor.
+        icone = f["tipo"] in ("pessoa", "sistema") and bool(f["titulo"])
+        if icone:
+            s.append(icone_svg(f))
         linhas = layout_texto(f)
         if not linhas:
             continue
@@ -336,7 +389,8 @@ def para_svg(q):
             if f["alinhamento"] == "esquerda":
                 x, ancoragem = f["x"] + (0 if f["tipo"] == "texto" else 12), "start"
             else:
-                x, ancoragem = f["x"] + f["w"] / 2, "middle"
+                recuo = LARGURA_DO_ICONE if icone else 0
+                x, ancoragem = f["x"] + recuo + (f["w"] - recuo) / 2, "middle"
             peso = ' font-weight="700"' if negrito else ""
             s.append(f'<text x="{x}" y="{y + fs:.1f}" font-size="{fs}" text-anchor="{ancoragem}" '
                      f'fill="{cor_texto}"{peso}>{escape(texto)}</text>')
@@ -380,6 +434,8 @@ def para_drawio(quadros):
                       f"verticalAlign={'top' if f['topo'] else 'middle'};spacing=6;")
             if f["tipo"] == "texto":
                 estilo = "text;" + estilo + "spacing=0;"
+            if f["tipo"] == "documento":
+                estilo = "shape=note;size=14;" + estilo
             if f["tracejado"]:
                 estilo += "dashed=1;"
             if f["destaque"]:

@@ -195,6 +195,55 @@ LINHA_DO_TEMPO = [
 # (faixa, coluna, hotspots)
 HOTSPOTS_NO_TEMPO = []
 
+# Domain Storytelling (opcional do enunciado). Cada frase é
+# (ator, atividade, objeto de trabalho, preposição, destinatário, regra que vale ali).
+HISTORIAS = [
+    {
+        "arquivo": "09-ds-entrada-na-plataforma",
+        "titulo": "Domain Storytelling: uma pessoa entra na plataforma",
+        "subtitulo": "Do cadastro ao primeiro acesso, como o sistema funciona nesta fase.",
+        "atores": {"Visitante": "pessoa", "Usuário": "pessoa", "Plataforma FCG": "sistema"},
+        "frases": [
+            ("Visitante", "informa", "Nome, e-mail e senha", "à", "Plataforma FCG",
+             "E-mail válido e único (R2) e senha forte"),
+            ("Plataforma FCG", "cria", "Conta pendente, de perfil Usuário", "para o", "Visitante",
+             "O cadastro público nunca cria um Administrador (R1)"),
+            ("Plataforma FCG", "entrega", "Token de ativação", "ao", "Visitante",
+             "Sem e-mail nesta fase: na demonstração, o token volta na resposta (R10)"),
+            ("Visitante", "apresenta", "Token de ativação", "à", "Plataforma FCG",
+             "Vale uma única vez (R9)"),
+            ("Plataforma FCG", "ativa", "Conta", "do", "Usuário",
+             "A partir daqui, o Visitante é um Usuário"),
+            ("Usuário", "informa", "E-mail e senha", "à", "Plataforma FCG",
+             "Só contas ativas entram"),
+            ("Plataforma FCG", "entrega", "Credencial de acesso (JWT)", "ao", "Usuário",
+             "Vale até 2 horas, mesmo que a conta mude depois (R12)"),
+        ],
+    },
+    {
+        "arquivo": "10-ds-do-jogo-a-biblioteca",
+        "titulo": "Domain Storytelling: um jogo chega à biblioteca",
+        "subtitulo": "Da publicação pelo Administrador à biblioteca de quem adquiriu.",
+        "atores": {"Administrador": "pessoa", "Usuário": "pessoa", "Plataforma FCG": "sistema"},
+        "frases": [
+            ("Administrador", "cadastra", "Jogo: nome, gênero, fornecedor e preço", "na",
+             "Plataforma FCG", "Nome único e preço de zero para cima (R8)"),
+            ("Administrador", "cria", "Promoção: desconto, vigência e alvo", "na", "Plataforma FCG",
+             "De 1% a 90%, por categoria, fornecedor ou jogos escolhidos (R6)"),
+            ("Usuário", "consulta", "Catálogo", "na", "Plataforma FCG", "Só aparecem jogos disponíveis"),
+            ("Plataforma FCG", "mostra", "Preço vigente de cada jogo", "ao", "Usuário",
+             "Vale o maior desconto, sem somar (R7)"),
+            ("Usuário", "adquire", "Jogo, pelo preço vigente", "na", "Plataforma FCG",
+             "Sem pagamento (R3) e sem repetir (R4). Administrador não adquire (R18)"),
+            ("Plataforma FCG", "guarda", "Item da biblioteca, com o preço pago", "do", "Usuário",
+             "O preço pago não muda depois (R3)"),
+            ("Usuário", "consulta", "Biblioteca", "na", "Plataforma FCG", "Só os próprios jogos"),
+            ("Administrador", "exclui", "Jogo do catálogo", "na", "Plataforma FCG",
+             "Nada é apagado: quem adquiriu continua com o jogo (R5)"),
+        ],
+    },
+]
+
 AGREGADOS = [
     {
         "nome": "Usuário",
