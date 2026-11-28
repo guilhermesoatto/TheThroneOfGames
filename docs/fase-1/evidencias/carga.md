@@ -6,7 +6,7 @@ A mistura é de 60% catálogo, 20% biblioteca, 10% aquisição, 7% login e 3% ca
 pausas de 0,5 a 1,5 s.
 
 **Ambiente:** gerador, API e banco na mesma máquina (12 CPUs lógicas, 16 GB). Os números servem para comparar versões, não para estimar a capacidade em
-produção. Commit medido: 6734348, 5d90655, be6425a, 44d6bd8, 07737d5.
+produção. Commit medido: 6734348, 5d90655, be6425a, b904e07, 44d6bd8, 07737d5.
 
 ## Resumo por perfil
 
@@ -14,8 +14,12 @@ produção. Commit medido: 6734348, 5d90655, be6425a, 44d6bd8, 07737d5.
 |---|---|---|---|---|---|---|---|---|---|---|
 | smoke | 1 | 30 | 0.00% | 100.00% | 42.9 ms | 14.9 ms | 33.7 ms | 0 | 0 | sim |
 | carga | 50 | 12291 | 0.00% | 100.00% | 13.1 ms | 16.5 ms | 32.7 ms | 0 | 0 | sim |
+| carga (final) | 50 | 12170 | 0.00% | 100.00% | 25.2 ms | 27.6 ms | 32.9 ms | 0 | 0 | sim |
+| carga (final-2) | 50 | 12280 | 0.00% | 100.00% | 12.0 ms | 15.7 ms | 31.7 ms | 0 | 0 | sim |
 | estresse | 300 | 82837 | 0.00% | 100.00% | 17.4 ms | 22.1 ms | 33.4 ms | 0 | 0 | sim |
+| estresse (final) | 300 | 82501 | 0.00% | 100.00% | 20.3 ms | 24.4 ms | 33.1 ms | 0 | 0 | sim |
 | pico | 200 | 9020 | 0.00% | 100.00% | 12.7 ms | 16.4 ms | 32.9 ms | 0 | 0 | sim |
+| pico (final) | 200 | 9115 | 0.00% | 100.00% | 9.0 ms | 11.4 ms | 32.0 ms | 0 | 0 | sim |
 | demonstracao | 50 | 3471 | 0.00% | 100.00% | 12.1 ms | 16.6 ms | 33.2 ms | 0 | 0 | sim |
 | demonstracao (grafana) | 50 | 3489 | 0.00% | 100.00% | 12.1 ms | 17.2 ms | 32.3 ms | 0 | 0 | sim |
 | demonstracao (mongo) | 50 | 3485 | 0.00% | 100.00% | 11.8 ms | 19.9 ms | 33.0 ms | 0 | 0 | sim |
@@ -47,6 +51,30 @@ Um 409 em uma aquisição repetida é a resposta correta e não conta como falha
 | `GET /api/library` | 5.4 ms | 11.3 ms | 15.8 ms | 42.0 ms | |
 | `GET /api/library/available` | 8.3 ms | 24.6 ms | 32.5 ms | 60.6 ms | |
 
+### carga (final)
+
+| Operação | Mediana | p95 | p99 | Máximo | Meta de p95 |
+|---|---|---|---|---|---|
+| leitura | 13.3 ms | 25.2 ms | 32.5 ms | 87.2 ms | < 300 ms |
+| aquisição | 18.4 ms | 27.6 ms | 34.4 ms | 51.5 ms | < 500 ms |
+| login | 25.4 ms | 32.9 ms | 36.3 ms | 57.3 ms | < 800 ms |
+| cadastro e ativação | 19.2 ms | 36.2 ms | 41.8 ms | 54.7 ms | sem meta |
+| `GET /api/game` | 14.8 ms | 22.4 ms | 28.4 ms | 87.2 ms | |
+| `GET /api/library` | 9.1 ms | 13.0 ms | 16.3 ms | 62.4 ms | |
+| `GET /api/library/available` | 24.1 ms | 35.8 ms | 45.1 ms | 56.8 ms | |
+
+### carga (final-2)
+
+| Operação | Mediana | p95 | p99 | Máximo | Meta de p95 |
+|---|---|---|---|---|---|
+| leitura | 5.5 ms | 12.0 ms | 20.0 ms | 96.9 ms | < 300 ms |
+| aquisição | 7.4 ms | 15.7 ms | 23.9 ms | 27.9 ms | < 500 ms |
+| login | 28.5 ms | 31.7 ms | 34.2 ms | 48.5 ms | < 800 ms |
+| cadastro e ativação | 16.7 ms | 32.3 ms | 36.0 ms | 47.6 ms | sem meta |
+| `GET /api/game` | 5.6 ms | 12.8 ms | 19.2 ms | 96.9 ms | |
+| `GET /api/library` | 3.5 ms | 8.4 ms | 11.4 ms | 72.0 ms | |
+| `GET /api/library/available` | 7.8 ms | 24.4 ms | 31.3 ms | 60.9 ms | |
+
 ### estresse
 
 | Operação | Mediana | p95 | p99 | Máximo | Meta de p95 |
@@ -59,6 +87,18 @@ Um 409 em uma aquisição repetida é a resposta correta e não conta como falha
 | `GET /api/library` | 5.3 ms | 14.1 ms | 20.6 ms | 41.1 ms | |
 | `GET /api/library/available` | 8.3 ms | 30.1 ms | 41.7 ms | 60.7 ms | |
 
+### estresse (final)
+
+| Operação | Mediana | p95 | p99 | Máximo | Meta de p95 |
+|---|---|---|---|---|---|
+| leitura | 5.6 ms | 20.3 ms | 28.7 ms | 76.9 ms | < 300 ms |
+| aquisição | 9.5 ms | 24.4 ms | 31.6 ms | 61.7 ms | < 500 ms |
+| login | 24.6 ms | 33.1 ms | 37.6 ms | 45.6 ms | < 800 ms |
+| cadastro e ativação | 16.2 ms | 33.4 ms | 39.5 ms | 54.3 ms | sem meta |
+| `GET /api/game` | 5.6 ms | 19.4 ms | 25.4 ms | 55.3 ms | |
+| `GET /api/library` | 3.5 ms | 11.7 ms | 16.0 ms | 75.4 ms | |
+| `GET /api/library/available` | 10.8 ms | 31.7 ms | 41.7 ms | 76.9 ms | |
+
 ### pico
 
 | Operação | Mediana | p95 | p99 | Máximo | Meta de p95 |
@@ -70,6 +110,18 @@ Um 409 em uma aquisição repetida é a resposta correta e não conta como falha
 | `GET /api/game` | 5.5 ms | 13.2 ms | 21.2 ms | 102 ms | |
 | `GET /api/library` | 4.0 ms | 9.1 ms | 13.4 ms | 69.5 ms | |
 | `GET /api/library/available` | 6.9 ms | 19.6 ms | 27.3 ms | 62.8 ms | |
+
+### pico (final)
+
+| Operação | Mediana | p95 | p99 | Máximo | Meta de p95 |
+|---|---|---|---|---|---|
+| leitura | 5.0 ms | 9.0 ms | 15.9 ms | 90.4 ms | < 300 ms |
+| aquisição | 6.3 ms | 11.4 ms | 22.8 ms | 45.6 ms | < 500 ms |
+| login | 26.6 ms | 32.0 ms | 36.2 ms | 48.1 ms | < 800 ms |
+| cadastro e ativação | 15.7 ms | 31.6 ms | 35.1 ms | 53.0 ms | sem meta |
+| `GET /api/game` | 5.1 ms | 9.1 ms | 15.6 ms | 90.4 ms | |
+| `GET /api/library` | 3.0 ms | 5.5 ms | 9.7 ms | 68.9 ms | |
+| `GET /api/library/available` | 6.4 ms | 12.9 ms | 25.7 ms | 59.9 ms | |
 
 ### demonstracao
 

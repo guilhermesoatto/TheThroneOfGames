@@ -179,12 +179,12 @@
       "planPhase": "C",
       "phase": "3-infrastructure",
       "description": "Roteiro de uso pelo Swagger (Playwright) e teste de carga com k6, com linha de base.",
-      "status": "not-started",
-      "passes": false,
-      "testCommand": "a definir na etapa",
+      "status": "done",
+      "passes": true,
+      "testCommand": "cd tools && node fase1/uso-swagger.js && node fase1/carga.js todos",
       "artifacts": [
         "tools",
-        "docs/fase-1/carga"
+        "docs/fase-1/evidencias"
       ]
     },
     {
@@ -192,8 +192,8 @@
       "planPhase": "C",
       "phase": "3-infrastructure",
       "description": "Opcionais: Dapper, GraphQL, MongoDB como registro de eventos e Domain Storytelling; carga comparativa.",
-      "status": "not-started",
-      "passes": false,
+      "status": "done",
+      "passes": true,
       "testCommand": "dotnet test TheThroneOfGames.sln",
       "artifacts": [
         "TheThroneOfGames.Infrastructure",

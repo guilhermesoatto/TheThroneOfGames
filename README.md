@@ -42,6 +42,60 @@ temporário `fcg_it_*` e o apagam no final. Exemplo com SQL Express local (ajust
 $env:INTEGRATION_DB_CONNECTION = "Server=localhost\SQLEXPRESS;Integrated Security=True;TrustServerCertificate=true;Encrypt=false"
 ```
 
+Os testes do registro de eventos também usam um MongoDB, indicado em `INTEGRATION_MONGO_CONNECTION`
+(padrão: `mongodb://localhost:27017`). Um contêiner descartável, que responde só neste computador:
+
+```powershell
+docker run -d --rm --name fcg-mongo-teste -p 127.0.0.1:27017:27017 mongo:8.0
+```
+
+## Opcionais
+
+| Opcional | Como usar |
+|---|---|
+| **Dapper** | A consulta da biblioteca usa EF Core por padrão. `Biblioteca:Consulta=Dapper` troca para a versão em Dapper. [Comparação de desempenho](docs/fase-1/evidencias/carga.md) |
+| **GraphQL** | `POST /graphql`, somente leitura, com o mesmo JWT. A tela `/graphql-ui` liga em desenvolvimento ou com `GraphQL:Ide=true`. Nela, informe o token em **Connection Settings → Authorization → Bearer**; `GraphQL:EnderecoDaTela` deve ter o endereço completo do `/graphql` |
+| **MongoDB** | `Mongo:ConnectionString` liga a cópia dos eventos de domínio. No `docker compose`, defina `MONGO_PASSWORD` no `.env`. [Estrutura](docs/fase-1/evidencias/mongodb.md) |
+| **Domain Storytelling** | No [documento de domínio](docs/fase-1/ddd/README.md) |
+
+Exemplo de consulta GraphQL:
+
+```graphql
+{ games(genre: "RPG", pageSize: 5) { totalItems items { name price currentPrice } } }
+```
+
+## Simulação de uso e teste de carga
+
+Precisam de .NET, Node, um SQL Server com autenticação do Windows (ou `FCG_SQL_USER` e
+`FCG_SQL_PASSWORD`) e do `sqlcmd`. Cada execução sobe a API em Release num banco novo, com a chave
+JWT e a senha do administrador geradas na hora, e apaga o banco ao terminar. Informe a instância em
+`FCG_SQL_SERVER` (padrão: `localhost\SQLEXPRESS`).
+
+```powershell
+cd tools; npm ci; npx playwright install chromium
+```
+
+Os 15 passos pelo Swagger UI ([último resultado](docs/fase-1/evidencias/uso-swagger.md)):
+
+```powershell
+node fase1/uso-swagger.js --visivel
+```
+
+Carga com o [k6](https://k6.io) 2.4.0, no `PATH` ou em `K6_PATH`. Os perfis são `smoke`, `carga`,
+`estresse`, `pico`, `demonstracao`, `concorrencia` e `todos`:
+
+```powershell
+node fase1/carga.js smoke
+```
+
+Com o painel no Grafana. Precisa do Docker e das imagens `prom/prometheus:latest` e
+`grafana/grafana:10.2.0`, que o comando não baixa sozinho. Para abrir o painel no navegador, defina
+antes `GF_SECURITY_ADMIN_PASSWORD` e entre como `admin`:
+
+```powershell
+node fase1/carga.js demonstracao --manter-grafana
+```
+
 ---
 
 # Fase 2 (Monolito) — conteúdo anterior

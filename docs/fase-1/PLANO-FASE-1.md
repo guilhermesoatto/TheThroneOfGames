@@ -378,6 +378,70 @@ As seções 1, 3 e 4 e o anexo abaixo registram o **diagnóstico inicial**, ante
 
 ---
 
+## Resultado da Fase C (E7 e E8)
+
+| Item | Resultado |
+|---|---|
+| Uso pelo Swagger | 15 de 15 passos pelo **Try it out**, com **Authorize** e a linha do log encontrada pelo correlation id ([evidência](evidencias/uso-swagger.md)). O cadastro válido responde 200, e não 201 como o plano previa |
+| Carga | Todos os perfis dentro das metas, sem falhas, duplicatas, 5xx ou erros no log. No estresse, com 300 usuários virtuais, foram mais de 82 mil pedidos. **O ponto de degradação não foi alcançado até 300** ([evidência](evidencias/carga.md)) |
+| Disputa | 10 rodadas de 20 pedidos simultâneos: uma aquisição e 19 respostas 409 em cada uma, sem duplicatas |
+| Painel | Prometheus e Grafana próprios do teste (`docker-compose.carga.yml`), observando a API no computador ([imagem](evidencias/painel-demonstracao-grafana.png)). Sem acesso anônimo: no Grafana 10.2, ele não enxerga painéis carregados por arquivo |
+| Dapper | A consulta da biblioteca existe em EF Core (padrão) e em Dapper (`Biblioteca:Consulta`), e um teste com SQL Server exige o mesmo resultado das duas |
+| GraphQL | Catálogo somente leitura, com o mesmo caso de uso, o mesmo JWT e filtros combináveis. A consulta abusiva é recusada sem executar. A tela e a leitura do esquema só ligam em desenvolvimento ou por configuração, sem CDN e sem telemetria |
+| MongoDB | Cópia dos eventos de domínio, em segundo plano: a API funciona sem o Mongo e não espera por ele. Sob carga, 1.793 aquisições no SQL Server e 1.793 eventos no Mongo, nenhum com e-mail ([estrutura](evidencias/mongodb.md)) |
+| Domain Storytelling | Duas histórias, no [documento de domínio](ddd/README.md) |
+| Testes | 273 passam: 93 de domínio, 38 de aplicação, 12 de infraestrutura, 9 de arquitetura, 94 da API (com BDD e GraphQL) e 27 de integração, em SQL Server e MongoDB |
+| Verificações | Lint sem diferenças, compilação sem avisos, auditorias do NuGet e do npm sem vulnerabilidades, modelo igual às migrations |
+
+### Consulta da biblioteca (F8)
+
+Somente `GET /api/library`, com 20 usuários virtuais sem pausa por 60 s e bibliotecas de 50 jogos.
+
+| Versão | Pedidos por segundo | p95 |
+|---|---|---|
+| Antes: pelos agregados, em duas consultas (versão da E5) | 1.775 | 19,7 ms |
+| EF Core com um JOIN só das colunas usadas (**padrão**) | 2.346 a 2.578 | 13,0 a 14,0 ms |
+| Dapper | 3.041 a 3.212 | 10,2 a 10,8 ms |
+
+EF e Dapper foram medidos duas vezes cada, alternados; o "antes", uma vez. Pela média das duas rodadas,
+a nova consulta em EF rende cerca de 39% mais pedidos que a anterior, e o Dapper, cerca de 27% mais que
+o EF. O Dapper exige um SQL mantido à mão, que só funciona no SQL Server; por isso o padrão continua o EF. **A F8 original, que carregava as
+tabelas inteiras, não tem medição sob carga:** na Fase 2, só os testes chamavam essas consultas.
+
+### Carga repetida com o código final
+
+| Perfil | p95 de leitura na linha de base | p95 de leitura no código final |
+|---|---|---|
+| carga | 13,1 ms | 25,2 ms e, na repetição, 12,0 ms |
+| estresse | 17,4 ms | 20,3 ms |
+| pico | 12,7 ms | 9,0 ms |
+
+No uso misto **não há diferença consistente**: a variação entre execuções na mesma máquina chega a
+13 ms, e todos os valores ficam muito abaixo da meta de 300 ms. O efeito da E8 aparece no teste
+isolado da biblioteca.
+
+### Corrigido durante a fase
+
+- A mensagem de senha fraca não ligava o último item com "e".
+- A regra do `.gitignore` para a chave do Google Cloud estava em UTF-16 e não valia. Nenhum commit
+  tem um arquivo com esse nome.
+- A tela do GraphQL transformava o endereço relativo em `https://graphql` ao salvar as configurações.
+- O pacote do HotChocolate acrescentava um `using` global que causava conflito de nomes no código do
+  Swagger; ele foi desligado.
+
+### Dependências novas
+
+Dapper 2.1.100 (Apache-2.0), HotChocolate.AspNetCore 16.7.7 (MIT) e MongoDB.Driver 3.14.1
+(Apache-2.0). A tela do GraphQL, `ChilliCream.Nitro.App`, vem junto com o HotChocolate e usa a
+**ChilliCream License 1.0**: o uso é gratuito, mas não é código aberto. O driver do MongoDB que já
+estava no computador (3.4.0) traz uma dependência com vulnerabilidade alta, por isso a versão nova.
+
+**Não verificado:** `docker compose up` do ambiente completo (as imagens da API e do SQL Server não
+foram baixadas), o painel do ambiente completo e o GitHub Actions (nada foi enviado ao remoto; o job
+de integração ganhou um MongoDB).
+
+---
+
 ## Anexo: o que foi verificado
 
 | Verificação | Resultado |
