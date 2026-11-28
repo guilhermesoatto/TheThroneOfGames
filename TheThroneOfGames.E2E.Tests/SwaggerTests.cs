@@ -1,0 +1,89 @@
+using System.Net.Http.Json;
+using System.Text.Json;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Xunit;
+
+namespace TheThroneOfGames.E2E.Tests;
+
+/// <summary>O contrato publicado no Swagger.</summary>
+public sealed class SwaggerTests(CustomWebApplicationFactory factory) : IClassFixture<CustomWebApplicationFactory>
+{
+    private static readonly string[] AnonymousRoutes =
+    [
+        "post /api/usuario/pre-register", "post /api/usuario/activate", "get /api/usuario/activate",
+        "post /api/usuario/login", "get /api/usuario/public-info"
+    ];
+
+    private async Task<JsonElement> DocumentAsync()
+    {
+        var client = factory.WithWebHostBuilder(builder => builder.UseSetting("Swagger:Enabled", "true"))
+            .CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        return await client.GetFromJsonAsync<JsonElement>("/swagger/v1/swagger.json");
+    }
+
+    private static IEnumerable<(string Route, JsonElement Operation)> Operations(JsonElement document) =>
+        from path in document.GetProperty("paths").EnumerateObject()
+        from method in path.Value.EnumerateObject()
+        select ($"{method.Name} {path.Name}", method.Value);
+
+    [Fact]
+    public async Task Documento_identifica_a_api_sem_textos_de_modelo()
+    {
+        var info = (await DocumentAsync()).GetProperty("info");
+
+        Assert.Equal("FIAP Cloud Games API", info.GetProperty("title").GetString());
+        var text = info.ToString();
+        Assert.DoesNotContain("Minimal", text);
+        Assert.DoesNotContain("seu.email", text);
+        Assert.DoesNotContain("example.com", text);
+    }
+
+    [Fact]
+    public async Task Toda_rota_tem_resumo_e_caminho_em_minusculas()
+    {
+        var operations = Operations(await DocumentAsync()).ToList();
+
+        Assert.NotEmpty(operations);
+        var withoutSummary = operations
+            .Where(o => !o.Operation.TryGetProperty("summary", out var s) || string.IsNullOrWhiteSpace(s.GetString()))
+            .Select(o => o.Route).ToList();
+        Assert.True(withoutSummary.Count == 0, "Sem resumo: " + string.Join(", ", withoutSummary));
+        var upperCase = operations
+            .Select(o => o.Route.Split(' ')[1].Split('{')[0])
+            .Where(path => path != path.ToLowerInvariant()).Distinct().ToList();
+        Assert.True(upperCase.Count == 0, "Com maiúsculas: " + string.Join(", ", upperCase));
+    }
+
+    [Fact]
+    public async Task So_as_rotas_protegidas_pedem_o_token_e_documentam_401()
+    {
+        var wrong = new List<string>();
+        foreach (var (route, operation) in Operations(await DocumentAsync()))
+        {
+            var requiresToken = operation.TryGetProperty("security", out var security) && security.GetArrayLength() > 0;
+            var documents401 = operation.GetProperty("responses").TryGetProperty("401", out _);
+            var anonymous = AnonymousRoutes.Contains(route);
+            if (requiresToken == anonymous || (!anonymous && !documents401))
+                wrong.Add(route);
+        }
+
+        Assert.True(wrong.Count == 0, "Segurança incorreta: " + string.Join(", ", wrong));
+    }
+
+    [Theory]
+    [InlineData("PreRegisterRequest", "password")]
+    [InlineData("LoginRequest", "email")]
+    [InlineData("GameRequest", "supplier")]
+    [InlineData("PromotionRequest", "discountPercent")]
+    [InlineData("AdminCreateUserRequest", "role")]
+    [InlineData("ProfileUpdateRequest", "name")]
+    [InlineData("UserRoleRequest", "role")]
+    public async Task Corpos_de_requisicao_tem_exemplo_preenchido(string schema, string property)
+    {
+        var definition = (await DocumentAsync()).GetProperty("components").GetProperty("schemas").GetProperty(schema);
+
+        Assert.True(definition.TryGetProperty("example", out var example), $"{schema} sem exemplo");
+        Assert.True(example.TryGetProperty(property, out _), $"o exemplo de {schema} não tem {property}");
+    }
+}
