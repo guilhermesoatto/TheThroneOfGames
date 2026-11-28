@@ -1,6 +1,6 @@
 # language: pt
-# Aprovado pelo Domain Expert em 27/11/2026. Na etapa E5 estes cenários viram testes
-# executáveis com Reqnroll.
+# Aprovado pelo Domain Expert em 27/11/2026. Executados com Reqnroll contra a API em memória
+# (passos em Steps/BibliotecaSteps.cs).
 # Regras cobertas: R3, R4, R5, R6, R7, R15 e R18.
 
 Funcionalidade: Biblioteca de jogos adquiridos
