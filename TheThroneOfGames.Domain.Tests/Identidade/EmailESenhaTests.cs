@@ -63,6 +63,15 @@ public class SenhaTests
     }
 
     [TestMethod]
+    [DataRow("1234!!!!", "A senha precisa de uma letra.")]
+    [DataRow("12345678", "A senha precisa de uma letra e um caractere especial.")]
+    [DataRow("abc", "A senha precisa de pelo menos 8 caracteres, um número e um caractere especial.")]
+    public void Criar_ComSenhaFraca_DeveEscreverUmaFraseCompleta(string senha, string mensagem)
+    {
+        Assert.AreEqual(mensagem, Senha.Criar(senha).Error.Message);
+    }
+
+    [TestMethod]
     public void ToString_NaoDeveRevelarASenha() // nunca vai para o log
     {
         var senha = Senha.Criar("Str0ng!Pass").Value;
