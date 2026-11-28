@@ -1,7 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
@@ -66,7 +65,10 @@ public sealed class GraphQlTests(CustomWebApplicationFactory factory) : IClassFi
         var now = DateTimeOffset.UtcNow;
         var promotion = await admin.PostAsJsonAsync("/api/admin/promotion", new
         {
-            title = $"GraphQL {tag}", discountPercent = 25, startsAt = now.AddDays(-1), endsAt = now.AddDays(1),
+            title = $"GraphQL {tag}",
+            discountPercent = 25,
+            startsAt = now.AddDays(-1),
+            endsAt = now.AddDays(1),
             gameIds = new[] { gameId }
         });
         Assert.Equal(HttpStatusCode.Created, promotion.StatusCode);
