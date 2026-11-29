@@ -270,7 +270,7 @@ node fase1/carga.js demonstracao --manter-grafana
 | `TheThroneOfGames.Domain` | Agregados, Value Objects, eventos e regras |
 | `TheThroneOfGames.Infrastructure` | EF Core, Dapper, MongoDB e segurança |
 | `TheThroneOfGames.*.Tests` | Os seis projetos de teste |
-| `docs/fase-1` | [Plano e resultados](docs/fase-1/PLANO-FASE-1.md), domínio e evidências |
+| `docs/fase-1` | [Plano e resultados](docs/fase-1/PLANO-FASE-1.md), domínio, evidências e [roteiro do vídeo](docs/fase-1/video/ROTEIRO.md) |
 | `docs/ai` | PRD, decisões de arquitetura (ADRs) e contexto do projeto |
-| `tools` | Diagramas, simulação de uso e carga |
+| `tools` | Diagramas, simulação de uso, carga, vídeo e relatório de entrega |
 | `monitoring` | Prometheus e painéis do Grafana |

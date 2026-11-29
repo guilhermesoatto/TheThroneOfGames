@@ -23,8 +23,9 @@ Logs:     Serilog (JSON) + correlation id | Métricas: prometheus-net | Tracing:
 - **Fase A do plano:** concluída e **aprovada** em 2026-11-27 (ADR-007)
 - **Fase B do plano:** concluída e **aprovada** em 2026-11-27 (ADR-008 e ADR-009). 249 testes passam
 - **Fase C do plano:** concluída e **aprovada** em 2026-11-28 (ADR-010 e ADR-011). 273 testes passam
-- **Fase D do plano:** em andamento (E9: documentação e README; E10: vídeo e relatório)
+- **Fase D do plano:** concluída em 2026-11-29, **aguardando aprovação** (E9: documentação; E10: vídeo e relatório). Falta o link do vídeo no relatório
 - **Uso e carga:** `tools/fase1/` (Swagger com Playwright; k6 e Grafana); resultados em `docs/fase-1/evidencias/`
+- **Vídeo:** `node fase1/video/gravar.js [--com-docker]`, dentro de `tools/`; roteiro em `docs/fase-1/video/ROTEIRO.md`. O MP4 fica em `docs/videos/`, fora do Git
 - **Migrations:** 7. A última, `DomainModel`, foi **escrita à mão**; um teste compara o esquema com o do modelo
 - **Camadas:** API -> Infrastructure -> Application -> Domain (testado em `TheThroneOfGames.Architecture.Tests`)
 

@@ -205,8 +205,8 @@
       "planPhase": "D",
       "phase": "7-observability",
       "description": "Documentação DDD final e README novo, validado em clone limpo.",
-      "status": "not-started",
-      "passes": false,
+      "status": "done",
+      "passes": true,
       "testCommand": "validação manual em clone limpo",
       "artifacts": [
         "README.md",
@@ -218,11 +218,13 @@
       "planPhase": "D",
       "phase": "7-observability",
       "description": "Roteiro, vídeo com voz simulada abaixo de 15:00, legendas e relatório de entrega em PDF.",
-      "status": "not-started",
-      "passes": false,
+      "status": "done",
+      "passes": true,
       "testCommand": "ffprobe do vídeo final",
       "artifacts": [
-        "docs/fase-1/video"
+        "docs/fase-1/video",
+        "tools/fase1/video",
+        "tools/generate-relatorio.js"
       ]
     }
   ],

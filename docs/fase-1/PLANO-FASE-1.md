@@ -444,6 +444,84 @@ de integração ganhou um MongoDB).
 
 ---
 
+## Resultado da Fase D (E9 e E10, 29/11/2026)
+
+**Aguardando a aprovação do Domain Expert (Aprovação 4).**
+
+| Item | Resultado |
+|---|---|
+| Documentação (E9) | README novo, quadro das camadas, MongoDB no mapa de contexto. Documentos de outras fases foram para `docs/fases-anteriores` |
+| Clone limpo | Seguindo só o README, em um banco novo: 14 de 14 passos do primeiro acesso, 246 testes sem serviços, 15 de 15 passos pelo Swagger e 24 testes de integração sem MongoDB |
+| Testes | 273 passam, com SQL Server e MongoDB reais, executados na gravação final. Cobertura de linhas: Domain 96%, Application 96,2%, Infrastructure 95,2% e API 98% |
+| Vídeo (E10) | **11 min 2 s**, 1920 x 1080, voz sintética, 49 falas e legendas. Grava só a área do navegador ([roteiro](video/ROTEIRO.md)). O MP4 e o `.srt` ficam em `docs/videos`, fora do Git |
+| Relatório | `tools/generate-relatorio.js --phase=1` gera o PDF. **O link do vídeo ainda está pendente** |
+| Verificações | Auditorias do NuGet e do npm sem vulnerabilidades e formatação sem diferenças |
+| Imagens (M-08) | As duas imagens do `Dockerfile` da API estão fixadas por digest. Foi removido o `Dockerfile` da raiz, que não era usado e rodava como root, junto com a etapa dele na CI; o compose deixou de instalar plugins do Grafana ao subir |
+
+**No vídeo:** a carga roda ao vivo no Grafana (perfil de demonstração, dentro das metas, sem
+duplicatas, 5xx ou erros no log), e os documentos do MongoDB são lidos na hora. Somam 36 s os
+trechos sem fala acima de 4 s; o maior tem 12 s, enquanto o teste de carga termina.
+
+| Cena | Início |
+|---|---|
+| Abertura | 00:00 |
+| Event Storming e linguagem ubíqua | 00:35 |
+| Arquitetura e código | 02:03 |
+| Persistência com EF Core | 02:57 |
+| Uso pelo Swagger | 03:22 |
+| Erros e logs | 05:40 |
+| Testes, BDD e TDD | 06:08 |
+| Teste de carga | 06:59 |
+| GraphQL, Dapper, MongoDB e Domain Storytelling | 09:22 |
+| Encerramento | 10:44 |
+
+### Carga com o código da entrega
+
+| Perfil | VUs (máx.) | Pedidos | p95 de leitura | p95 de aquisição |
+|---|---|---|---|---|
+| carga | 50 | 12.249 | 14,0 ms | 19,8 ms |
+| estresse | 300 | 82.770 | 11,9 ms | 17,8 ms |
+| pico | 200 | 9.054 | 8,2 ms | 10,5 ms |
+| demonstração | 50 | 3.485 | 11,5 ms | 17,2 ms |
+
+Também passaram o `smoke` e a disputa pela mesma aquisição (uma aquisição por rodada, nas 10
+rodadas). Não houve falhas, duplicatas nem respostas 5xx, e até 300 usuários virtuais a degradação
+não foi alcançada. Imagens do Grafana: [estresse](evidencias/painel-estresse-entrega.png) e
+[demonstração](evidencias/painel-demonstracao-entrega.png). Todas as rodadas estão no
+[relatório de carga](evidencias/carga.md).
+
+### Documentação conferida
+
+- 46 links locais em 44 documentos, sem nenhum quebrado.
+- Configurações, porta local, validade do JWT, limite por página e contagem de cenários BDD conferem
+  com o código.
+- Nos 18 documentos gravados no MongoDB durante o vídeo, os campos e os índices são os descritos, e
+  não há e-mail, nome nem token.
+- O arquivo do `docker compose` completo não tem erro de configuração.
+
+### Corrigido durante a fase
+
+- O README indicava a pasta errada para as migrations.
+- O relatório de carga mostrava "0.0 ms" para uma operação sem amostra e repetia o título da disputa.
+- O Grafana desenhava um ponto a cada 15 s, embora a API seja coletada a cada 5 s.
+
+### Segredos no histórico
+
+Os commits ainda não enviados ao GitHub não têm segredos reais: só referências a variáveis e
+valores descartáveis de teste. **Senhas de desenvolvimento e chaves JWT de fases anteriores estão em
+commits antigos, em branches que já estão no GitHub.** Considere esses valores expostos e troque-os
+onde ainda forem usados. Reescrever o histórico não foi feito.
+
+**Não verificado:** a construção da imagem da API e o `docker compose up` completo (as imagens do SQL
+Server e do .NET não foram baixadas) e o GitHub Actions (nada foi enviado ao remoto).
+
+**Pendente com o Domain Expert:** conferir grupo, nome e usuário do Discord no relatório; publicar o
+vídeo e informar o link; autorizar o envio da branch ao GitHub, de que os links do relatório
+dependem; prazo, material da disciplina de DDD e confirmação, no Discord, do .NET 10 e da voz
+sintética.
+
+---
+
 ## Anexo: o que foi verificado
 
 | Verificação | Resultado |
