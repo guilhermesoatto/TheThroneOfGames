@@ -510,18 +510,27 @@ não foi alcançada. Imagens do Grafana: [estresse](evidencias/painel-estresse-e
 
 ### Segredos no histórico
 
-Os commits ainda não enviados ao GitHub não têm segredos reais: só referências a variáveis e
-valores descartáveis de teste. **Senhas de desenvolvimento e chaves JWT de fases anteriores estão em
-commits antigos, em branches que já estão no GitHub.** Considere esses valores expostos e troque-os
-onde ainda forem usados. Reescrever o histórico não foi feito.
+Os 83 commits desta entrega foram varridos antes do envio e não têm segredos reais: só referências a
+variáveis e valores descartáveis de teste. **Senhas de desenvolvimento e chaves JWT de fases
+anteriores estão em commits antigos, em branches que já estavam no GitHub.** Considere esses valores
+expostos e troque-os onde ainda forem usados. Reescrever o histórico não foi feito.
+
+### Envio ao GitHub (29/11/2026)
+
+A pedido do Domain Expert, a branch `release/fase-1-monolito` foi enviada. O repositório é público,
+e os links de documentação e de repositório do relatório abrem sem login. No commit `ed081ae`, os
+[8 jobs da CI passaram](https://github.com/guilhermesoatto/TheThroneOfGames/actions/runs/46303065368):
+build, formatação, testes unitários, composição e métricas, integração com SQL Server e MongoDB,
+E2E, segurança e CodeQL.
 
 **Não verificado:** a construção da imagem da API e o `docker compose up` completo (as imagens do SQL
-Server e do .NET não foram baixadas) e o GitHub Actions (nada foi enviado ao remoto).
+Server e do .NET não foram baixadas) e os alertas do CodeQL, que só aparecem para quem tem acesso à
+aba Security.
 
 **Pendente para a entrega:** publicar o vídeo e informar o link; conferir no PDF final o grupo, o
-nome e o usuário do Discord, que vieram do gerador de relatórios já existente; autorizar o envio da
-branch ao GitHub, de que os links do relatório dependem; informar o prazo, comparar os diagramas com
-o material da disciplina de DDD e confirmar, no Discord, o .NET 10 e a voz sintética.
+nome e o usuário do Discord, que vieram do gerador de relatórios já existente; informar o prazo,
+comparar os diagramas com o material da disciplina de DDD e confirmar, no Discord, o .NET 10 e a voz
+sintética.
 
 ---
 
