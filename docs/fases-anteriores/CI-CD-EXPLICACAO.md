@@ -5,7 +5,7 @@
 
 ## 1. Onde está a esteira
 
-Pipeline definido em [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml), acionado
+Pipeline definido em [`.github/workflows/ci-cd.yml`](../../.github/workflows/ci-cd.yml), acionado
 automaticamente em todo `push`/`pull_request` para `master`, `develop` ou
 `release/fase-2-monolito` (branch desta entrega).
 
@@ -42,7 +42,7 @@ passarem. Um PR com teste quebrado nunca gera artefato.
 Azure, outra cloud, ou **IIS da própria máquina**. Sem assinatura de cloud disponível para o
 projeto acadêmico, a equipe optou por uma variação da opção "máquina local": a imagem publicada e
 promovida pela CD é baixada e executada via Docker Compose, em vez de IIS. Isso está documentado
-em [`docs/ai/knowledge/decisions/ADR-0005-TheThroneOfGames.Monolith-cicd-net10.md`](docs/ai/knowledge/decisions/ADR-0005-TheThroneOfGames.Monolith-cicd-net10.md).
+em [`docs/ai/knowledge/decisions/ADR-0005-TheThroneOfGames.Monolith-cicd-net10.md`](../../docs/ai/knowledge/decisions/ADR-0005-TheThroneOfGames.Monolith-cicd-net10.md).
 
 No vídeo, essa etapa aparece como:
 
