@@ -214,7 +214,7 @@ def quadro_contexto():
     q.texto(20, 14, 900, 30, "Mapa de contexto: Fase 1", fs=22, negrito=True)
     q.texto(20, 48, 1300, 22, "Três módulos dentro de um monólito. U = fornecedor (upstream), "
             "D = consumidor (downstream). As chamadas entre módulos são em processo, por portas.", fs=13)
-    q.forma("fronteira", 40, 100, 1020, 560, tracejado=True)
+    monolito = q.forma("fronteira", 40, 100, 1020, 560, tracejado=True)
     q.texto(56, 108, 700, 24, "Monólito FCG: uma API, um banco SQL Server", fs=14, negrito=True)
     ident = q.forma("contexto", 400, 160, 300, 130, "Identidade e Acesso",
                     ["Agregado: Usuário", "Cadastro, ativação, autenticação e administração"], fs=16)
@@ -233,7 +233,52 @@ def quadro_contexto():
     q.forma("nota", 1120, 590, 240, 70, "Fases seguintes",
             ["Matchmaking e gestão de servidores"], fs=14)
     q.seta(ident, email, "token de ativação (futuro)", tracejada=True)
+    mongo = q.forma("externo", 1120, 316, 240, 90, "MongoDB (opcional)",
+                    ["Cópia dos eventos de domínio"], fs=14)
+    # Sem rótulo: a seta é curta, e a caixa já diz o que vai para lá.
+    q.seta(monolito, mongo, tracejada=True)
     q.legenda(40, 700, itens=[("contexto", "Contexto delimitado (módulo)"), ("externo", "Sistema externo"),
+                              ("nota", "Anotação")], por_linha=3, largura=260)
+    return q
+
+
+def quadro_camadas():
+    q = Quadro("11-camadas", 1420, 900)
+    q.texto(20, 14, 900, 30, "Camadas do monólito", fs=22, negrito=True)
+    q.texto(20, 48, 1380, 22, "As dependências apontam para dentro: a seta sai de quem usa. Os testes de "
+            "arquitetura (ArchUnitNET) quebram o build se uma camada de dentro enxergar uma de fora.", fs=13)
+    camadas = [
+        (100, 150, "API", ["Controllers REST: conta, catálogo, biblioteca e administração",
+                           "GraphQL de leitura do catálogo e Swagger",
+                           "Middlewares: correlation id, erros em problem+json e usuário no log",
+                           "Métricas em /metrics e raiz de composição (injeção de dependência)"]),
+        (300, 150, "Infrastructure", ["EF Core: MainDbContext, repositórios e 7 migrations",
+                                      "Consulta da biblioteca em EF Core ou Dapper",
+                                      "Hash de senha com PBKDF2",
+                                      "Eventos no log e, se configurado, no MongoDB"]),
+        (500, 140, "Application", ["Casos de uso: usuários, jogos, promoções, catálogo e biblioteca",
+                                   "Portas: publicação de eventos, correlação e leitura da biblioteca",
+                                   "Sem nenhum pacote NuGet"]),
+        (690, 150, "Domain", ["Agregados Usuario, Jogo, Promocao e Biblioteca; Value Objects",
+                              "PoliticaDePreco, eventos de domínio e Result<T>",
+                              "Interfaces de repositório e de hash de senha",
+                              "Sem nenhum pacote NuGet"]),
+    ]
+    caixas = [q.forma("contexto", 60, y, 860, h, nome, linhas, fs=17) for y, h, nome, linhas in camadas]
+    for de, para in zip(caixas, caixas[1:]):
+        q.seta(de, para)
+    cliente = q.forma("externo", 1040, 90, 320, 62, "Clientes", ["Swagger UI, GraphQL ou HTTP"], fs=14)
+    metricas = q.forma("externo", 1040, 184, 320, 62, "Prometheus e Grafana", ["Leem /metrics"], fs=14)
+    sql = q.forma("externo", 1040, 316, 320, 62, "SQL Server", ["Fonte dos dados"], fs=14)
+    mongo = q.forma("externo", 1040, 400, 320, 62, "MongoDB (opcional)", ["Cópia dos eventos"], fs=14)
+    api, infra = caixas[0], caixas[1]
+    q.seta(cliente, api)
+    q.seta(metricas, api)
+    q.seta(infra, sql)
+    q.seta(infra, mongo, tracejada=True)
+    q.forma("nota", 1040, 520, 320, 100, "A API também chama a Application",
+            ["Os controllers e o GraphQL usam os casos de uso. Nenhuma camada usa a de cima."], fs=14)
+    q.legenda(60, 860, itens=[("contexto", "Projeto do monólito"), ("externo", "Fora do código"),
                               ("nota", "Anotação")], por_linha=3, largura=260)
     return q
 
@@ -316,7 +361,8 @@ def todos_os_quadros():
     conferir_consistencia()
     fluxos = [quadro_fluxo(f) for f in modelo.FLUXOS]
     historias = [quadro_historia(h) for h in modelo.HISTORIAS]
-    quadros = [quadro_big_picture(), *fluxos, quadro_contexto(), quadro_agregados(), *historias]
+    quadros = [quadro_big_picture(), *fluxos, quadro_contexto(), quadro_agregados(), *historias,
+               quadro_camadas()]
     return sorted(quadros, key=lambda q: q.arquivo)
 
 

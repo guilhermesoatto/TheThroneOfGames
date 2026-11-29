@@ -31,6 +31,9 @@
 <rect x="1120" y="590" width="240" height="70" rx="4" fill="#ECEFF1" stroke="#78909C" stroke-width="1.4"/>
 <text x="1240.0" y="622.4" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Fases seguintes</text>
 <text x="1240.0" y="638.3" font-size="12" text-anchor="middle" fill="#1B1B1B">Matchmaking e gestão de servidores</text>
+<rect x="1120" y="316" width="240" height="90" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.4"/>
+<text x="1240.0" y="358.4" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">MongoDB (opcional)</text>
+<text x="1240.0" y="374.3" font-size="12" text-anchor="middle" fill="#1B1B1B">Cópia dos eventos de domínio</text>
 <rect x="40" y="700" width="20" height="18" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
 <text x="66" y="713.3" font-size="12" text-anchor="start" fill="#263238">Contexto delimitado (módulo)</text>
 <rect x="300" y="700" width="20" height="18" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.4"/>
@@ -41,6 +44,7 @@
 <line x1="622.2" y1="290.0" x2="766.7" y2="420.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
 <line x1="410.0" y1="495.0" x2="690.0" y2="495.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
 <line x1="700.0" y1="225.0" x2="1120.0" y2="225.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)" stroke-dasharray="6 4"/>
+<line x1="1060.0" y1="366.0" x2="1120.0" y2="364.3" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)" stroke-dasharray="6 4"/>
 <rect x="289.8" y="343.0" width="231.6" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>
 <text x="405.6" y="359.0" font-size="12" text-anchor="middle" fill="#263238">U → D: identidade e perfil (JWT)</text>
 <rect x="633.0" y="343.0" width="122.8" height="24" fill="#FFFFFF" stroke="#B0BEC5"/>

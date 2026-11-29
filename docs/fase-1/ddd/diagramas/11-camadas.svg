@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="900" viewBox="0 0 1420 900" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="ponta" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#455A64"/></marker></defs>
+<rect width="1420" height="900" fill="#FFFFFF"/>
+<text x="20" y="36.9" font-size="22" text-anchor="start" fill="#263238" font-weight="700">Camadas do monólito</text>
+<text x="20" y="63.7" font-size="13" text-anchor="start" fill="#263238">As dependências apontam para dentro: a seta sai de quem usa. Os testes de arquitetura (ArchUnitNET) quebram o build se uma camada de dentro enxergar uma de fora.</text>
+<rect x="60" y="100" width="860" height="150" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<text x="490.0" y="142.7" font-size="17" text-anchor="middle" fill="#1B1B1B" font-weight="700">API</text>
+<text x="490.0" y="162.5" font-size="15" text-anchor="middle" fill="#1B1B1B">Controllers REST: conta, catálogo, biblioteca e administração</text>
+<text x="490.0" y="181.7" font-size="15" text-anchor="middle" fill="#1B1B1B">GraphQL de leitura do catálogo e Swagger</text>
+<text x="490.0" y="200.9" font-size="15" text-anchor="middle" fill="#1B1B1B">Middlewares: correlation id, erros em problem+json e usuário no log</text>
+<text x="490.0" y="220.1" font-size="15" text-anchor="middle" fill="#1B1B1B">Métricas em /metrics e raiz de composição (injeção de dependência)</text>
+<rect x="60" y="300" width="860" height="150" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<text x="490.0" y="342.7" font-size="17" text-anchor="middle" fill="#1B1B1B" font-weight="700">Infrastructure</text>
+<text x="490.0" y="362.5" font-size="15" text-anchor="middle" fill="#1B1B1B">EF Core: MainDbContext, repositórios e 7 migrations</text>
+<text x="490.0" y="381.7" font-size="15" text-anchor="middle" fill="#1B1B1B">Consulta da biblioteca em EF Core ou Dapper</text>
+<text x="490.0" y="400.9" font-size="15" text-anchor="middle" fill="#1B1B1B">Hash de senha com PBKDF2</text>
+<text x="490.0" y="420.1" font-size="15" text-anchor="middle" fill="#1B1B1B">Eventos no log e, se configurado, no MongoDB</text>
+<rect x="60" y="500" width="860" height="140" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<text x="490.0" y="547.3" font-size="17" text-anchor="middle" fill="#1B1B1B" font-weight="700">Application</text>
+<text x="490.0" y="567.1" font-size="15" text-anchor="middle" fill="#1B1B1B">Casos de uso: usuários, jogos, promoções, catálogo e biblioteca</text>
+<text x="490.0" y="586.3" font-size="15" text-anchor="middle" fill="#1B1B1B">Portas: publicação de eventos, correlação e leitura da biblioteca</text>
+<text x="490.0" y="605.5" font-size="15" text-anchor="middle" fill="#1B1B1B">Sem nenhum pacote NuGet</text>
+<rect x="60" y="690" width="860" height="150" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<text x="490.0" y="732.7" font-size="17" text-anchor="middle" fill="#1B1B1B" font-weight="700">Domain</text>
+<text x="490.0" y="752.5" font-size="15" text-anchor="middle" fill="#1B1B1B">Agregados Usuario, Jogo, Promocao e Biblioteca; Value Objects</text>
+<text x="490.0" y="771.7" font-size="15" text-anchor="middle" fill="#1B1B1B">PoliticaDePreco, eventos de domínio e Result&lt;T&gt;</text>
+<text x="490.0" y="790.9" font-size="15" text-anchor="middle" fill="#1B1B1B">Interfaces de repositório e de hash de senha</text>
+<text x="490.0" y="810.1" font-size="15" text-anchor="middle" fill="#1B1B1B">Sem nenhum pacote NuGet</text>
+<rect x="1040" y="90" width="320" height="62" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.4"/>
+<text x="1200.0" y="118.4" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Clientes</text>
+<text x="1200.0" y="134.3" font-size="12" text-anchor="middle" fill="#1B1B1B">Swagger UI, GraphQL ou HTTP</text>
+<rect x="1040" y="184" width="320" height="62" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.4"/>
+<text x="1200.0" y="212.4" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">Prometheus e Grafana</text>
+<text x="1200.0" y="228.3" font-size="12" text-anchor="middle" fill="#1B1B1B">Leem /metrics</text>
+<rect x="1040" y="316" width="320" height="62" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.4"/>
+<text x="1200.0" y="344.4" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">SQL Server</text>
+<text x="1200.0" y="360.3" font-size="12" text-anchor="middle" fill="#1B1B1B">Fonte dos dados</text>
+<rect x="1040" y="400" width="320" height="62" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.4"/>
+<text x="1200.0" y="428.4" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">MongoDB (opcional)</text>
+<text x="1200.0" y="444.3" font-size="12" text-anchor="middle" fill="#1B1B1B">Cópia dos eventos</text>
+<rect x="1040" y="520" width="320" height="100" rx="4" fill="#ECEFF1" stroke="#78909C" stroke-width="1.4"/>
+<text x="1200.0" y="559.7" font-size="14" text-anchor="middle" fill="#1B1B1B" font-weight="700">A API também chama a Application</text>
+<text x="1200.0" y="575.6" font-size="12" text-anchor="middle" fill="#1B1B1B">Os controllers e o GraphQL usam os casos de uso.</text>
+<text x="1200.0" y="591.0" font-size="12" text-anchor="middle" fill="#1B1B1B">Nenhuma camada usa a de cima.</text>
+<rect x="60" y="860" width="20" height="18" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<text x="86" y="873.3" font-size="12" text-anchor="start" fill="#263238">Projeto do monólito</text>
+<rect x="320" y="860" width="20" height="18" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.4"/>
+<text x="346" y="873.3" font-size="12" text-anchor="start" fill="#263238">Fora do código</text>
+<rect x="580" y="860" width="20" height="18" rx="4" fill="#ECEFF1" stroke="#78909C" stroke-width="1.4"/>
+<text x="606" y="873.3" font-size="12" text-anchor="start" fill="#263238">Anotação</text>
+<line x1="490.0" y1="250.0" x2="490.0" y2="300.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="490.0" y1="450.0" x2="490.0" y2="500.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="490.0" y1="640.0" x2="490.0" y2="690.0" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="1040.0" y1="133.2" x2="920.0" y2="142.3" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="1040.0" y1="206.0" x2="920.0" y2="199.2" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="920.0" y1="358.0" x2="1040.0" y2="353.3" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)"/>
+<line x1="920.0" y1="408.9" x2="1040.0" y2="418.4" stroke="#455A64" stroke-width="1.8" marker-end="url(#ponta)" stroke-dasharray="6 4"/>
+</svg>

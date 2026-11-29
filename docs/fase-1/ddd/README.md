@@ -102,6 +102,10 @@ repetem as regras R1 a R18 e o Event Storming; não criam regra nova.
 
 O vocabulário está na [linguagem ubíqua](linguagem-ubiqua.md).
 
+### Camadas do monólito
+
+![Camadas do monólito](diagramas/11-camadas.svg)
+
 ## Sobre os diagramas da disciplina
 
 O enunciado pede "diagramas conforme apresentado na disciplina de DDD". **O material da disciplina
