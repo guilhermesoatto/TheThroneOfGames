@@ -42,12 +42,12 @@ async function passear(page, passos) {
 const COLUNAS_DA_CARGA = ['Perfil', 'VUs (máx.)', 'Pedidos', 'Falhas', 'p95 leitura', 'p95 aquisição', 'Duplicatas', '5xx'];
 const NOMES_DOS_PERFIS = { carga: 'carga', estresse: 'estresse', pico: 'pico', demonstracao: 'demonstração' };
 
-/** Cada perfil pode ter várias execuções, como "pico" e "pico (final)": vale a última da evidência. */
-function ultimaExecucaoDeCadaPerfil({ cabecalho, linhas }) {
+/** As linhas da rodada feita com o código da entrega, que a evidência rotula como "entrega". */
+function rodadaDaEntrega({ cabecalho, linhas }) {
   const indices = COLUNAS_DA_CARGA.map((c) => cabecalho.indexOf(c));
   return Object.entries(NOMES_DOS_PERFIS).map(([perfil, nome]) => {
-    const linha = linhas.findLast((l) => new RegExp(`^${perfil}( \\(final(-\\d+)?\\))?$`).test(l[0]));
-    if (!linha) throw new Error(`perfil de carga sem resultado: ${perfil}`);
+    const linha = linhas.find((l) => l[0] === `${perfil} (entrega)`);
+    if (!linha) throw new Error(`perfil sem resultado na rodada da entrega: ${perfil}`);
     return [nome, ...indices.slice(1).map((i) => linha[i])];
   });
 }
@@ -270,7 +270,7 @@ function montarRoteiro({ materiais, entrega, comDocker }) {
       id: 'carga',
       titulo: 'Teste de carga',
       falas: [
-        fala(comDocker ? 'Grafana durante a carga' : 'Painel do Grafana', comDocker
+        fala(comDocker ? 'Código do k6, enquanto o teste sobe' : 'Painel do Grafana', comDocker
           ? 'Para a carga, o k6 simula usuários que navegam pelo catálogo, consultam a biblioteca, adquirem jogos, entram e se cadastram. Este é o perfil de demonstração, com até 50 usuários virtuais, acompanhado ao vivo no Grafana.'
           : 'Para a carga, o k6 simula usuários que navegam pelo catálogo, consultam a biblioteca, adquirem jogos, entram e se cadastram. Este painel do Grafana foi salvo ao fim de uma execução do perfil de demonstração, com até 50 usuários virtuais.'),
         fala('Painel do Grafana', 'O painel mostra os pedidos por segundo, o tempo de resposta por rota, os status das respostas, o uso de processador e a memória. A resposta 409, de aquisição repetida, é esperada.'),
@@ -279,10 +279,22 @@ function montarRoteiro({ materiais, entrega, comDocker }) {
         fala('Consulta da biblioteca', 'Na consulta da biblioteca, a nova versão com um único join no Entity Framework rendeu cerca de 39% mais que a anterior. O Dapper rendeu cerca de 27% mais que ela.'),
       ],
       async executar(ctx) {
+        const mostrarResultados = async () => {
+          await ctx.mostrar(P.tabela('Resultado por perfil', 'k6, API em Release e SQL Server na mesma máquina',
+            COLUNAS_DA_CARGA, rodadaDaEntrega(materiais.carga), { fonte: 30 },
+            'Metas de p95: leitura abaixo de 300 ms e aquisição abaixo de 500 ms. A tabela traz a rodada com o código da entrega; as anteriores estão em docs/fase-1/evidencias/carga.md.'));
+          await ctx.narrar(2);
+          await ctx.narrar(3);
+          await ctx.mostrar(P.tabela('Consulta da biblioteca', '20 usuários virtuais sem pausa, bibliotecas de 50 jogos',
+            ['Versão da consulta', ...materiais.consulta.cabecalho.slice(1)], versoesDaConsulta(materiais.consulta),
+            { fonte: 29 }, '"Antes" é a consulta anterior; as outras duas versões foram medidas duas vezes cada.'));
+          await ctx.narrar(4);
+        };
         if (comDocker) {
-          await ctx.cargaAoVivo(async () => {
-            await ctx.narrar(0);
-            await ctx.narrar(1);
+          await ctx.cargaAoVivo({
+            enquantoSobe: () => ctx.narrar(0),
+            noPainel: () => ctx.narrar(1),
+            enquantoTermina: mostrarResultados,
           });
         } else {
           await ctx.mostrar(P.quadro('Teste de carga no Grafana', 'Perfil de demonstração, execução anterior',
@@ -290,16 +302,8 @@ function montarRoteiro({ materiais, entrega, comDocker }) {
           await P.focar(ctx.page, undefined, true);
           await ctx.narrar(0);
           await ctx.narrar(1, () => P.focar(ctx.page, { x: 0, y: 0, l: 1, a: 0.66 }));
+          await mostrarResultados();
         }
-        await ctx.mostrar(P.tabela('Resultado por perfil', 'k6, API em Release e SQL Server na mesma máquina',
-          COLUNAS_DA_CARGA, ultimaExecucaoDeCadaPerfil(materiais.carga), { fonte: 30 },
-          'Metas de p95: leitura abaixo de 300 ms e aquisição abaixo de 500 ms. A tabela traz a última execução de cada perfil; todas estão em docs/fase-1/evidencias/carga.md.'));
-        await ctx.narrar(2);
-        await ctx.narrar(3);
-        await ctx.mostrar(P.tabela('Consulta da biblioteca', '20 usuários virtuais sem pausa, bibliotecas de 50 jogos',
-          ['Versão da consulta', ...materiais.consulta.cabecalho.slice(1)], versoesDaConsulta(materiais.consulta),
-          { fonte: 29 }, '"Antes" é a consulta anterior; as outras duas versões foram medidas duas vezes cada.'));
-        await ctx.narrar(4);
       },
     },
     {

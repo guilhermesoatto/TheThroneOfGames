@@ -183,8 +183,11 @@ function criarContexto(page, gravador, audios) {
       await page.waitForTimeout(2500);
     },
 
-    /** Roda o perfil de demonstração do k6 e mostra o Grafana enquanto ele acontece. */
-    async cargaAoVivo(narrarCena) {
+    /**
+     * Roda o perfil de demonstração do k6 e mostra o Grafana enquanto ele acontece. As falas
+     * cobrem as esperas: uma toca enquanto o teste sobe, e as finais enquanto ele termina.
+     */
+    async cargaAoVivo({ enquantoSobe, noPainel, enquantoTermina }) {
       await ctx.pararAmbiente();
       const senha = senhaForte();
       const registro = path.join(PASTA, 'carga-do-video.log');
@@ -194,21 +197,37 @@ function criarContexto(page, gravador, audios) {
       let texto = '';
       teste.stdout.on('data', (d) => { texto += d; saida.write(d); });
       teste.stderr.on('data', (d) => saida.write(d));
-      const fim = new Promise((resolve) => teste.once('exit', resolve));
+      let terminou = false;
+      const fim = new Promise((resolve) => teste.once('exit', (codigo) => { terminou = true; resolve(codigo); }));
+      let inicioDoK6 = 0;
+      const k6Comecou = (async () => {
+        for (let i = 0; i < 1200 && !terminou && !texto.includes('k6 em execução'); i++) await esperar(250);
+        if (!texto.includes('k6 em execução')) throw new Error(`o k6 não começou; veja ${registro}`);
+        inicioDoK6 = Date.now();
+      })();
+      // O erro é tratado onde a promessa é aguardada, abaixo.
+      k6Comecou.catch(() => {});
+      /** Espera até que o k6 esteja rodando há `segundos`. */
+      const k6HaPeloMenos = (segundos) => esperar(Math.max(0, inicioDoK6 + segundos * 1000 - Date.now()));
 
       try {
         await ctx.mostrar(P.codigo('Teste de carga com k6', 'node fase1/carga.js demonstracao --grafana',
           ler('tools/fase1/carga/roteiro-k6.js').split('\n').slice(-18).join('\n'), { fonte: 21 }));
-        for (let i = 0; i < 300 && !texto.includes('k6 em execução'); i++) await esperar(1000);
-        if (!texto.includes('k6 em execução')) throw new Error(`o k6 não começou; veja ${registro}`);
+        await enquantoSobe();
+        await k6Comecou;
+        // Alguns segundos de rampa, para o painel já abrir com dados.
+        await k6HaPeloMenos(12);
         const entrada = await page.context().request.post(`${GRAFANA}/login`, { data: { user: 'admin', password: senha } });
         if (!entrada.ok()) throw new Error(`o Grafana recusou o login (${entrada.status()})`);
         await page.goto(`${GRAFANA}/d/fcg-carga?orgId=1&kiosk&theme=light&from=now-2m&to=now&refresh=5s`);
         await gravador.armar();
         await page.getByText('Memória da API').first().waitFor({ timeout: 30000 });
-        await narrarCena();
-        // Mais um trecho do gráfico subindo, sem fala.
-        await Promise.race([fim, esperar(20000)]);
+        await noPainel();
+        // A rampa chega aos 50 usuários aos 45 s; o gráfico fica na tela até o pico aparecer.
+        await k6HaPeloMenos(58);
+        await enquantoTermina();
+        const codigo = await fim;
+        if (codigo !== 0) throw new Error(`o teste de carga falhou (código ${codigo}); veja ${registro}`);
       } finally {
         await fim;
         saida.end();
