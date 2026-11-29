@@ -285,16 +285,18 @@ Antes de cada download eu informo arquivo, origem e tamanho e aguardo a sua conf
 
 ## 13. Critérios de pronto
 
-- [ ] Cada requisito obrigatório da seção 3 em ✅, com teste ou evidência no vídeo
-- [ ] F1 a F10 resolvidas
-- [ ] Testes unitários, BDD, arquitetura, integração e E2E verdes
-- [ ] Auditoria de pacotes sem HIGH/CRITICAL
-- [ ] Roteiro de uso no Swagger 100% verde
-- [ ] Relatório de carga com linha de base e comparação
-- [ ] Event Storming de criação de usuários e de jogos, com os diagramas da disciplina
-- [ ] README validado em um clone limpo
-- [ ] Vídeo com menos de 15:00
-- [ ] Relatório com grupo, participantes, Discord e links
+Situação em 29/11/2026. A matriz da seção 3 retrata o código **antes** do trabalho.
+
+- [x] Cada requisito obrigatório da seção 3 em ✅, com teste ou evidência no vídeo *(o relatório está no último item)*
+- [x] F1 a F10 resolvidas
+- [x] Testes unitários, BDD, arquitetura, integração e E2E verdes
+- [x] Auditoria de pacotes sem HIGH/CRITICAL
+- [x] Roteiro de uso no Swagger 100% verde
+- [x] Relatório de carga com linha de base e comparação
+- [ ] Event Storming de criação de usuários e de jogos, com os diagramas da disciplina *(os diagramas estão prontos; falta compará-los com o material da disciplina, que não foi recebido)*
+- [x] README validado em um clone limpo
+- [x] Vídeo com menos de 15:00
+- [ ] Relatório com grupo, participantes, Discord e links *(falta o link do vídeo)*
 
 ---
 
@@ -446,7 +448,8 @@ de integração ganhou um MongoDB).
 
 ## Resultado da Fase D (E9 e E10, 29/11/2026)
 
-**Aguardando a aprovação do Domain Expert (Aprovação 4).**
+**Fase D aprovada pelo Domain Expert em 29/11/2026** (Aprovação 4, ADR-012). O `reflect.py` não
+aceita a fase `7-observability`, por isso a decisão foi registrada à mão.
 
 | Item | Resultado |
 |---|---|
@@ -515,10 +518,10 @@ onde ainda forem usados. Reescrever o histórico não foi feito.
 **Não verificado:** a construção da imagem da API e o `docker compose up` completo (as imagens do SQL
 Server e do .NET não foram baixadas) e o GitHub Actions (nada foi enviado ao remoto).
 
-**Pendente com o Domain Expert:** conferir grupo, nome e usuário do Discord no relatório; publicar o
-vídeo e informar o link; autorizar o envio da branch ao GitHub, de que os links do relatório
-dependem; prazo, material da disciplina de DDD e confirmação, no Discord, do .NET 10 e da voz
-sintética.
+**Pendente para a entrega:** publicar o vídeo e informar o link; conferir no PDF final o grupo, o
+nome e o usuário do Discord, que vieram do gerador de relatórios já existente; autorizar o envio da
+branch ao GitHub, de que os links do relatório dependem; informar o prazo, comparar os diagramas com
+o material da disciplina de DDD e confirmar, no Discord, o .NET 10 e a voz sintética.
 
 ---
 

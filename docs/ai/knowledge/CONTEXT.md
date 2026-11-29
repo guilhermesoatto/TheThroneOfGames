@@ -8,7 +8,7 @@
 ## Estado do Sistema (branch `release/fase-1-monolito`)
 
 ```
-Última atualização: 2026-11-28 23:06 UTC
+Última atualização: 2026-11-29 (aprovação da Fase D)
 Entrega:  Tech Challenge Fase 1 — monólito para usuários e biblioteca de jogos adquiridos
 Runtime:  .NET 10 / C# 14 (ADR-006) — SDK em global.json (10.0.302, rollForward latestFeature)
 Banco:    SQL Server (EF Core 10) / EF Core InMemory em testes rápidos
@@ -23,7 +23,8 @@ Logs:     Serilog (JSON) + correlation id | Métricas: prometheus-net | Tracing:
 - **Fase A do plano:** concluída e **aprovada** em 2026-11-27 (ADR-007)
 - **Fase B do plano:** concluída e **aprovada** em 2026-11-27 (ADR-008 e ADR-009). 249 testes passam
 - **Fase C do plano:** concluída e **aprovada** em 2026-11-28 (ADR-010 e ADR-011). 273 testes passam
-- **Fase D do plano:** concluída em 2026-11-29, **aguardando aprovação** (E9: documentação; E10: vídeo e relatório). Falta o link do vídeo no relatório
+- **Fase D do plano:** concluída e **aprovada** em 2026-11-29 (ADR-012). **O plano não tem mais fases**
+- **Pendente para a entrega:** link do vídeo, PDF final (`node generate-relatorio.js --phase=1`, em `tools/`, com o link em `tools/fase1/entrega.json`) e envio ao GitHub, **só a pedido do Domain Expert**. `docker compose` completo e GitHub Actions não verificados
 - **Uso e carga:** `tools/fase1/` (Swagger com Playwright; k6 e Grafana); resultados em `docs/fase-1/evidencias/`
 - **Vídeo:** `node fase1/video/gravar.js [--com-docker]`, dentro de `tools/`; roteiro em `docs/fase-1/video/ROTEIRO.md`. O MP4 fica em `docs/videos/`, fora do Git
 - **Migrations:** 7. A última, `DomainModel`, foi **escrita à mão**; um teste compara o esquema com o do modelo
@@ -70,5 +71,6 @@ R1 a R18, em `docs/ai/tasks/prd-fase1.json` (`businessRules`). Modelo em `docs/f
 | ADR-009 | Conclusão da Fase B: biblioteca, qualidade da API e log sem dados pessoais | 2026-11-27 |
 | ADR-010 | Fase C, adaptadores (gerado pelo `reflect.py`) | 2026-11-28 |
 | ADR-011 | Conclusão da Fase C: uso, carga e opcionais | 2026-11-28 |
+| ADR-012 | Conclusão da Fase D: documentação, vídeo e relatório | 2026-11-29 |
 
-> Textos completos de ADR-005 a ADR-011 em [`decisions/`](decisions/).
+> Textos completos de ADR-005 a ADR-012 em [`decisions/`](decisions/).
