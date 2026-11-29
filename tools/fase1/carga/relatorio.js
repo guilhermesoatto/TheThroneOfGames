@@ -29,14 +29,17 @@ function taxa(resumo, metrica) {
 function linhaDoPerfil(resumo) {
   const { fcg } = resumo;
   const pedidos = valores(resumo, 'http_reqs{scenario:uso}') || valores(resumo, 'http_reqs');
-  const duracao = valores(resumo, 'http_req_duration{tipo:leitura}');
+  // Sem nenhuma amostra, o k6 informa zero em tudo: a tabela mostra "-" em vez de "0.0 ms".
+  const p95 = (tipo) => {
+    const v = valores(resumo, `http_req_duration{tipo:${tipo}}`);
+    return ms(v?.max ? v['p(95)'] : undefined);
+  };
   const maximo = valores(resumo, 'vus_max');
   const nome = fcg.rotulo ? `${fcg.perfil} (${fcg.rotulo})` : fcg.perfil;
 
   return `| ${nome} | ${maximo ? maximo.max ?? maximo.value : '-'} | ${pedidos ? pedidos.count : '-'} | ` +
     `${porcento(taxa(resumo, 'http_req_failed{scenario:uso}'))} | ${porcento(taxa(resumo, 'checks{scenario:uso}') ?? taxa(resumo, 'checks'))} | ` +
-    `${ms(duracao?.['p(95)'])} | ${ms(valores(resumo, 'http_req_duration{tipo:aquisicao}')?.['p(95)'])} | ` +
-    `${ms(valores(resumo, 'http_req_duration{tipo:login}')?.['p(95)'])} | ${fcg.duplicatas} | ${fcg.respostas5xx} | ` +
+    `${p95('leitura')} | ${p95('aquisicao')} | ${p95('login')} | ${fcg.duplicatas} | ${fcg.respostas5xx} | ` +
     `${fcg.codigoDoK6 === 0 ? 'sim' : '**não**'} |`;
 }
 
@@ -104,7 +107,7 @@ function gerarRelatorio(pasta) {
 
   for (const resumo of disputa) {
     const { fcg } = resumo;
-    linhas.push('', '## Disputa pela mesma aquisição', '',
+    linhas.push('', `## Disputa pela mesma aquisição${fcg.rotulo ? ` (${fcg.rotulo})` : ''}`, '',
       '10 rodadas com 20 pedidos simultâneos do mesmo usuário para o mesmo jogo.', '',
       `- Checks: ${porcento(taxa(resumo, 'checks{scenario:uso}') ?? taxa(resumo, 'checks'))} ` +
       '(em cada rodada, exatamente uma aquisição e 19 respostas 409)',
