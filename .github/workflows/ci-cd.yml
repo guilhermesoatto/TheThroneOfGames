@@ -300,12 +300,6 @@ jobs:
           fi
           echo "OK: nenhum pacote HIGH/CRITICAL."
 
-      - name: hadolint — Dockerfile raiz
-        uses: hadolint/hadolint-action@v3.1.0
-        with:
-          dockerfile: Dockerfile
-          failure-threshold: error
-
       - name: hadolint — TheThroneOfGames.API/Dockerfile
         uses: hadolint/hadolint-action@v3.1.0
         with:

@@ -1,6 +1,9 @@
 # Multi-stage Dockerfile for TheThroneOfGames.API
+# As imagens base são fixadas por digest (regra M-08). Para atualizar, troque o digest pelo do
+# índice atual da tag.
+
 # Stage 1: Build
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d AS build
 WORKDIR /src
 
 # Copy project files
@@ -27,7 +30,7 @@ FROM build AS publish
 RUN dotnet publish "TheThroneOfGames.API.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
 # Stage 3: Runtime
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:aac50ceef10391e78a899e3d2ccd00bbafa2dcb56ccf4586cbccf00edb84fc21 AS runtime
 WORKDIR /app
 
 # curl é exigido pelo HEALTHCHECK abaixo — a imagem base não o inclui por padrão, então sem
