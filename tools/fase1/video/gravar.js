@@ -93,6 +93,7 @@ async function semearCatalogo(ambiente, token) {
 
 function criarContexto(page, gravador, audios) {
   let ambiente = null;
+  let senhaDoPainel = null;
   const falasGravadas = [];
 
   const ctx = {
@@ -187,13 +188,15 @@ function criarContexto(page, gravador, audios) {
      * Roda o perfil de demonstração do k6 e mostra o Grafana enquanto ele acontece. As falas
      * cobrem as esperas: uma toca enquanto o teste sobe, e as finais enquanto ele termina.
      */
-    async cargaAoVivo({ enquantoSobe, noPainel, enquantoTermina }) {
+    async cargaAoVivo({ enquantoSobe, noPainel, noPico, enquantoTermina }) {
       await ctx.pararAmbiente();
       const senha = senhaForte();
+      senhaDoPainel = senha;
       const registro = path.join(PASTA, 'carga-do-video.log');
       const saida = fs.createWriteStream(registro);
-      const teste = spawn('node', [path.join(__dirname, '..', 'carga.js'), 'demonstracao', '--manter-grafana', '--rotulo=video'],
-        { cwd: path.join(RAIZ, 'tools'), env: { ...process.env, GF_SECURITY_ADMIN_PASSWORD: senha } });
+      // A foto do painel ao fim do teste só alongaria a espera.
+      const teste = spawn('node', [path.join(__dirname, '..', 'carga.js'), 'demonstracao', '--manter-grafana', '--sem-foto',
+        '--rotulo=video'], { cwd: path.join(RAIZ, 'tools'), env: { ...process.env, GF_SECURITY_ADMIN_PASSWORD: senha } });
       let texto = '';
       teste.stdout.on('data', (d) => { texto += d; saida.write(d); });
       teste.stderr.on('data', (d) => saida.write(d));
@@ -226,8 +229,10 @@ function criarContexto(page, gravador, audios) {
         await page.waitForFunction(() => !document.body.innerText.includes('No data'), null, { timeout: 30000 });
         if (ensaio) console.log(`   painel com dados aos ${Math.round((Date.now() - inicioDoK6) / 1000)} s de k6`);
         await noPainel();
-        // A rampa chega aos 50 usuários perto dos 50 s; o gráfico fica na tela até o pico aparecer.
-        await k6HaPeloMenos(66);
+        // A rampa chega aos 50 usuários perto dos 50 s: a fala sobre ela vem pouco antes.
+        await k6HaPeloMenos(48);
+        await noPico();
+        await k6HaPeloMenos(62);
         if (ensaio) await page.screenshot({ path: path.join(PASTA_DO_ENSAIO, 'painel-no-pico.png') });
         await enquantoTermina();
         const codigo = await fim;
@@ -235,8 +240,22 @@ function criarContexto(page, gravador, audios) {
       } finally {
         await fim;
         saida.end();
+      }
+    },
+
+    /**
+     * Derruba o Prometheus e o Grafana, se a cena de carga os subiu. Fica para depois da gravação:
+     * o comando trava o processo por alguns segundos.
+     */
+    desligarPainel() {
+      if (!senhaDoPainel) return;
+      try {
         execFileSync('docker', ['compose', '-f', path.join(RAIZ, 'docker-compose.carga.yml'), 'down'],
-          { stdio: 'ignore', env: { ...process.env, GF_SECURITY_ADMIN_PASSWORD: senha } });
+          { stdio: 'ignore', env: { ...process.env, GF_SECURITY_ADMIN_PASSWORD: senhaDoPainel } });
+        senhaDoPainel = null;
+      } catch (erro) {
+        // Não pode substituir o erro que interrompeu a gravação.
+        console.error(`Os contêineres do painel continuam no ar: ${erro.message.split('\n')[0]}`);
       }
     },
   };
@@ -269,6 +288,8 @@ async function main() {
   const gravador = new Gravador(PASTA);
   const ctx = criarContexto(page, gravador, audios);
   try {
+    // A API de demonstração sobe antes de a gravação começar, para a cena não ficar parada.
+    if (cenas.some((c) => ['persistencia', 'swagger'].includes(c.id))) await ctx.ambiente();
     await ctx.mostrar(P.capa('FIAP Cloud Games', 'Tech Challenge, Fase 1', []));
     if (ensaio) {
       fs.rmSync(PASTA_DO_ENSAIO, { recursive: true, force: true });
@@ -295,6 +316,7 @@ async function main() {
   } finally {
     await navegador.close();
     await ctx.pararAmbiente();
+    ctx.desligarPainel();
   }
 
   if (ensaio) {

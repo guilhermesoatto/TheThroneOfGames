@@ -273,9 +273,10 @@ function montarRoteiro({ materiais, entrega, comDocker }) {
         fala(comDocker ? 'Código do k6, enquanto o teste sobe' : 'Painel do Grafana', comDocker
           ? 'Para a carga, o k6 simula usuários que navegam pelo catálogo, consultam a biblioteca, adquirem jogos, entram e se cadastram. Este é o perfil de demonstração, com até 50 usuários virtuais, acompanhado ao vivo no Grafana.'
           : 'Para a carga, o k6 simula usuários que navegam pelo catálogo, consultam a biblioteca, adquirem jogos, entram e se cadastram. Este painel do Grafana foi salvo ao fim de uma execução do perfil de demonstração, com até 50 usuários virtuais.'),
-        fala('Painel do Grafana', 'O painel mostra os pedidos por segundo, o tempo de resposta por rota, os status das respostas, o uso de processador e a memória. A resposta 409, de aquisição repetida, é esperada.'
-          // Ao vivo, o gráfico fica mais tempo na tela. Se o teste não cumprir as metas, a gravação para.
-          + (comDocker ? ' Conforme os usuários virtuais aumentam, os pedidos por segundo sobem junto, e o tempo de resposta segue bem abaixo das metas.' : '')),
+        ...(comDocker ? [fala('Código do k6, enquanto o teste sobe', 'Na tela está o roteiro do k6. A cada passo, ele sorteia uma ação: 60% de catálogo, 20% de biblioteca, 10% de aquisição, 7% de login e 3% de cadastro, com uma pausa de meio a um segundo e meio. Antes da carga, ele cria os dados do teste.')] : []),
+        fala('Painel do Grafana', 'O painel mostra os pedidos por segundo, o tempo de resposta por rota, os status das respostas, o uso de processador e a memória. A resposta 409, de aquisição repetida, é esperada.'),
+        // Dita com o gráfico subindo. Se o teste não cumprir as metas, a gravação para.
+        ...(comDocker ? [fala('Painel do Grafana, com a carga perto do pico', 'Conforme os usuários virtuais aumentam, os pedidos por segundo sobem junto, e o tempo de resposta segue bem abaixo das metas.')] : []),
         fala('Resumo por perfil', 'Em todos os perfis, até o de estresse, com 300 usuários virtuais e mais de 80 mil pedidos, não houve falhas, aquisições duplicadas nem erros no servidor. Até 300 usuários, não chegamos ao ponto de degradação.'),
         fala('Resumo por perfil', 'Num teste de disputa, 20 pedidos simultâneos pelo mesmo jogo resultam em exatamente uma aquisição. Os números vêm de uma única máquina e servem para comparar versões.'),
         fala('Consulta da biblioteca', 'Na consulta da biblioteca, a nova versão com um único join no Entity Framework rendeu cerca de 39% mais que a anterior. O Dapper rendeu cerca de 27% mais que ela.'),
@@ -285,17 +286,23 @@ function montarRoteiro({ materiais, entrega, comDocker }) {
           await ctx.mostrar(P.tabela('Resultado por perfil', 'k6, API em Release e SQL Server na mesma máquina',
             COLUNAS_DA_CARGA, rodadaDaEntrega(materiais.carga), { fonte: 30 },
             'Metas de p95: leitura abaixo de 300 ms e aquisição abaixo de 500 ms. A tabela traz a rodada com o código da entrega; as anteriores estão em docs/fase-1/evidencias/carga.md.'));
-          await ctx.narrar(2);
-          await ctx.narrar(3);
+          // Ao vivo há duas falas a mais antes destas.
+          const primeira = comDocker ? 4 : 2;
+          await ctx.narrar(primeira);
+          await ctx.narrar(primeira + 1);
           await ctx.mostrar(P.tabela('Consulta da biblioteca', '20 usuários virtuais sem pausa, bibliotecas de 50 jogos',
             ['Versão da consulta', ...materiais.consulta.cabecalho.slice(1)], versoesDaConsulta(materiais.consulta),
             { fonte: 29 }, '"Antes" é a consulta anterior; as outras duas versões foram medidas duas vezes cada.'));
-          await ctx.narrar(4);
+          await ctx.narrar(primeira + 2);
         };
         if (comDocker) {
           await ctx.cargaAoVivo({
-            enquantoSobe: () => ctx.narrar(0),
-            noPainel: () => ctx.narrar(1),
+            enquantoSobe: async () => {
+              await ctx.narrar(0);
+              await ctx.narrar(1);
+            },
+            noPainel: () => ctx.narrar(2),
+            noPico: () => ctx.narrar(3),
             enquantoTermina: mostrarResultados,
           });
         } else {
@@ -312,7 +319,7 @@ function montarRoteiro({ materiais, entrega, comDocker }) {
       id: 'opcionais',
       titulo: 'Opcionais: GraphQL, Dapper, MongoDB e Domain Storytelling',
       falas: [
-        fala('GraphQL na tela Nitro', 'Passando aos opcionais: com o GraphQL, quem consulta escolhe os filtros e os campos. Ele usa o mesmo login e as mesmas regras da API REST, e permite somente consultas.'),
+        fala('GraphQL na tela Nitro', 'Passando aos opcionais: com o GraphQL, quem consulta escolhe os filtros e os campos. Ele usa o mesmo login e as mesmas regras da API REST, e permite somente consultas. Sem o token, a tela nem consegue ler o esquema, como indica o aviso em vermelho. Com ele, a consulta funciona.'),
         fala('Dapper', 'O Dapper é uma segunda versão da consulta da biblioteca, escolhida por configuração. Um teste com SQL Server exige o mesmo resultado das duas. O padrão continua o Entity Framework.'),
         fala('Estrutura do MongoDB', 'O MongoDB guarda uma cópia dos eventos de domínio, um documento por evento, sem dados pessoais. O índice por agregado permite ver o histórico de cada um.'),
         fala('Documentos no MongoDB', 'A gravação é feita em segundo plano: se o MongoDB cair, a API continua funcionando. O SQL Server segue como a fonte dos dados.'),

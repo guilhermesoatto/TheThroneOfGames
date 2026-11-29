@@ -11,6 +11,7 @@
  *   --config=Secao:Chave=valor               repassa uma configuração à API (pode repetir)
  *   --grafana                                sobe Prometheus e Grafana e fotografa o painel
  *   --manter-grafana                         o mesmo, deixando o painel no ar ao terminar
+ *   --sem-foto                               não salva a imagem do painel ao fim de cada perfil
  *
  * O k6 é procurado na variável K6_PATH e, sem ela, no PATH.
  */
@@ -131,7 +132,7 @@ async function executar(perfil) {
     console.log(`== ${nome}: k6 ${codigo === 0 ? 'dentro das metas' : `código ${codigo}`}; ` +
       `${itensDeBiblioteca} itens de biblioteca, ${duplicatas} duplicatas, ${respostas5xx} respostas 5xx, ` +
       `${errosNoLog} erros no log`);
-    if (grafana) await fotografarPainel(nome, inicio);
+    if (grafana && !argumentos.includes('--sem-foto')) await fotografarPainel(nome, inicio);
     // Duplicata ou 5xx é defeito, com ou sem meta de tempo.
     sucesso = duplicatas === 0 && respostas5xx === 0 && errosNoLog === 0;
     return sucesso;
