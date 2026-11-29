@@ -508,12 +508,22 @@ não foi alcançada. Imagens do Grafana: [estresse](evidencias/painel-estresse-e
 - O relatório de carga mostrava "0.0 ms" para uma operação sem amostra e repetia o título da disputa.
 - O Grafana desenhava um ponto a cada 15 s, embora a API seja coletada a cada 5 s.
 
-### Segredos no histórico
+### Segredos no repositório
 
-Os 83 commits desta entrega foram varridos antes do envio e não têm segredos reais: só referências a
-variáveis e valores descartáveis de teste. **Senhas de desenvolvimento e chaves JWT de fases
-anteriores estão em commits antigos, em branches que já estavam no GitHub.** Considere esses valores
-expostos e troque-os onde ainda forem usados. Reescrever o histórico não foi feito.
+Verificação completa em 29/11/2026, a pedido do Domain Expert, nas 2.060 versões de arquivo das 13
+branches e de todo o histórico. **Não foi encontrado token válido nem senha importante**, e nada
+precisou ser removido.
+
+- Os valores com formato de credencial são exemplos públicos: a chave do emulador de armazenamento
+  do Azure e o token de exemplo do jwt.io.
+- Os `secrets.yaml` do Kubernetes têm marcadores para preencher e padrões de desenvolvimento.
+- As demais senhas e chaves são de desenvolvimento, de demonstração ou de contas fictícias de teste.
+  Não há connection string para servidor fora da máquina ou do cluster.
+
+Isso substitui a recomendação do ADR-012 de tratar como expostas as senhas e chaves de fases
+anteriores; só é preciso trocar um desses valores se ele for usado em outro lugar. A verificação lê
+os arquivos: não testa credenciais contra os serviços nem alcança o que está nas configurações do
+GitHub.
 
 ### Envio ao GitHub (29/11/2026)
 
