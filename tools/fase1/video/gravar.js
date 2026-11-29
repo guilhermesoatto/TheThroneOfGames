@@ -216,15 +216,19 @@ function criarContexto(page, gravador, audios) {
         await enquantoSobe();
         await k6Comecou;
         // Alguns segundos de rampa, para o painel já abrir com dados.
-        await k6HaPeloMenos(12);
+        await k6HaPeloMenos(20);
         const entrada = await page.context().request.post(`${GRAFANA}/login`, { data: { user: 'admin', password: senha } });
         if (!entrada.ok()) throw new Error(`o Grafana recusou o login (${entrada.status()})`);
-        await page.goto(`${GRAFANA}/d/fcg-carga?orgId=1&kiosk&theme=light&from=now-2m&to=now&refresh=5s`);
+        await page.goto(`${GRAFANA}/d/fcg-carga?orgId=1&kiosk&theme=light&from=now-90s&to=now&refresh=5s`);
         await gravador.armar();
         await page.getByText('Memória da API').first().waitFor({ timeout: 30000 });
+        // Os dados chegam depois dos títulos: a fala só começa com todos os quadros preenchidos.
+        await page.waitForFunction(() => !document.body.innerText.includes('No data'), null, { timeout: 30000 });
+        if (ensaio) console.log(`   painel com dados aos ${Math.round((Date.now() - inicioDoK6) / 1000)} s de k6`);
         await noPainel();
-        // A rampa chega aos 50 usuários aos 45 s; o gráfico fica na tela até o pico aparecer.
-        await k6HaPeloMenos(58);
+        // A rampa chega aos 50 usuários perto dos 50 s; o gráfico fica na tela até o pico aparecer.
+        await k6HaPeloMenos(66);
+        if (ensaio) await page.screenshot({ path: path.join(PASTA_DO_ENSAIO, 'painel-no-pico.png') });
         await enquantoTermina();
         const codigo = await fim;
         if (codigo !== 0) throw new Error(`o teste de carga falhou (código ${codigo}); veja ${registro}`);

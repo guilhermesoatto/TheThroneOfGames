@@ -273,7 +273,9 @@ function montarRoteiro({ materiais, entrega, comDocker }) {
         fala(comDocker ? 'Código do k6, enquanto o teste sobe' : 'Painel do Grafana', comDocker
           ? 'Para a carga, o k6 simula usuários que navegam pelo catálogo, consultam a biblioteca, adquirem jogos, entram e se cadastram. Este é o perfil de demonstração, com até 50 usuários virtuais, acompanhado ao vivo no Grafana.'
           : 'Para a carga, o k6 simula usuários que navegam pelo catálogo, consultam a biblioteca, adquirem jogos, entram e se cadastram. Este painel do Grafana foi salvo ao fim de uma execução do perfil de demonstração, com até 50 usuários virtuais.'),
-        fala('Painel do Grafana', 'O painel mostra os pedidos por segundo, o tempo de resposta por rota, os status das respostas, o uso de processador e a memória. A resposta 409, de aquisição repetida, é esperada.'),
+        fala('Painel do Grafana', 'O painel mostra os pedidos por segundo, o tempo de resposta por rota, os status das respostas, o uso de processador e a memória. A resposta 409, de aquisição repetida, é esperada.'
+          // Ao vivo, o gráfico fica mais tempo na tela. Se o teste não cumprir as metas, a gravação para.
+          + (comDocker ? ' Conforme os usuários virtuais aumentam, os pedidos por segundo sobem junto, e o tempo de resposta segue bem abaixo das metas.' : '')),
         fala('Resumo por perfil', 'Em todos os perfis, até o de estresse, com 300 usuários virtuais e mais de 80 mil pedidos, não houve falhas, aquisições duplicadas nem erros no servidor. Até 300 usuários, não chegamos ao ponto de degradação.'),
         fala('Resumo por perfil', 'Num teste de disputa, 20 pedidos simultâneos pelo mesmo jogo resultam em exatamente uma aquisição. Os números vêm de uma única máquina e servem para comparar versões.'),
         fala('Consulta da biblioteca', 'Na consulta da biblioteca, a nova versão com um único join no Entity Framework rendeu cerca de 39% mais que a anterior. O Dapper rendeu cerca de 27% mais que ela.'),

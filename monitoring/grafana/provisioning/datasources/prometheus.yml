@@ -8,4 +8,5 @@ datasources:
     isDefault: true
     editable: true
     jsonData:
-      timeInterval: 15s
+      # Igual à coleta da API (a cada 5 s), para os gráficos não perderem pontos.
+      timeInterval: 5s
