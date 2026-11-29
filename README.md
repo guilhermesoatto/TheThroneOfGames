@@ -22,7 +22,7 @@ Cloud Games (FCG). É um monólito em camadas, modelado com DDD.
 | Usuário: plataforma e biblioteca | Catálogo com preço vigente, aquisição e biblioteca |
 | Admin: jogos, usuários e promoções | Rotas em `/api/admin/*` |
 | Monólito | Uma API e um banco SQL Server |
-| EF Core com migrations | `TheThroneOfGames.Infrastructure/Persistence` (7 migrations, aplicadas ao subir) |
+| EF Core com migrations | `TheThroneOfGames.Infrastructure`: mapeamento em `Persistence/` e 7 migrations em `Migrations/`, aplicadas ao subir |
 | Controllers, erros e logs | Controllers MVC; erros em `problem+json`; logs JSON com correlation id |
 | Swagger | `/swagger`, com exemplos preenchidos |
 | Testes das regras de negócio | 273 testes ([Testes](#testes)) |

@@ -119,7 +119,7 @@ Cobertura coletada com `--collect:"XPlat Code Coverage"` (formato Cobertura):
 | Persistência validada contra banco real (não `InMemoryDatabase`) | ✅ Atendido nesta rodada — `Testcontainers.MsSql`, com `Database.MigrateAsync()` aplicando as migrations reais antes de cada teste |
 | Cobertura de testes > 80% (global) | ❌ Não atendido — `Infrastructure.Tests` atingiu 54% (meta da sprint), mas `Domain.Tests`/`Application.Tests` seguem em ~0% — ver seção 3 |
 | Endpoints CRUD funcionais via Swagger | ⚠️ Não verificado nesta rodada (fora do escopo desta execução — validação restrita aos projetos `.Tests`, sem subir a API) |
-| Dockerização (`T01`–`T06` de `docs/Objectives/sprint-1/DELIVERABLE.md`) | ⚠️ Artefatos existem (`Dockerfile`, `.github/workflows/`), mas checklist do `DELIVERABLE.md` segue com todos os itens desmarcados — ver `RELATORIO_ENTREGA_FINAL.md` na raiz do repositório para o levantamento completo de governança |
+| Dockerização (`T01`–`T06` de `docs/Objectives/sprint-1/DELIVERABLE.md`) | ⚠️ Artefatos existem (`Dockerfile`, `.github/workflows/`), mas checklist do `DELIVERABLE.md` segue com todos os itens desmarcados — ver `docs/fases-anteriores/RELATORIO_ENTREGA_FINAL.md` para o levantamento completo de governança |
 
 ## 5. Ambiente de Execução
 
