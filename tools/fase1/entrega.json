@@ -1,0 +1,9 @@
+{
+  "grupo": "Entrega individual",
+  "participantes": [
+    { "nome": "Guilherme Soatto", "discord": "gui_soatto" }
+  ],
+  "repositorio": "https://github.com/guilhermesoatto/TheThroneOfGames",
+  "branch": "release/fase-1-monolito",
+  "video": ""
+}
