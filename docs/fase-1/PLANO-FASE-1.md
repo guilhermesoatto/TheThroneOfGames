@@ -542,6 +542,21 @@ nome e o usuário do Discord, que vieram do gerador de relatórios já existente
 comparar os diagramas com o material da disciplina de DDD e confirmar, no Discord, o .NET 10 e a voz
 sintética.
 
+### Pacote com falha nova (17/12/2026)
+
+Em 10/12, o aviso [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) (gravidade
+alta, negação de serviço) passou a valer para o `Microsoft.Bcl.Cryptography` 10.0.0 a 10.0.15. O
+pacote chega pelo `JwtBearer` e atingia 4 dos 10 projetos, o que faria a CI reprovar o próximo envio.
+
+A versão **10.0.16**, que corrige, foi fixada no projeto da API, com a autorização do Domain Expert.
+O único download foi o desse pacote (770 KB, nuget.org, Microsoft, licença MIT). Depois da troca, a
+auditoria mostra 10 de 10 projetos sem vulnerabilidade, a compilação sai sem avisos, a formatação está
+correta e passam 270 testes (sem os 3 do MongoDB, que a CI executa).
+
+**Não feito:** a Microsoft publicou em 10 a 12/12 outras correções de segurança do .NET (10.0.16), que
+valem para o runtime 10.0.11 instalado e para as imagens do `Dockerfile`, fixadas por digest antes
+delas. Nem o .NET do computador nem esses digests foram atualizados.
+
 ---
 
 ## Anexo: o que foi verificado
