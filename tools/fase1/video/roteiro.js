@@ -374,6 +374,8 @@ function roteiroEmMarkdown(cenas, falasGravadas = []) {
     '',
     'Gerado de `tools/fase1/video/roteiro.js`. Cada fala toca enquanto a tela mostra o que está ao lado.',
     'Para narrar com voz humana, leia as falas no mesmo ritmo e grave sobre o vídeo sem áudio.',
+    'Para gravar tudo à mão, com os passos de cada cena e as falas ajustadas para quem fala ao vivo, siga o',
+    '[guia de gravação manual](GUIA-DE-GRAVACAO-MANUAL.md).',
   ];
   for (const cena of cenas) {
     const primeira = falasGravadas.find((f) => f.cena === cena.id);
