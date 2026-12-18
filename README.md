@@ -43,7 +43,7 @@ testes de arquitetura quebram o build se uma camada de dentro enxergar uma de fo
 
 - [.NET SDK 10](https://dotnet.microsoft.com/download) (versão em `global.json`).
 - SQL Server: Express, Developer ou LocalDB.
-- PowerShell 7, para os comandos abaixo.
+- PowerShell 7 ou Windows PowerShell 5.1, para os comandos abaixo.
 
 ### Com .NET e SQL Server
 
@@ -51,7 +51,8 @@ Nenhum segredo fica no repositório. Em desenvolvimento, eles vêm do `user-secr
 do projeto. Configure uma vez:
 
 ```powershell
-dotnet user-secrets set "Jwt:Key" ([Convert]::ToBase64String([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(48))) --project TheThroneOfGames.API
+$bytes = New-Object byte[] 48; [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+dotnet user-secrets set "Jwt:Key" ([Convert]::ToBase64String($bytes)) --project TheThroneOfGames.API
 ```
 
 Aponte para um **banco novo**. A API cria o banco e aplica as migrations ao subir, por isso não use
@@ -61,8 +62,9 @@ um banco com dados que você não quer alterar. Ajuste o nome da instância:
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost\SQLEXPRESS;Initial Catalog=FiapCloudGames;Integrated Security=True;TrustServerCertificate=True;Encrypt=False" --project TheThroneOfGames.API
 ```
 
-O primeiro administrador é criado quando e-mail e senha são informados. A senha segue a mesma regra
-do cadastro:
+O primeiro administrador é criado quando e-mail e senha são informados. O e-mail precisa ser válido
+(com um ponto depois do `@`), e a senha segue a mesma regra do cadastro, com letra, número e símbolo.
+Valores inválidos impedem a API de subir:
 
 ```powershell
 dotnet user-secrets set "Seed:Admin:Email" "<e-mail do admin>" --project TheThroneOfGames.API

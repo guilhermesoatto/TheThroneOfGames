@@ -13,19 +13,34 @@ quem fala ao vivo: sem a menção à voz sintética e sem as frases sobre "rotei
 
 ### 1.1 Subir a API num banco só para o vídeo
 
-Abra o PowerShell na pasta do repositório. Os comandos usam **variáveis só desta janela**: elas somem
-ao fechá-la e não alteram os `user-secrets` nem o seu banco de uso. Troque o que está entre `< >`:
+Os comandos funcionam no **Windows PowerShell 5.1** e no PowerShell 7. Abra o PowerShell **na pasta em
+que a branch `release/fase-1-monolito` está aberta**: é onde ficam `TheThroneOfGames.API` e o resto do
+código. Se não souber qual é, rode `git worktree list` em qualquer pasta do repositório e procure a linha
+com `[release/fase-1-monolito]`.
+
+Os comandos usam **variáveis só desta janela**: elas somem ao fechá-la e não alteram os `user-secrets`
+nem o seu banco de uso. Troque `localhost\SQLEXPRESS` pelo nome da **sua** instância do SQL Server (para
+ver as que existem: `Get-Service 'MSSQL$*'`) e preencha a senha, **sem deixar sinais `<` e `>`**:
 
 ```powershell
-$env:ConnectionStrings__DefaultConnection = "Server=<instância do SQL Server>;Initial Catalog=FiapCloudGames_Video;Integrated Security=True;TrustServerCertificate=True;Encrypt=False"
-$env:Jwt__Key = [Convert]::ToBase64String([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(48))
-$env:Seed__Admin__Email = "<e-mail do administrador>"
+$env:ConnectionStrings__DefaultConnection = "Server=localhost\SQLEXPRESS;Initial Catalog=FiapCloudGames_Video;Integrated Security=True;TrustServerCertificate=True;Encrypt=False"
+$bytes = New-Object byte[] 48
+[System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+$env:Jwt__Key = [Convert]::ToBase64String($bytes)
+$env:Seed__Admin__Email = "admin@fcg.local"
 $env:Seed__Admin__Password = "<senha do administrador>"
 $env:GraphQL__EnderecoDaTela = "http://localhost:5184/graphql"
 ```
 
-- A senha do administrador deve ser **forte** (8 ou mais caracteres, com letra, número e símbolo) e
-  **só para este vídeo**: ela vai aparecer na tela, no corpo do login.
+Confira a chave: `$env:Jwt__Key.Length` deve mostrar **64**.
+
+- O e-mail do administrador precisa ter um ponto depois do `@` (`admin@fcg.local` serve). `admin@admin`
+  **não** passa.
+- A senha do administrador deve ser **forte**: 8 ou mais caracteres, com letra, número **e símbolo**
+  (por exemplo, uma palavra, um `@` e números). Use uma senha **só para este vídeo**: ela vai aparecer na
+  tela, no corpo do login.
+- Se o e-mail ou a senha não cumprirem essas regras, **a API não sobe** e mostra
+  `Seed:Admin:Email inválido` ou `Seed:Admin:Password inválida`. Corrija a variável e suba de novo.
 - O banco `FiapCloudGames_Video` é criado e recebe as 7 migrations quando a API sobe. Use um nome que
   ainda não exista.
 
